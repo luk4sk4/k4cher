@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>k4cher · Concepto SOMBRA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;600&display=swap" rel="stylesheet">
+<style>
+@property --s { syntax: '<integer>'; inherits: false; initial-value: 40; }
+:root{--bg:#EDE9E1;--k:#2A2826;--o:#E8622C;--g:#9B958B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#DEDAD2;color:var(--k);font-family:Manrope,system-ui,sans-serif;padding:48px 20px 80px}
+header{max-width:1500px;margin:0 auto 48px;display:grid;grid-template-columns:380px 1fr;gap:48px;align-items:end}
+.tag{font-size:11px;letter-spacing:.22em;color:var(--g);margin-bottom:12px}
+header h1{font-weight:200;font-size:100px;line-height:.9;letter-spacing:-.04em;position:relative;text-shadow:26px 10px 6px rgba(42,40,38,.18)}
+header h1 i{display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--o);vertical-align:top;margin-left:6px}
+.idea{font-weight:300;font-size:24px;line-height:1.35;max-width:820px}
+header ul{list-style:none;margin-top:16px;font-size:13px;line-height:1.6;color:#5a554e;columns:2;column-gap:40px;font-weight:400}
+header li{break-inside:avoid;margin-bottom:8px}
+header li b{font-weight:600;color:var(--k)}
+.row{display:flex;gap:28px;justify-content:center;flex-wrap:wrap}
+figure{display:flex;flex-direction:column;align-items:center;gap:14px}
+figcaption{font-size:11px;letter-spacing:.2em;color:var(--g);text-transform:uppercase}
+.phone{width:360px;height:780px;border-radius:46px;padding:9px;background:#22201e;box-shadow:0 30px 60px rgba(40,30,20,.22)}
+.screen{width:100%;height:100%;border-radius:38px;overflow:hidden;position:relative;background:var(--bg)}
+.status{height:30px;display:flex;justify-content:space-between;align-items:center;padding:6px 26px 0;font-size:10.5px;color:var(--g)}
+.small{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--g)}
+.sh-c{text-shadow:22px 9px 5px rgba(42,40,38,.28)}
+.sh-h{text-shadow:5px 2px 2px rgba(42,40,38,.25)}
+svg{display:block}
+
+/* home */
+.clock{position:absolute;left:30px;top:56px;font-weight:200;font-size:88px;letter-spacing:-.05em;line-height:1}
+.date{position:absolute;left:34px;top:156px}
+.dial{position:absolute;left:0;top:230px}
+.h-apps{position:absolute;left:34px;right:30px;bottom:44px;display:flex;flex-direction:column;gap:8px;font-weight:300;font-size:24px}
+
+/* drawer */
+.cats{display:flex;gap:18px;padding:28px 30px 0;font-size:15px;font-weight:300;color:var(--g)}
+.cats b{color:var(--k);font-weight:600;border-bottom:1.5px solid var(--o);padding-bottom:3px}
+.list{padding:34px 30px 0}
+.it{display:grid;grid-template-columns:110px 1fr 40px;align-items:center;height:58px}
+.it .n{font-size:19px;font-weight:300}
+.it .w{font-size:11px;color:var(--g);text-align:right}
+.stick{position:relative;height:30px}
+.stick::before{content:"";position:absolute;left:0;bottom:0;width:2px;height:24px;background:var(--k)}
+.stick i{position:absolute;left:2px;bottom:-3px;height:7px;background:linear-gradient(90deg,rgba(42,40,38,.6),rgba(42,40,38,.05));clip-path:polygon(0 0,100% 50%,0 100%)}
+.d-note{position:absolute;left:30px;right:30px;bottom:40px;font-size:12px;line-height:1.6;color:var(--g)}
+
+/* gate */
+.g-app{position:absolute;left:30px;top:44px}
+.g-dial{position:absolute;left:0;top:70px}
+.sunrot{transform-origin:171px 250px;animation:sun 40s linear forwards}
+@keyframes sun{from{transform:rotate(-74deg)}to{transform:rotate(0deg)}}
+.sun{animation:glow 8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes glow{0%,100%{transform:scale(.75)}50%{transform:scale(1.15)}}
+.gshadow{transform-origin:171px 250px;animation:shrink 40s linear forwards}
+@keyframes shrink{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.g-num{position:absolute;right:30px;top:44px;font-weight:200;font-size:46px;line-height:1;letter-spacing:-.04em;counter-reset:s var(--s);animation:cd 40s steps(40) forwards}
+.g-num::before{content:counter(s)}
+.g-num::after{content:" s";font-size:16px}
+@keyframes cd{from{--s:40}to{--s:0}}
+.g-br{position:absolute;left:0;right:0;top:338px;text-align:center}
+.g-br::before{content:"inspira con el sol";animation:bt 8s steps(1) infinite}
+@keyframes bt{0%{content:"inspira con el sol"}50%{content:"suelta"}}
+.g-t{position:absolute;left:30px;right:26px;top:384px}
+.g-t .a{font-weight:300;font-size:34px;line-height:1.05;letter-spacing:-.03em}
+.g-t .a b{font-weight:600}
+.g-t .b{font-weight:300;font-size:21px;margin-top:10px;color:#57524b}
+.g-t .b b{font-weight:600;color:var(--k)}
+.g-ask{position:absolute;left:30px;right:30px;top:520px;border-bottom:1px solid var(--k);padding-bottom:6px;font-size:15px;font-weight:300;color:var(--g)}
+.g-free{position:absolute;left:30px;right:30px;top:572px}
+.g-free div:not(.small){font-size:17px;font-weight:300;margin-top:6px;word-spacing:8px}
+.g-btn{position:absolute;left:30px;right:30px;bottom:36px;display:flex;justify-content:space-between;align-items:center}
+.g-btn .no{background:var(--k);color:var(--bg);padding:14px 26px;border-radius:30px;font-size:15px;font-weight:600}
+.g-btn .yes{font-size:13px;color:#c5bfb5;animation:on 0s 40s forwards}
+@keyframes on{to{color:var(--o)}}
+
+/* feed */
+.f{position:absolute;inset:44px 30px 30px}
+.f h2{font-weight:200;font-size:56px;letter-spacing:-.05em;line-height:1}
+.f .rows{margin-top:22px}
+.f .r{display:grid;grid-template-columns:92px 1fr 40px;align-items:center;height:34px;font-size:13px;font-weight:300}
+.f .r b{font-weight:400;text-align:right;font-size:12px}
+.hab{margin-top:28px}
+.hab .r2{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:14px;font-weight:300}
+.hab .r2 span{display:flex;gap:8px}
+.hab i{width:11px;height:11px;border-radius:50%;border:1px solid var(--k);display:block}
+.hab i.on{background:var(--k)}
+.streak{margin-top:20px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:300;color:#57524b}
+.streak b{font-weight:200;font-size:40px;color:var(--k);letter-spacing:-.04em}
+.notes{margin-top:24px}
+.notes p{font-size:14px;font-weight:300;line-height:1.5;padding:8px 0;border-top:1px solid #d6d0c6}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="tag">K4CHER · CONCEPTO 07 · RELOJ DE SOL</div>
+    <h1>sombra<i></i></h1>
+  </div>
+  <div>
+    <p class="idea">El tiempo que pasas en lo que te engancha proyecta una sombra. Un reloj de sol en la pantalla: cuanto más larga la sombra, más se te ha ido el día.</p>
+    <ul>
+      <li><b>Sombra = coste.</b> En el inicio, su longitud es el tiempo de hoy. En las apps, es la espera: censurada = sombra larga, media = corta, libre = sin sombra.</li>
+      <li><b>El sol naranja es el único color.</b> Marca la hora real del día sobre un arco.</li>
+      <li><b>Espera = el sol sube a mediodía.</b> En 40 s el sol recorre el arco, la sombra se acorta hasta desaparecer y entonces se puede abrir. El sol late cada 8 s para respirar con él.</li>
+      <li>Herencia Dieter Rams: una tipografía (Manrope), mucho vacío y un acento.</li>
+      <li>En Android son dos líneas y un triángulo con degradado en un <i>Canvas</i>. Se puede hacer.</li>
+    </ul>
+  </div>
+</header>
+<div class="row">
+
+<figure><div class="phone"><div class="screen">
+  <div class="status"><span>21:47</span><span>78%</span></div>
+  <div class="clock">21:47</div>
+  <div class="date small">domingo 20 dic</div>
+  <svg class="dial" width="342" height="300" viewBox="0 0 342 300">
+    <path d="M30 230 A150 150 0 0 1 312 230" fill="none" stroke="#cfc9bf" stroke-width="1" stroke-dasharray="2 5"/>
+    <circle cx="292" cy="150" r="9" fill="#E8622C"/>
+    <line x1="20" y1="230" x2="322" y2="230" stroke="#2A2826" stroke-width="1"/>
+    <polygon points="110,220 300,230 110,236" fill="url(#sg)"/>
+    <defs><linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#2A2826" stop-opacity=".75"/><stop offset="1" stop-color="#2A2826" stop-opacity=".08"/></linearGradient></defs>
+    <line x1="110" y1="150" x2="110" y2="230" stroke="#2A2826" stroke-width="2.5"/>
+    <text x="230" y="254" font-family="Manrope" font-size="12" fill="#2A2826">2 h 04</text>
+    <text x="20" y="254" font-family="Manrope" font-size="9" letter-spacing="2" fill="#9B958B">SOMBRA DE HOY</text>
+  </svg>
+  <div class="h-apps">
+    <span>Notas</span><span>Arduino</span><span class="sh-h">Navegador</span><span class="sh-c">Instagram</span>
+  </div>
+</div></div><figcaption>01 · Inicio: la sombra del día</figcaption></figure>
+
+<figure><div class="phone"><div class="screen">
+  <div class="status"><span>21:48</span><span>78%</span></div>
+  <div class="cats"><span>estudio</span><b>social</b><span>taller</span><span>ocio</span><span>+</span></div>
+  <div class="list">
+    <div class="it"><span class="n">Instagram</span><span class="stick"><i style="width:150px"></i></span><span class="w">60 s</span></div>
+    <div class="it"><span class="n">TikTok</span><span class="stick"><i style="width:80px"></i></span><span class="w">20 s</span></div>
+    <div class="it"><span class="n">Discord</span><span class="stick"><i style="width:44px"></i></span><span class="w">10 s</span></div>
+    <div class="it"><span class="n">Navegador</span><span class="stick"><i style="width:16px"></i></span><span class="w">3 s</span></div>
+    <div class="it"><span class="n">Correo</span><span class="stick"><i style="width:16px"></i></span><span class="w">3 s</span></div>
+    <div class="it"><span class="n">Mensajes</span><span class="stick"></span><span class="w">—</span></div>
+    <div class="it"><span class="n">Cámara</span><span class="stick"></span><span class="w">—</span></div>
+  </div>
+  <div class="d-note">La sombra de cada app es lo que te costará abrirla ahora. Sin sombra: libre.<br>Mantén pulsado para cambiar.</div>
+</div></div><figcaption>02 · Categorías</figcaption></figure>
+
+<figure><div class="phone"><div class="screen">
+  <div class="status"><span>21:49</span><span>78%</span></div>
+  <div class="g-app small">instagram</div>
+  <div class="g-num"></div>
+  <svg class="g-dial" width="342" height="290" viewBox="0 0 342 290">
+    <defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#2A2826" stop-opacity=".8"/><stop offset="1" stop-color="#2A2826" stop-opacity=".06"/></linearGradient></defs>
+    <path d="M21 250 A150 150 0 0 1 321 250" fill="none" stroke="#cfc9bf" stroke-width="1" stroke-dasharray="2 5"/>
+    <g class="sunrot"><circle class="sun" cx="171" cy="100" r="12" fill="#E8622C"/></g>
+    <line x1="10" y1="250" x2="332" y2="250" stroke="#2A2826" stroke-width="1"/>
+    <polygon class="gshadow" points="171,240 332,250 171,256" fill="url(#gg)"/>
+    <line x1="171" y1="170" x2="171" y2="250" stroke="#2A2826" stroke-width="3"/>
+  </svg>
+  <div class="g-br small"></div>
+  <div class="g-t"><div class="a">La has abierto <b>7 veces</b> hoy</div><div class="b">Llevas <b>1 h 12 min</b> aquí hoy</div></div>
+  <div class="g-ask">¿A qué vienes?</div>
+  <div class="g-free"><div class="small">mientras, estas son libres</div><div>Notas · Arduino · Música</div></div>
+  <div class="g-btn"><span class="no">Mejor no</span><span class="yes">Abrir igualmente</span></div>
+</div></div><figcaption>03 · Puerta: el sol sube a mediodía (40 s)</figcaption></figure>
+
+<figure><div class="phone"><div class="screen">
+  <div class="status"><span>21:52</span><span>77%</span></div>
+  <div class="f">
+    <h2>hoy</h2>
+    <div class="small" style="margin-top:6px">2 h 04 · 23 aperturas</div>
+    <div class="rows">
+      <div class="r"><span>Instagram</span><span class="stick"><i style="width:150px"></i></span><b>1:12</b></div>
+      <div class="r"><span>TikTok</span><span class="stick"><i style="width:46px"></i></span><b>0:21</b></div>
+      <div class="r"><span>Navegador</span><span class="stick"><i style="width:34px"></i></span><b>0:16</b></div>
+      <div class="r"><span>Mensajes</span><span class="stick"><i style="width:20px"></i></span><b>0:09</b></div>
+    </div>
+    <div class="hab">
+      <div class="small">hábitos</div>
+      <div class="r2">Leer<span><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+      <div class="r2">Gimnasio<span><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i></span></div>
+      <div class="r2">Sin móvil 22h<span><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i></span></div>
+    </div>
+    <div class="streak"><b>12</b><span>días leyendo</span><i style="width:9px;height:9px;border-radius:50%;background:var(--o);display:block"></i></div>
+    <div class="notes">
+      <div class="small" style="margin-bottom:6px">notas</div>
+      <p>Comprar servos MG90S para el brazo.</p>
+      <p>PID del rover: oscila con Kp &gt; 2.</p>
+    </div>
+  </div>
+</div></div><figcaption>04 · Feed</figcaption></figure>
+
+</div>
+</body>
+</html>

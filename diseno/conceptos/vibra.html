@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>k4cher · Concepto VIBRA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+@property --s { syntax: '<integer>'; inherits: false; initial-value: 40; }
+@property --off { syntax: '<length>'; inherits: true; initial-value: 26px; }
+:root{--w:#F4F3EE;--k:#0A0A0A;--a:#C6FF1A;--g:#8a8a86}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#d8d7d2;color:var(--k);font-family:Unbounded,'Arial Black',sans-serif;padding:40px 20px 80px}
+.mo{font-family:'JetBrains Mono',monospace}
+header{max-width:1560px;margin:0 auto 44px;display:grid;grid-template-columns:430px 1fr;gap:40px;align-items:end}
+.tag{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.16em;margin-bottom:12px}
+.htitle{height:150px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+  background:repeating-linear-gradient(90deg,var(--k) 0 4px,var(--w) 4px 8px)}
+.htitle::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,var(--k) 0 4px,transparent 4px 8px);
+  -webkit-mask:radial-gradient(circle at 50% 50%,#000 38%,transparent 39%);transform:translateX(2px) skewX(12deg)}
+.htitle h1{position:relative;background:var(--w);font-weight:900;font-size:66px;letter-spacing:-.02em;padding:0 18px;line-height:1.15}
+.htitle h1 span{background:var(--a)}
+.idea{font-size:19px;line-height:1.4;font-weight:400;max-width:860px}
+.idea b{background:var(--a);font-weight:600;padding:0 3px}
+header ul{list-style:none;margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.55;columns:2;column-gap:36px;color:#333}
+header li{break-inside:avoid;margin-bottom:8px;padding-left:20px;position:relative}
+header li::before{content:"";position:absolute;left:0;top:4px;width:11px;height:11px;background:repeating-linear-gradient(90deg,var(--k) 0 2px,transparent 2px 4px)}
+header li b{color:var(--k)}
+.row{display:flex;gap:22px;justify-content:center;flex-wrap:wrap}
+figure{display:flex;flex-direction:column;align-items:center;gap:14px}
+figcaption{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;color:#5f5e59;text-transform:uppercase}
+.phone{width:360px;height:780px;border-radius:46px;padding:9px;background:#0A0A0A;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.screen{width:100%;height:100%;border-radius:38px;overflow:hidden;position:relative;background:var(--w)}
+.status{height:30px;display:flex;justify-content:space-between;align-items:center;padding:6px 26px 0;font-family:'JetBrains Mono',monospace;font-size:10.5px;position:relative;z-index:3}
+.lab{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase}
+/* stripes by category angle */
+.st0{--ang:90deg}.st45{--ang:45deg}.st90{--ang:0deg}.st135{--ang:135deg}
+.half{background:repeating-linear-gradient(var(--ang),var(--k) 0 2px,transparent 2px 6px)}
+.cens{background:repeating-linear-gradient(var(--ang),var(--k) 0 3px,transparent 3px 6px);background-size:100% 100%;position:relative;overflow:hidden}
+.cens::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(calc(var(--ang) + 8deg),var(--k) 0 2px,transparent 2px 6px);animation:shim .18s steps(2) infinite alternate;opacity:.85}
+@keyframes shim{from{transform:translateX(0)}to{transform:translateX(3px)}}
+
+/* home */
+.lens{position:absolute;left:-60px;right:-60px;top:-40px;height:440px;
+  background:repeating-radial-gradient(circle at 50% 55%,var(--k) 0 3px,var(--w) 3px 7px)}
+.lens::after{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 56% 50%,var(--k) 0 3px,transparent 3px 7px);opacity:.9;mix-blend-mode:multiply;
+  -webkit-mask:radial-gradient(circle at 50% 52%,#000 0 34%,transparent 34.5%)}
+.clockbox{position:absolute;left:22px;top:118px;background:var(--w);padding:6px 12px 10px;z-index:2;box-shadow:6px 6px 0 var(--k)}
+.clockbox .c{font-weight:900;font-size:76px;line-height:.95;letter-spacing:-.04em}
+.clockbox .d{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;margin-top:4px}
+.usagebox{position:absolute;right:22px;top:300px;background:var(--k);color:var(--w);padding:8px 10px;z-index:2;font-family:'JetBrains Mono',monospace;font-size:10px;line-height:1.5;text-align:right}
+.usagebox b{color:var(--a);font-size:14px}
+.bands{position:absolute;left:0;right:0;top:412px}
+.band{height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-top:2px solid var(--k)}
+.band .n{background:var(--w);padding:2px 8px;font-weight:600;font-size:17px;margin-left:-8px}
+.band small{background:var(--w);padding:2px 6px;font-family:'JetBrains Mono',monospace;font-size:9.5px}
+.band.cens .n,.band.cens small{position:relative;z-index:2}
+.homefoot{position:absolute;bottom:0;left:0;right:0;height:50px;background:var(--k);color:var(--w);display:flex;align-items:center;justify-content:space-between;padding:0 22px 4px}
+
+/* drawer */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px 14px 0}
+.cats div{height:76px;border:2px solid var(--k);display:flex;align-items:flex-end;position:relative}
+.cats div span{background:var(--w);font-size:9.5px;font-weight:600;padding:3px 5px;border-top:2px solid var(--k);border-right:2px solid var(--k)}
+.cats div.on{outline:3px solid var(--a);outline-offset:2px}
+.cats .new{align-items:center;justify-content:center;border-style:dashed;font-size:22px}
+.leg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:12px 14px 6px}
+.leg div{font-family:'JetBrains Mono',monospace;font-size:9px;line-height:1.4}
+.leg i{display:block;height:22px;border:2px solid var(--k);margin-bottom:4px}
+.dl{padding:0 14px}
+.di{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;height:54px;border-bottom:2px solid var(--k)}
+.di .sw{width:44px;height:40px;border:2px solid var(--k)}
+.di .sw.free{background:var(--k)}
+.di .n{font-weight:600;font-size:15px}
+.di .n small{display:block;font-family:'JetBrains Mono',monospace;font-weight:400;font-size:9px;color:var(--g);margin-top:2px}
+.di .w{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;text-align:right}
+
+/* gate */
+.gate{position:relative;height:732px}
+.moire{position:relative;height:300px;overflow:hidden;border-bottom:3px solid var(--k);animation:settle 40s cubic-bezier(.3,0,.2,1) forwards}
+@keyframes settle{from{--off:26px}to{--off:0px}}
+.moire .l1{position:absolute;inset:-40px;background:repeating-radial-gradient(circle at 50% 50%,var(--k) 0 3px,var(--w) 3px 7px)}
+.moire .l2wrap{position:absolute;inset:-40px;transform:translate(var(--off),calc(var(--off) * -.4))}
+.moire .l2{position:absolute;inset:0;background:repeating-radial-gradient(circle at 50% 50%,var(--k) 0 3px,transparent 3px 7px);animation:breathe 8s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.moire .center{position:absolute;left:50%;top:50%;width:132px;height:132px;margin:-66px 0 0 -66px;border-radius:50%;background:var(--w);border:3px solid var(--k);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2}
+.moire .num{font-weight:900;font-size:56px;line-height:1;counter-reset:s var(--s);animation:cd 40s steps(40) forwards}
+.moire .num::before{content:counter(s)}
+@keyframes cd{from{--s:40}to{--s:0}}
+.moire .bl::before{content:"inspira";animation:bt 8s steps(1) infinite}
+@keyframes bt{0%{content:"inspira"}50%{content:"suelta"}}
+.moire .tagl{position:absolute;left:12px;top:10px;background:var(--k);color:var(--w);padding:4px 8px;z-index:2}
+.moire .tagr{position:absolute;right:12px;bottom:10px;background:var(--w);padding:4px 8px;z-index:2;border:2px solid var(--k)}
+.gtx{padding:14px 20px 0}
+.gtx .a{font-weight:900;font-size:30px;line-height:1.02;letter-spacing:-.02em}
+.gtx .a b{background:var(--a);padding:0 4px}
+.gtx .b{font-weight:600;font-size:18px;line-height:1.15;margin-top:8px}
+.gtx .b b{font-weight:900;font-size:24px;border-bottom:4px solid var(--k)}
+.gask{margin:14px 20px 0;border:2px solid var(--k);height:40px;display:flex;align-items:center;padding:0 10px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--g)}
+.gask b{color:var(--k);margin-right:8px;font-weight:700}
+.gfree{display:flex;gap:10px;padding:8px 20px 0}
+.gfree div{display:flex;flex-direction:column;align-items:center;gap:3px;font-family:'JetBrains Mono',monospace;font-size:9.5px}
+.gfree i{width:40px;height:40px;border-radius:50%;background:var(--k);color:var(--w);font-style:normal;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.gbtn{position:absolute;left:0;right:0;bottom:0;height:62px;display:grid;grid-template-columns:1fr 1fr;border-top:3px solid var(--k)}
+.gbtn .no{background:var(--k);color:var(--w);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px}
+.gbtn .yes{display:flex;align-items:center;justify-content:center;position:relative;font-weight:600;font-size:12px;
+  background:repeating-linear-gradient(45deg,#cfcfca 0 2px,transparent 2px 6px);animation:yes 0s 40s forwards}
+.gbtn .yes span{background:var(--w);padding:3px 6px;color:var(--g);animation:yt 0s 40s forwards}
+@keyframes yes{to{background:var(--a)}}
+@keyframes yt{to{color:var(--k);background:transparent}}
+
+/* feed */
+.fpad{padding:0 18px}
+.fh{font-weight:900;font-size:56px;letter-spacing:-.04em;line-height:1;margin-top:6px}
+.fh span{display:inline-block;width:30px;height:30px;border-radius:50%;background:repeating-radial-gradient(circle,var(--k) 0 2px,var(--w) 2px 4px);border:2px solid var(--k)}
+.ub{display:grid;grid-template-columns:84px 1fr 42px;gap:8px;align-items:center;height:28px}
+.ub .bar{height:18px;border:2px solid var(--k)}
+.ub span{font-weight:600;font-size:11.5px}
+.ub b{font-family:'JetBrains Mono',monospace;font-size:11px;text-align:right}
+.sec{display:flex;justify-content:space-between;margin:14px 0 7px;border-bottom:2px solid var(--k);padding-bottom:4px}
+.hab{display:grid;grid-template-columns:100px repeat(7,1fr);row-gap:6px;align-items:center}
+.hab .n{font-weight:600;font-size:11.5px}
+.hab i{width:20px;height:20px;margin:auto;display:block;border:2px solid var(--k)}
+.hab i.on{background:var(--k)}
+.hab i.off{background:repeating-linear-gradient(45deg,var(--k) 0 1px,transparent 1px 4px)}
+.hab i.t{border-style:dashed;background:var(--a)}
+.streak{display:flex;align-items:center;gap:10px;margin-top:12px}
+.streak b{font-weight:900;font-size:34px}
+.streak span{font-family:'JetBrains Mono',monospace;font-size:10px;line-height:1.4}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.notes div{border:2px solid var(--k);padding:8px;font-size:12px;font-weight:400;line-height:1.3;min-height:84px;display:flex;flex-direction:column;justify-content:space-between}
+.notes small{font-family:'JetBrains Mono',monospace;font-size:8.5px;color:var(--g)}
+.notes .dk{background:var(--k);color:var(--w)}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="tag">K4CHER · CONCEPTO 05 · OP-ART / BRIDGET RILEY</div>
+    <div class="htitle"><h1>VI<span>BRA</span></h1></div>
+  </div>
+  <div>
+    <p class="idea">Lo que te engancha <b>vibra</b>: las apps censuradas son ilusiones ópticas incómodas de mirar, y lo libre es negro plano y tranquilo. Esperar es ver cómo el muaré se calma mientras respiras.</p>
+    <ul>
+      <li><b>Nivel = vibración.</b> Libre: negro plano. Media: rayas quietas. Censurada: dos rayados en contrafase que parpadean (Riley, <i>Movement in Squares</i>, 1961).</li>
+      <li><b>Categoría = ángulo de la raya.</b> Estudio 90°, social 45°, taller 0° y ocio 135°. Sirve en blanco y negro puro.</li>
+      <li><b>Tiempo = densidad.</b> Cuanto más tiempo hoy, más juntas las rayas. El inicio es una lente de anillos que se aprieta con tu uso.</li>
+      <li><b>Espera = el muaré se asienta.</b> Dos rejillas de anillos desalineadas se van alineando durante los 40 s (a 0 coinciden y la imagen se queda quieta); una respira con ciclos de 8 s.</li>
+      <li>Un solo color, verde ácido, y solo para "ahora": el campo activo, hoy y el botón cuando ya se puede abrir. En Android: <i>Shader</i> + <i>Canvas.translate</i>. Ojo: en ajustes habrá un modo "reducir movimiento".</li>
+    </ul>
+  </div>
+</header>
+
+<div class="row">
+
+<!-- HOME -->
+<figure>
+<div class="phone"><div class="screen">
+  <div class="lens"></div>
+  <div class="status" style="background:var(--w);margin:0 90px;border-radius:0 0 12px 12px"><span>21:47</span><span>78%</span></div>
+  <div class="clockbox"><div class="c">21:47</div><div class="d">DOMINGO 20 DIC</div></div>
+  <div class="usagebox">PANTALLA HOY<br><b>2 h 04</b><br>anillos más juntos = más uso</div>
+  <div class="bands">
+    <div class="band"><span class="n">Notas</span><small>libre</small></div>
+    <div class="band st0 half"><span class="n">Navegador</span><small>3 s</small></div>
+    <div class="band"><span class="n">Arduino</span><small>libre</small></div>
+    <div class="band st45 cens"><span class="n">Instagram</span><small>60 s</small></div>
+    <div class="band"><span class="n">Mensajes</span><small>libre</small></div>
+  </div>
+  <div class="homefoot lab"><span>23 aperturas</span><span>↑ categorías</span></div>
+</div></div>
+<figcaption>01 · Inicio: la lente del día</figcaption>
+</figure>
+
+<!-- DRAWER -->
+<figure>
+<div class="phone"><div class="screen">
+  <div class="status"><span>21:48</span><span>78%</span></div>
+  <div class="cats">
+    <div class="st90 half"><span>ESTUDIO</span></div>
+    <div class="st45 half on"><span>SOCIAL</span></div>
+    <div class="st0 half"><span>TALLER</span></div>
+    <div class="st135 half" style="display:none"></div>
+    <div class="new">+</div>
+  </div>
+  <div class="leg">
+    <div><i style="background:var(--k)"></i>LIBRE<br>plano · 0 s</div>
+    <div><i class="st45 half"></i>MEDIA<br>quieta · 3 s</div>
+    <div><i class="st45 cens"></i>CENSURADA<br>vibra · 5→60 s</div>
+  </div>
+  <div class="dl">
+    <div class="di"><i class="sw st45 cens" style="background-size:auto"></i><div class="n">Instagram<small>SOCIAL 45° · OCIO 135°</small></div><div class="w">60 s<br><span style="font-weight:400;color:var(--g)">7× hoy</span></div></div>
+    <div class="di"><i class="sw st45 cens"></i><div class="n">TikTok<small>SOCIAL · OCIO</small></div><div class="w">20 s<br><span style="font-weight:400;color:var(--g)">3× hoy</span></div></div>
+    <div class="di"><i class="sw st45 cens"></i><div class="n">Discord<small>SOCIAL · TALLER</small></div><div class="w">10 s<br><span style="font-weight:400;color:var(--g)">1× hoy</span></div></div>
+    <div class="di"><i class="sw st45 half"></i><div class="n">Navegador<small>SOCIAL · ESTUDIO</small></div><div class="w">3 s</div></div>
+    <div class="di"><i class="sw st45 half"></i><div class="n">Correo<small>SOCIAL · ESTUDIO</small></div><div class="w">3 s</div></div>
+    <div class="di"><i class="sw free"></i><div class="n">Mensajes<small>SOCIAL</small></div><div class="w">0 s</div></div>
+    <div class="di"><i class="sw free"></i><div class="n">Cámara<small>SOCIAL · TALLER</small></div><div class="w">0 s</div></div>
+    <div class="di" style="border-bottom:none"><i class="sw free"></i><div class="n">Teléfono<small>SOCIAL</small></div><div class="w">0 s</div></div>
+  </div>
+</div></div>
+<figcaption>02 · Categorías = ángulo</figcaption>
+</figure>
+
+<!-- GATE -->
+<figure>
+<div class="phone"><div class="screen">
+  <div class="gate">
+    <div class="moire">
+      <div class="l1"></div>
+      <div class="l2wrap"><div class="l2"></div></div>
+      <div class="tagl lab">Instagram · censurada</div>
+      <div class="center"><div class="num"></div><div class="lab bl"></div></div>
+      <div class="tagr lab">el muaré se calma en 40 s</div>
+    </div>
+    <div class="gtx">
+      <div class="a">La has abierto <b>7 veces</b> hoy</div>
+      <div class="b">Llevas <b>1 h 12 min</b> aquí hoy</div>
+    </div>
+    <div class="gask"><b>¿A qué vienes?</b> escribe…</div>
+    <div class="lab" style="padding:14px 20px 0">Mientras, estas son libres</div>
+    <div class="gfree">
+      <div><i>N</i>Notas</div><div><i>A</i>Arduino</div><div><i>♪</i>Música</div><div><i>K</i>Kindle</div><div><i>◎</i>Cámara</div>
+    </div>
+    <div class="lab" style="padding:14px 20px 6px">Aperturas de hoy</div>
+    <div style="display:flex;gap:6px;padding:0 20px"><i class="st45 cens" style="display:block;width:30px;height:22px;border:2px solid var(--k)"></i><i class="st45 cens" style="display:block;width:30px;height:22px;border:2px solid var(--k)"></i><i class="st45 cens" style="display:block;width:30px;height:22px;border:2px solid var(--k)"></i><i class="st45 cens" style="display:block;width:30px;height:22px;border:2px solid var(--k)"></i><i class="st45 cens" style="display:block;width:30px;height:22px;border:2px solid var(--k)"></i><i class="st45 cens" style="display:block;width:30px;height:22px;border:2px solid var(--k)"></i><i class="st45 cens" style="display:block;width:30px;height:22px;border:2px solid var(--k);outline:3px solid var(--a)"></i></div>
+    <div class="gbtn"><div class="no">Mejor no</div><div class="yes"><span>Abrir igualmente</span></div></div>
+  </div>
+</div></div>
+<figcaption>03 · Puerta: el muaré se asienta (40 s reales)</figcaption>
+</figure>
+
+<!-- FEED -->
+<figure>
+<div class="phone"><div class="screen">
+  <div class="status"><span>21:52</span><span>77%</span></div>
+  <div class="fpad">
+    <div class="fh">Hoy <span></span></div>
+    <div class="lab" style="margin-top:2px">2 h 04 · 23 aperturas · −47 min</div>
+    <div style="margin-top:10px">
+      <div class="ub"><span>Instagram</span><i class="bar st45 cens" style="width:100%"></i><b>1:12</b></div>
+      <div class="ub"><span>TikTok</span><i class="bar st45 cens" style="width:34%"></i><b>0:21</b></div>
+      <div class="ub"><span>Navegador</span><i class="bar st90 half" style="width:26%"></i><b>0:16</b></div>
+      <div class="ub"><span>Mensajes</span><i class="bar" style="width:15%;background:var(--k)"></i><b>0:09</b></div>
+      <div class="ub"><span>Arduino</span><i class="bar" style="width:10%;background:var(--k)"></i><b>0:06</b></div>
+    </div>
+    <div class="sec lab"><span>Hábitos</span><span>L M X J V S D</span></div>
+    <div class="hab">
+      <span class="n">Leer 20 min</span><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="t"></i>
+      <span class="n">Gimnasio</span><i class="on"></i><i class="off"></i><i class="on"></i><i class="off"></i><i class="on"></i><i class="off"></i><i class="t"></i>
+      <span class="n">Sin móvil 22h</span><i class="on"></i><i class="on"></i><i class="on"></i><i class="off"></i><i class="on"></i><i class="on"></i><i class="t"></i>
+    </div>
+    <div class="streak">
+      <svg width="150" height="30" viewBox="0 0 150 30"><polyline points="0,26 6,4 12,26 18,4 24,26 30,4 36,26 42,4 48,26 54,4 60,26 66,4 72,26 78,4 84,26 90,4 96,26 102,4 108,26 114,4 120,26 126,4 132,26 138,4 144,26" fill="none" stroke="#0A0A0A" stroke-width="2.5"/></svg>
+      <b>12</b><span>días leyendo<br>(un pico por día)</span>
+    </div>
+    <div class="sec lab"><span>Notas</span><span>＋</span></div>
+    <div class="notes">
+      <div>Comprar servos MG90S para el brazo.<small>HOY 18:02</small></div>
+      <div class="dk">PID del rover: oscila con Kp &gt; 2.<small>AYER</small></div>
+      <div>Libro: Vehicles, Braitenberg, cap. 4.<small>SÁB</small></div>
+      <div style="border-style:dashed;align-items:center;justify-content:center;font-weight:600">＋ Nota</div>
+    </div>
+  </div>
+</div></div>
+<figcaption>04 · Feed</figcaption>
+</figure>
+
+</div>
+</body>
+</html>
