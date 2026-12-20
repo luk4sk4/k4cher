@@ -890,7 +890,7 @@
     <string name="action_open_feed">Página del feed</string>
     <string name="action_voice_search">Búsqueda por voz</string>
     <string name="action_private_space">Espacio privado</string>
-    <string name="settings_launcher_label">Ajustes de Supernova</string>
+    <string name="settings_launcher_label">Ajustes de k4cher</string>
     <string name="lock_method">Método de bloqueo de pantalla</string>
     <string name="lock_method_accessibility">Servicio de accesibilidad</string>
     <string name="lock_method_device_admin">Administrador de dispositivos</string>

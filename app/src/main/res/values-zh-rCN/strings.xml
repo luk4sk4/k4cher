@@ -854,7 +854,7 @@
     <string name="action_open_feed">信息流页面</string>
     <string name="action_voice_search">语音搜索</string>
     <string name="action_private_space">私密空间</string>
-    <string name="settings_launcher_label">Supernova 设置</string>
+    <string name="settings_launcher_label">k4cher 设置</string>
     <string name="lock_method">锁定屏幕的方式</string>
     <string name="lock_method_accessibility">无障碍服务</string>
     <string name="lock_method_device_admin">设备管理应用</string>

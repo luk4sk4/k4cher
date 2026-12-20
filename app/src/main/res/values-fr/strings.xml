@@ -890,7 +890,7 @@
     <string name="action_open_feed">Page du flux</string>
     <string name="action_voice_search">Recherche vocale</string>
     <string name="action_private_space">Espace privé</string>
-    <string name="settings_launcher_label">Paramètres de Supernova</string>
+    <string name="settings_launcher_label">Paramètres de k4cher</string>
     <string name="lock_method">Méthode de verrouillage de l’écran</string>
     <string name="lock_method_accessibility">Service d’accessibilité</string>
     <string name="lock_method_device_admin">Administrateur de l’appareil</string>

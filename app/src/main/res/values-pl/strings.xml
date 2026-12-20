@@ -908,7 +908,7 @@
     <string name="action_open_feed">Strona kanału informacji</string>
     <string name="action_voice_search">Wyszukiwanie głosowe</string>
     <string name="action_private_space">Przestrzeń prywatna</string>
-    <string name="settings_launcher_label">Ustawienia Supernova</string>
+    <string name="settings_launcher_label">Ustawienia k4cher</string>
     <string name="lock_method">Metoda blokowania ekranu</string>
     <string name="lock_method_accessibility">Usługa ułatwień dostępu</string>
     <string name="lock_method_device_admin">Administrator urządzenia</string>

@@ -908,7 +908,7 @@
     <string name="action_open_feed">Страница ленты</string>
     <string name="action_voice_search">Голосовой поиск</string>
     <string name="action_private_space">Частное пространство</string>
-    <string name="settings_launcher_label">Настройки Supernova</string>
+    <string name="settings_launcher_label">Настройки k4cher</string>
     <string name="lock_method">Способ блокировки экрана</string>
     <string name="lock_method_accessibility">Сервис специальных возможностей</string>
     <string name="lock_method_device_admin">Администратор устройства</string>
