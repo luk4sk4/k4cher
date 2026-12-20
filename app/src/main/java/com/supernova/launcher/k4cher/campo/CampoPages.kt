@@ -21,6 +21,9 @@ class CampoPages internal constructor(root: View, pages: List<View>) {
     private val dots: CampoDots = root.findViewById(R.id.campoDots)
     private var sideStream = false
 
+    // Told each time a page settles into view, by its place.
+    var onSelected: ((Int) -> Unit)? = null
+
     init {
         pager.adapter = Adapter(pages)
         pager.offscreenPageLimit = pages.size - 1
@@ -37,6 +40,7 @@ class CampoPages internal constructor(root: View, pages: List<View>) {
             // pages were stopped) may report no scroll at all: settle here.
             override fun onPageSelected(position: Int) {
                 if (pager.scrollState == ViewPager2.SCROLL_STATE_IDLE) dots.setPosition(position.toFloat())
+                onSelected?.invoke(position)
             }
 
             override fun onPageScrollStateChanged(state: Int) {
@@ -44,6 +48,8 @@ class CampoPages internal constructor(root: View, pages: List<View>) {
             }
         })
     }
+
+    val current: Int get() = pager.currentItem
 
     val isHome: Boolean get() = pager.currentItem == HOME && pager.scrollState == ViewPager2.SCROLL_STATE_IDLE
 
@@ -93,6 +99,7 @@ class CampoPages internal constructor(root: View, pages: List<View>) {
     companion object {
         // INICIO's place among the five, in the middle.
         const val HOME = 2
+        const val READINGS = 3
 
         private val COLORS = listOf(
             R.color.campo_page_calendar, R.color.campo_page_tasks, R.color.campo_page_home,

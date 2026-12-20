@@ -70,11 +70,64 @@
     <string name="k4cher_campo_calendar_allow">allow</string>
     <string name="k4cher_campo_no_calendar_app">No calendar app to open</string>
     <string name="k4cher_campo_readings_title">readings</string>
-    <string name="k4cher_campo_readings_soon">Your book, your papers and the poem of the day will live here.</string>
     <string name="k4cher_campo_widgets_label">Widgets</string>
     <string name="k4cher_campo_widgets_title">gadgets</string>
     <string name="k4cher_campo_widget_add">+ add widget</string>
     <string name="k4cher_campo_widget_remove">Remove</string>
     <string name="k4cher_campo_glyph_clear" translatable="false">×</string>
     <string name="k4cher_campo_day_named" translatable="false">%1$s, %2$s</string>
+    <!-- CAMPO lecturas (k4cher/campo/reading, milestone 3). -->
+    <string name="k4cher_reading_current">reading now</string>
+    <string name="k4cher_reading_home">reading: %1$s</string>
+    <string name="k4cher_reading_percent">%1$s%%</string>
+    <string name="k4cher_reading_page_of">p. %1$s of %2$s</string>
+    <string name="k4cher_reading_empty">Add your first book or paper, and it will wait for you here.</string>
+    <string name="k4cher_reading_add">+ add</string>
+    <string name="k4cher_reading_substack_label">substack</string>
+    <string name="k4cher_reading_substack">substack · %1$s unread</string>
+    <string name="k4cher_reading_substack_none">Follow a Substack publication to read it here, calmly.</string>
+    <string name="k4cher_reading_substack_done">All read.</string>
+    <string name="k4cher_reading_add_feed">+ publication</string>
+    <string name="k4cher_reading_refresh">refresh</string>
+    <string name="k4cher_reading_refreshing">refreshing…</string>
+    <string name="k4cher_reading_refresh_failed">Couldn\'t reach the publications right now</string>
+    <string name="k4cher_reading_papers">papers in the queue</string>
+    <string name="k4cher_reading_papers_empty">No papers waiting.</string>
+    <string name="k4cher_reading_books">books</string>
+    <string name="k4cher_reading_poem">poem of the day · %1$s</string>
+    <string name="k4cher_reading_kind_title">What is it?</string>
+    <string name="k4cher_reading_book">Book</string>
+    <string name="k4cher_reading_paper">Paper</string>
+    <string name="k4cher_reading_add_confirm">Add</string>
+    <string name="k4cher_reading_untitled">Untitled</string>
+    <string name="k4cher_reading_open">Open</string>
+    <string name="k4cher_reading_rename">Rename</string>
+    <string name="k4cher_reading_save">Save</string>
+    <string name="k4cher_reading_make_book">It\'s a book</string>
+    <string name="k4cher_reading_make_paper">It\'s a paper</string>
+    <string name="k4cher_reading_mark_finished">Mark as finished</string>
+    <string name="k4cher_reading_mark_unfinished">Mark as not finished</string>
+    <string name="k4cher_reading_remove">Remove</string>
+    <string name="k4cher_reading_feed_title">Follow a publication</string>
+    <string name="k4cher_reading_feed_hint">name, name.substack.com or a feed address</string>
+    <string name="k4cher_reading_feed_follow">Follow</string>
+    <string name="k4cher_reading_feed_invalid">That doesn\'t look like a publication</string>
+    <string name="k4cher_reading_feed_exists">You already follow it</string>
+    <string name="k4cher_reading_feed_failed">Couldn\'t read that publication\'s feed</string>
+    <string name="k4cher_reading_post_read">Mark as read</string>
+    <string name="k4cher_reading_unfollow">Unfollow %1$s</string>
+    <string name="k4cher_reading_no_app">No app on this phone opens this file. Install an EPUB reader.</string>
+    <string name="k4cher_reading_app_on">Count as reading</string>
+    <string name="k4cher_reading_app_off">Stop counting as reading</string>
+    <string name="k4cher_reading_task">Reading</string>
+    <string name="k4cher_reader_page">p. %1$s / %2$s</string>
+    <string name="k4cher_reader_error">This document can\'t be opened. It may have been moved or deleted.</string>
+    <string name="k4cher_article_web">see it on the web</string>
+    <string name="k4cher_poem_label">poem of the day</string>
+    <string name="k4cher_gate_instead">instead</string>
+    <string name="k4cher_gate_read_continue">Continue with %1$s</string>
+    <string name="k4cher_gate_read_page">p. %1$s</string>
+    <string name="k4cher_gate_read_poem">or read a poem (1 min)</string>
+    <string name="k4cher_reading_pdf" translatable="false">pdf</string>
+    <string name="k4cher_reading_epub" translatable="false">epub</string>
 </resources>

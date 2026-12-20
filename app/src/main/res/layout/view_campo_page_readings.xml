@@ -1,43 +1,265 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- k4cher CAMPO: lecturas, right of INICIO. A calm placeholder until
-     milestone 3 brings the book, the papers and the poem of the day. -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- k4cher CAMPO: lecturas, right of INICIO (campo-pila.html, row 1). The
+     reading field: what you are reading now with its progress, the unread
+     posts of the publications you follow and the papers waiting; below it,
+     on a darker field of its own, the poem of the day. Rows are filled in
+     by ReadingsPage; the fields' colours are FieldDrawables set there. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
+    android:clipToPadding="false"
+    android:overScrollMode="never"
     android:paddingStart="@dimen/campo_page_inset"
     android:paddingTop="8dp"
     android:paddingEnd="@dimen/campo_page_inset"
-    android:paddingBottom="@dimen/campo_dots_room">
+    android:paddingBottom="@dimen/campo_dots_room"
+    android:scrollbars="none">
 
     <LinearLayout
-        android:id="@+id/campoReadingsField"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="400dp"
-        android:orientation="vertical"
-        android:padding="@dimen/campo_field_pad">
+        android:orientation="vertical">
 
-        <TextView
-            style="@style/CampoTitle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="@string/k4cher_campo_readings_title" />
-
-        <TextView
-            style="@style/CampoLine"
+        <LinearLayout
+            android:id="@+id/campoReadingsField"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="22dp"
-            android:lineSpacingMultiplier="1.3"
-            android:text="@string/k4cher_campo_readings_soon"
-            android:textSize="20sp" />
-    </LinearLayout>
+            android:minHeight="400dp"
+            android:orientation="vertical"
+            android:padding="@dimen/campo_field_pad">
 
-    <!-- Milestone 3's poem field goes here. -->
-    <Space
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1" />
-</LinearLayout>
+            <TextView
+                style="@style/CampoTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/k4cher_campo_readings_title" />
+
+            <!-- What "sigues en" points at; gone while the library is empty. -->
+            <LinearLayout
+                android:id="@+id/readingCurrent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:background="?attr/selectableItemBackground"
+                android:orientation="vertical"
+                android:paddingTop="4dp"
+                android:paddingBottom="6dp"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <TextView
+                    style="@style/CampoLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/k4cher_reading_current" />
+
+                <TextView
+                    android:id="@+id/readingCurrentTitle"
+                    style="@style/CampoTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:ellipsize="end"
+                    android:maxLines="2"
+                    android:textSize="30sp"
+                    tools:text="Ficciones" />
+
+                <TextView
+                    android:id="@+id/readingCurrentMeta"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:alpha="0.75"
+                    android:textColor="@color/campo_ink"
+                    android:textSize="11sp"
+                    tools:text="epub · p. 112 de 330" />
+
+                <include
+                    android:id="@+id/readingCurrentProgress"
+                    layout="@layout/view_campo_progress"
+                    android:layout_width="match_parent"
+                    android:layout_height="2dp"
+                    android:layout_marginTop="8dp" />
+            </LinearLayout>
+
+            <!-- An empty library invites the first document. -->
+            <LinearLayout
+                android:id="@+id/readingEmpty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:orientation="vertical"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <TextView
+                    style="@style/CampoLine"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:lineSpacingMultiplier="1.25"
+                    android:text="@string/k4cher_reading_empty"
+                    android:textSize="20sp" />
+
+                <TextView
+                    android:id="@+id/readingEmptyAdd"
+                    style="@style/CampoButtonLine"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/k4cher_reading_add" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/readingPostsLabel"
+                style="@style/CampoLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="@string/k4cher_reading_substack_label" />
+
+            <LinearLayout
+                android:id="@+id/readingPosts"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/readingPostsEmpty"
+                style="@style/CampoLine"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:alpha="0.7"
+                android:textSize="16sp"
+                android:visibility="gone"
+                tools:text="@string/k4cher_reading_substack_none"
+                tools:visibility="visible" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/readingAddFeed"
+                    style="@style/CampoButtonLine"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/k4cher_reading_add_feed"
+                    android:textSize="16sp" />
+
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <TextView
+                    android:id="@+id/readingRefresh"
+                    style="@style/CampoButtonLine"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:alpha="0.7"
+                    android:text="@string/k4cher_reading_refresh"
+                    android:textSize="16sp"
+                    android:visibility="gone"
+                    tools:visibility="visible" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/CampoLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="@string/k4cher_reading_papers" />
+
+            <LinearLayout
+                android:id="@+id/readingQueue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/readingQueueEmpty"
+                style="@style/CampoLine"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:alpha="0.7"
+                android:text="@string/k4cher_reading_papers_empty"
+                android:textSize="16sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/readingAdd"
+                style="@style/CampoButtonLine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/k4cher_reading_add"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/readingBooksLabel"
+                style="@style/CampoLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="@string/k4cher_reading_books"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/readingBooks"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:orientation="vertical" />
+        </LinearLayout>
+
+        <!-- The poem of the day, whole, on its own darker field. -->
+        <LinearLayout
+            android:id="@+id/readingPoemField"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/campo_field_pad"
+            android:paddingTop="20dp"
+            android:paddingEnd="18dp"
+            android:paddingBottom="22dp">
+
+            <TextView
+                android:id="@+id/readingPoemLabel"
+                style="@style/CampoLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                tools:text="poema de hoy · Rima XXI" />
+
+            <TextView
+                android:id="@+id/readingPoemText"
+                style="@style/CampoLine"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:lineSpacingMultiplier="1.38"
+                android:textSize="19sp"
+                android:textStyle="italic"
+                tools:text="¿Qué es poesía?, dices mientras clavas\nen mi pupila tu pupila azul." />
+
+            <TextView
+                android:id="@+id/readingPoemAuthor"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:alpha="0.7"
+                android:fontFamily="serif"
+                android:textColor="@color/campo_ink"
+                android:textSize="14sp"
+                tools:text="Gustavo Adolfo Bécquer · 1871" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

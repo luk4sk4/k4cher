@@ -507,6 +507,10 @@ class LauncherActivity :
     private fun addCampoPinRow(menu: SupernovaPopupMenu, app: LaunchableApp) {
         val home = campo ?: return
         menu.addRow(home.pinRowLabel(app), R.drawable.ic_menu_add) { home.togglePin(app) }
+        val reading = com.supernova.launcher.k4cher.campo.reading.ReadingApps
+        menu.addRow(reading.rowLabel(this, app.packageName), R.drawable.ic_menu_reading) {
+            reading.toggle(this, app.packageName)
+        }
     }
 
     private val campoHost = object : com.supernova.launcher.k4cher.campo.CampoHome.Host {

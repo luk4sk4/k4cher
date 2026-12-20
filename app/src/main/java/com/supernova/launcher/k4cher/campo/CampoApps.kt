@@ -14,6 +14,7 @@ import com.supernova.launcher.R
 import com.supernova.launcher.data.LaunchableApp
 import com.supernova.launcher.k4cher.CensorLevel
 import com.supernova.launcher.k4cher.Gate
+import com.supernova.launcher.k4cher.campo.reading.ReadingApps
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -96,6 +97,10 @@ internal class CampoApps(
         PopupMenu(activity, anchor).apply {
             menu.add(R.string.k4cher_campo_unpin).setOnMenuItemClickListener { unpin(app); true }
             menu.add(host.censorRow(app)).setOnMenuItemClickListener { host.pickLevel(app); true }
+            menu.add(ReadingApps.rowLabel(activity, app.packageName)).setOnMenuItemClickListener {
+                ReadingApps.toggle(activity, app.packageName)
+                true
+            }
             menu.add(R.string.app_info).setOnMenuItemClickListener { host.openAppInfo(app); true }
             show()
         }

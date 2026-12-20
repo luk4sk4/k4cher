@@ -31,4 +31,8 @@
     <!-- A task's box, empty and done. -->
     <color name="campo_ink_box">#99F4EFE8</color>
     <color name="campo_ink_box_done">#BFF4EFE8</color>
+    <!-- Lecturas: the poem's darker field, and the faint rest of a
+         progress line. -->
+    <color name="campo_poem_field">#2F3B44</color>
+    <color name="campo_ink_track">#2EF4EFE8</color>
 </resources>

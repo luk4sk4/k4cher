@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- k4cher CAMPO: the PDF reader. The pages one under another on CAMPO's
+     dark ground, the title in a quiet strip on top and the page at the
+     foot. The ground is the window's background, set in ReaderActivity. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/readerRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/readerPages"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingStart="8dp"
+        android:paddingTop="52dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="44dp"
+        android:scrollbars="none" />
+
+    <TextView
+        android:id="@+id/readerTitle"
+        style="@style/CampoLine"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:background="@color/campo_bg"
+        android:ellipsize="end"
+        android:gravity="center_vertical"
+        android:maxLines="1"
+        android:paddingStart="22dp"
+        android:paddingEnd="22dp"
+        android:textSize="17sp"
+        android:textStyle="italic"
+        tools:text="ORB-SLAM3" />
+
+    <TextView
+        android:id="@+id/readerPage"
+        style="@style/CampoLabel"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:layout_gravity="bottom"
+        android:alpha="1"
+        android:background="@color/campo_bg"
+        android:fontFeatureSettings="tnum"
+        android:gravity="center"
+        android:textAllCaps="false"
+        tools:text="p. 12 / 40" />
+
+    <TextView
+        android:id="@+id/readerError"
+        style="@style/CampoLine"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:padding="32dp"
+        android:text="@string/k4cher_reader_error"
+        android:visibility="gone" />
+</FrameLayout>

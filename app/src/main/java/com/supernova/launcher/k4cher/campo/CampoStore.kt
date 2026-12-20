@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -26,17 +27,28 @@ private val Context.campoStore by preferencesDataStore(
 )
 
 // Whether CAMPO stands in for Supernova's home (on unless turned off), the
-// apps pinned to it, and the widgets on its widgets page (their host ids, in
-// order). One per process.
+// apps pinned to it, the widgets on its widgets page (their host ids, in
+// order) and the apps whose time counts as reading (by package). One per
+// process.
 class CampoStore private constructor(context: Context) {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val store = context.applicationContext.campoStore
 
-    class Snapshot(val enabled: Boolean, val pins: List<String>?, val widgets: List<Int>)
+    class Snapshot(
+        val enabled: Boolean,
+        val pins: List<String>?,
+        val widgets: List<Int>,
+        val readingApps: Set<String>
+    )
 
     val snapshot: StateFlow<Snapshot?> = store.data
-        .map { Snapshot(it[ENABLED] ?: true, CampoPins.decode(it[PINS]), decodeWidgets(it[WIDGETS])) }
+        .map {
+            Snapshot(
+                it[ENABLED] ?: true, CampoPins.decode(it[PINS]), decodeWidgets(it[WIDGETS]),
+                it[READING_APPS].orEmpty()
+            )
+        }
         .stateIn(scope, SharingStarted.Eagerly, null)
 
     // Read once at the launcher's start, before its first frame: a small
@@ -65,6 +77,19 @@ class CampoStore private constructor(context: Context) {
 
     fun removeWidget(appWidgetId: Int) = editWidgets { it - appWidgetId }
 
+    fun isReadingApp(packageName: String): Boolean = snapshot.value?.readingApps?.contains(packageName) == true
+
+    // An app read in (a Kindle, an EPUB reader): its time today cools the
+    // clock field instead of warming it.
+    fun setReadingApp(packageName: String, reading: Boolean) {
+        scope.launch {
+            store.edit {
+                val apps = it[READING_APPS].orEmpty()
+                it[READING_APPS] = if (reading) apps + packageName else apps - packageName
+            }
+        }
+    }
+
     private fun editWidgets(change: (List<Int>) -> List<Int>) {
         scope.launch {
             store.edit { it[WIDGETS] = change(decodeWidgets(it[WIDGETS])).joinToString(",") }
@@ -75,6 +100,7 @@ class CampoStore private constructor(context: Context) {
         private val WIDGETS: Preferences.Key<String> = stringPreferencesKey("widgets")
         private val ENABLED: Preferences.Key<Boolean> = booleanPreferencesKey("enabled")
         private val PINS: Preferences.Key<String> = stringPreferencesKey("pins")
+        private val READING_APPS: Preferences.Key<Set<String>> = stringSetPreferencesKey("readingApps")
 
         // Holds the application context only, which lives as long as the process.
         @android.annotation.SuppressLint("StaticFieldLeak")

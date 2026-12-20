@@ -27,6 +27,24 @@ class CampoWarmthTest {
     }
 
     @Test
+    fun `reading cools the field by as much as it lasts`() {
+        assertEquals(0.5f, CampoWarmth.fraction(2 * hour, hour), 1e-6f)
+        assertEquals(0f, CampoWarmth.fraction(hour, hour), 0f)
+        // More reading than scrolling stays cool, never below.
+        assertEquals(0f, CampoWarmth.fraction(hour, 3 * hour), 0f)
+        assertEquals(1f, CampoWarmth.fraction(4 * hour, hour), 0f)
+        assertEquals(0.25f, CampoWarmth.fraction(hour, hour / 2), 1e-6f)
+    }
+
+    @Test
+    fun `only reading apps count as reading, whatever their level`() {
+        val byPackage = mapOf("kindle" to hour, "insta" to 2 * hour, "moon" to hour / 4)
+        val reading = setOf("kindle", "moon", "unused")
+        assertEquals(hour + hour / 4, CampoWarmth.readingAppMillis(byPackage, reading::contains))
+        assertEquals(0L, CampoWarmth.readingAppMillis(byPackage) { false })
+    }
+
+    @Test
     fun `blend reaches both ends and the middle`() {
         assertEquals(0xFF000000.toInt(), CampoWarmth.blend(0xFF000000.toInt(), 0xFFFFFFFF.toInt(), 0f))
         assertEquals(0xFFFFFFFF.toInt(), CampoWarmth.blend(0xFF000000.toInt(), 0xFFFFFFFF.toInt(), 1f))

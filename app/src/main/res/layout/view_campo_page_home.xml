@@ -59,6 +59,21 @@
             android:visibility="gone"
             tools:text="próximo: mañana 09:00 · Control"
             tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/campoReading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:background="?attr/selectableItemBackground"
+            android:ellipsize="end"
+            android:fontFamily="serif"
+            android:maxLines="1"
+            android:textColor="@color/campo_ink"
+            android:textSize="16sp"
+            android:visibility="gone"
+            tools:text="sigues en: Ficciones · 34 %"
+            tools:visibility="visible" />
     </LinearLayout>
 
     <LinearLayout

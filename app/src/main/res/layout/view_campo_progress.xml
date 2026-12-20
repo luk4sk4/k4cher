@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- k4cher CAMPO: a hairline of progress, the part read in ink and the
+     rest faint. ReadingViews.progress sets the two weights. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="2dp"
+    android:importantForAccessibility="no"
+    android:orientation="horizontal">
+
+    <View
+        android:id="@+id/progressDone"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="0"
+        android:background="@color/campo_ink" />
+
+    <View
+        android:id="@+id/progressLeft"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="@color/campo_ink_track" />
+</LinearLayout>

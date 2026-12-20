@@ -16,6 +16,7 @@ import com.supernova.launcher.R
 import com.supernova.launcher.feed.CalendarCardSource
 import com.supernova.launcher.k4cher.FocusStore
 import com.supernova.launcher.k4cher.UsageReader
+import com.supernova.launcher.k4cher.campo.reading.ReadingStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -72,14 +73,18 @@ internal class CampoClock(private val activity: ComponentActivity, root: View) {
             .ifEmpty { activity.getString(R.string.k4cher_campo_today) }
     }
 
-    // Read on every return home; the cool colour without usage access.
+    // Read on every return home; the cool colour without usage access. Reading
+    // today, in k4cher's readers or in reading apps, cools it back.
     fun refreshWarmth(packages: Set<String>) {
         activity.lifecycleScope.launch {
             val fraction = withContext(Dispatchers.Default) {
                 val focus = FocusStore.get(activity)
-                UsageReader.todayMillisByPackage(activity, packages)
-                    ?.let { CampoWarmth.fraction(CampoWarmth.censoredMillis(it, focus::levelOf)) }
-                    ?: 0f
+                val campo = CampoStore.get(activity)
+                val ownReading = ReadingStore.get(activity).read().day.on(LocalDate.now())
+                UsageReader.todayMillisByPackage(activity, packages)?.let {
+                    val reading = ownReading + CampoWarmth.readingAppMillis(it, campo::isReadingApp)
+                    CampoWarmth.fraction(CampoWarmth.censoredMillis(it, focus::levelOf), reading)
+                } ?: 0f
             }
             field.animateTo(CampoWarmth.gradient(fraction), CampoWarmth.STOPS)
         }

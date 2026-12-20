@@ -24,7 +24,8 @@ import kotlinx.coroutines.withContext
 // k4cher: the pause in front of a censored or half-censored app. It only
 // decides; the launcher does the opening (its animation, its shortcuts),
 // told by the result: OK opens the app asked for, OK with EXTRA_CHOSEN opens
-// that free app instead, anything else opens nothing.
+// that free app instead, anything else opens nothing (as when the user picks
+// reading instead, GateReading).
 //
 // The countdown only runs while this screen is in front: leaving to wait it
 // out somewhere else doesn't count.
@@ -68,6 +69,8 @@ class GateActivity : ComponentActivity() {
         binding.gateOpen.setOnClickListener { openTarget() }
         binding.gateNotNow.setOnClickListener { finish() }
 
+        // Reading first, above the free apps; it closes the gate on its own.
+        com.supernova.launcher.k4cher.campo.reading.GateReading(this, binding.root)
         renderFree()
         renderButton()
         lifecycleScope.launch {

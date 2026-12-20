@@ -19,6 +19,8 @@ import com.supernova.launcher.databinding.ActivityLauncherBinding
 import com.supernova.launcher.k4cher.FocusStore
 import com.supernova.launcher.k4cher.Gate
 import com.supernova.launcher.k4cher.campo.calendar.CalendarPage
+import com.supernova.launcher.k4cher.campo.reading.HomeReadingLine
+import com.supernova.launcher.k4cher.campo.reading.ReadingsPage
 import com.supernova.launcher.k4cher.campo.tasks.TasksPage
 import com.supernova.launcher.ui.LauncherUiState
 import kotlinx.coroutines.flow.StateFlow
@@ -59,19 +61,21 @@ class CampoHome private constructor(
     private val apps = CampoApps(activity, home, host) { togglePin(it) }
     private val calendar = CalendarPage(activity, inflate(R.layout.view_campo_page_calendar))
     private val tasks = TasksPage(activity, inflate(R.layout.view_campo_page_tasks))
-    private val readings = inflate(R.layout.view_campo_page_readings)
+    private val readings = ReadingsPage(activity, inflate(R.layout.view_campo_page_readings))
     private val widgets = WidgetsPage(activity, inflate(R.layout.view_campo_page_widgets), host)
 
     // In swipe order; INICIO in the middle.
-    val pages = CampoPages(root, listOf(calendar.view, tasks.view, home, readings, widgets.view))
+    val pages = CampoPages(root, listOf(calendar.view, tasks.view, home, readings.view, widgets.view))
 
     init {
-        FieldDrawable.paint(readings.findViewById(R.id.campoReadingsField), R.color.campo_page_readings)
+        HomeReadingLine(activity, home)
+        pages.onSelected = { if (it == CampoPages.READINGS) readings.onShown() }
         applyInsets()
         activity.lifecycle.addObserver(object : DefaultLifecycleObserver {
             override fun onStart(owner: LifecycleOwner) {
                 clock.calendar.onShown()
                 music.media.onShown()
+                if (pages.current == CampoPages.READINGS) readings.onShown()
             }
 
             override fun onResume(owner: LifecycleOwner) = clock.refreshWarmth(launchablePackages())

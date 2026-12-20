@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- k4cher CAMPO: the poem of the day on a field of its own, in serif
+     italics, with its author and year. A tap anywhere closes it. The
+     fields' colour is a FieldDrawable set in PoemActivity. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/poemScroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    android:paddingStart="12dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="12dp"
+    android:paddingBottom="20dp">
+
+    <LinearLayout
+        android:id="@+id/poemField"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:orientation="vertical"
+        android:paddingStart="30dp"
+        android:paddingTop="40dp"
+        android:paddingEnd="26dp"
+        android:paddingBottom="40dp">
+
+        <TextView
+            android:id="@+id/poemLabel"
+            style="@style/CampoLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/k4cher_poem_label" />
+
+        <TextView
+            android:id="@+id/poemTitle"
+            style="@style/CampoTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:textSize="30sp"
+            tools:text="Rima XXI" />
+
+        <TextView
+            android:id="@+id/poemText"
+            style="@style/CampoLine"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:lineSpacingMultiplier="1.38"
+            android:textSize="21sp"
+            android:textStyle="italic"
+            tools:text="¿Qué es poesía?, dices mientras clavas\nen mi pupila tu pupila azul." />
+
+        <TextView
+            android:id="@+id/poemAuthor"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="26dp"
+            android:alpha="0.75"
+            android:fontFamily="serif"
+            android:textColor="@color/campo_ink"
+            android:textSize="15sp"
+            tools:text="Gustavo Adolfo Bécquer · 1871" />
+    </LinearLayout>
+</ScrollView>
