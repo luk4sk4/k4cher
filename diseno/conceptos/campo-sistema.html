@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>k4cher · CAMPO · sistema</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+@property --s { syntax: '<integer>'; inherits: false; initial-value: 40; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#E9E4DC;color:#2A2522;font-family:Inter,system-ui,sans-serif;padding:48px 20px 80px}
+header{max-width:1560px;margin:0 auto 44px;display:grid;grid-template-columns:400px 1fr;gap:48px;align-items:end}
+.tag{font-size:11px;letter-spacing:.22em;color:#8a7f74;margin-bottom:12px}
+header h1{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:100px;line-height:.9;font-style:italic}
+header h1 small{font-size:40px;color:#B85A3C}
+.idea{font-family:'Instrument Serif',Georgia,serif;font-size:25px;line-height:1.3;max-width:860px}
+header ul{list-style:none;margin-top:16px;font-size:13px;line-height:1.6;color:#5d554e;columns:2;column-gap:40px;font-weight:300}
+header li{break-inside:avoid;margin-bottom:8px}
+header li b{font-weight:500;color:#2A2522}
+.row{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;max-width:1700px;margin:0 auto}
+figure{display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:30px}
+figcaption{font-size:11px;letter-spacing:.18em;color:#8a7f74;text-transform:uppercase;max-width:360px;text-align:center}
+.phone{width:360px;height:780px;border-radius:46px;padding:9px;background:#1d1b19;box-shadow:0 30px 60px rgba(60,40,20,.25)}
+.screen{width:100%;height:100%;border-radius:38px;overflow:hidden;position:relative;background:#2B2826;color:#F4EFE8}
+.status{position:relative;z-index:3;height:30px;display:flex;justify-content:space-between;align-items:center;padding:6px 26px 0;font-size:10.5px;opacity:.75}
+.se{font-family:'Instrument Serif',Georgia,serif}
+.it{font-style:italic}
+.sm{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;opacity:.65;font-family:Inter,sans-serif}
+.f{position:absolute;border-radius:6px;filter:blur(6px)}
+.abs{position:absolute;z-index:2}
+.clock{font-family:'Instrument Serif',Georgia,serif;font-size:84px;line-height:1}
+.apps10{font-family:'Instrument Serif',Georgia,serif;font-size:23px;line-height:1.36}
+.apps10 .h{opacity:.55}.apps10 .c{opacity:.22}
+.line{font-family:'Instrument Serif',Georgia,serif;font-size:16px;line-height:1.35}
+.line b{font-weight:400;font-style:italic}
+.hr{height:1px;background:rgba(244,239,232,.16)}
+.dots{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:6px;z-index:3}
+.dots i{display:block;width:14px;height:5px;border-radius:2px;opacity:.45;filter:blur(.6px)}
+.dots i.on{width:26px;opacity:1}
+/* calendar */
+.tick{position:absolute;left:0;font-size:9px;opacity:.45;font-family:Inter}
+.ev{position:absolute;border-radius:4px;filter:blur(1.2px)}
+.evt{position:absolute;z-index:2;font-family:'Instrument Serif',Georgia,serif;font-size:15px;line-height:1.1}
+.evt small{display:block;font-family:Inter;font-size:9px;opacity:.7;letter-spacing:.06em}
+.now{position:absolute;height:1.5px;background:#F4EFE8;z-index:3;box-shadow:0 0 6px rgba(244,239,232,.6)}
+.now::before{content:"";position:absolute;left:-4px;top:-3px;width:7px;height:7px;border-radius:50%;background:#F4EFE8}
+/* widgets */
+.wlab{font-size:9px;letter-spacing:.18em;text-transform:uppercase;opacity:.5;margin-bottom:6px}
+.wf{border-radius:8px;background:rgba(244,239,232,.05);box-shadow:inset 0 0 0 1px rgba(244,239,232,.1);padding:12px;overflow:hidden}
+.wf .tint{filter:saturate(.35) brightness(.92);border-radius:14px;overflow:hidden}
+.weather{background:linear-gradient(160deg,#3B82D6,#5BB0F0);color:#fff;padding:14px 16px;font-family:Arial,sans-serif;display:flex;justify-content:space-between;align-items:center}
+.weather .t{font-size:44px;font-weight:300;line-height:1}
+.weather .d{font-size:11px;line-height:1.5;text-align:right}
+.weather .days{display:flex;gap:12px;font-size:10px;margin-top:6px}
+.music{background:#1DB06A;color:#fff;padding:12px 14px;font-family:Arial,sans-serif;display:flex;gap:12px;align-items:center}
+.music .art{width:52px;height:52px;border-radius:6px;background:linear-gradient(135deg,#F2C36B,#E0765F)}
+.music .tt{font-size:13px;font-weight:700}.music .ar{font-size:11px;opacity:.85}
+.music .pb{height:3px;background:rgba(255,255,255,.35);margin-top:8px;border-radius:2px;position:relative}
+.music .pb::after{content:"";position:absolute;left:0;top:0;bottom:0;width:38%;background:#fff;border-radius:2px}
+.music .ctl{display:flex;gap:16px;font-size:13px;margin-top:6px}
+.addw{border:1px dashed rgba(244,239,232,.25);border-radius:8px;padding:16px;text-align:center;font-family:'Instrument Serif',Georgia,serif;font-size:18px;opacity:.6}
+/* centralita */
+.task{display:flex;gap:10px;align-items:baseline;font-family:'Instrument Serif',Georgia,serif;font-size:18px;line-height:1.5}
+.task i{display:inline-block;width:11px;height:11px;border:1px solid rgba(244,239,232,.6);border-radius:2px;flex:none;transform:translateY(1px)}
+.task i.ok{background:rgba(244,239,232,.75)}
+.task.done{opacity:.45;text-decoration:line-through}
+.card{border-radius:8px;background:rgba(244,239,232,.07);padding:12px 14px;font-family:'Instrument Serif',Georgia,serif;font-size:19px;line-height:1.25}
+.btnline{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:18px;border-bottom:1px solid rgba(244,239,232,.35);display:inline-block;padding-bottom:2px}
+/* reading */
+.prog{height:2px;background:rgba(244,239,232,.18);position:relative;margin-top:8px}
+.prog i{position:absolute;left:0;top:0;bottom:0;background:#F4EFE8}
+.poem{font-family:'Instrument Serif',Georgia,serif;font-size:20px;line-height:1.38;font-style:italic}
+/* gate */
+.gfield{animation:fade 40s linear forwards}
+@keyframes fade{to{background:#7D7A76}}
+.gcore{position:absolute;border-radius:6px;filter:blur(14px);background:#D96446;animation:breath 8s ease-in-out infinite,fade2 40s linear forwards}
+@keyframes breath{0%,100%{transform:scale(.8);opacity:.55}50%{transform:scale(1.05);opacity:1}}
+@keyframes fade2{to{background:#A7A29C}}
+.gnum{font-family:'Instrument Serif',Georgia,serif;font-size:54px;line-height:1;text-align:center;counter-reset:s var(--s);animation:cd 40s steps(40) forwards}
+.gnum::before{content:counter(s)}
+@keyframes cd{from{--s:40}to{--s:0}}
+.gbr::before{content:"inspira";animation:bt 8s steps(1) infinite}
+@keyframes bt{0%{content:"inspira"}50%{content:"suelta"}}
+.ga{font-family:'Instrument Serif',Georgia,serif;font-size:29px;line-height:1.05}
+.gb{font-family:'Instrument Serif',Georgia,serif;font-size:21px;opacity:.75;margin-top:6px}
+.gask{border-bottom:1px solid rgba(244,239,232,.4);padding-bottom:5px;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:18px;opacity:.85}
+.read-alt{border-radius:8px;padding:12px 14px;position:relative}
+.read-alt .bg{position:absolute;inset:0;border-radius:8px;filter:blur(4px);background:#4F6B78}
+.read-alt>div{position:relative}
+.yes{font-size:12px;opacity:.25;animation:on 0s 40s forwards}
+@keyframes on{to{opacity:.9;text-decoration:underline}}
+.no{font-family:'Instrument Serif',Georgia,serif;font-size:30px}
+
+.rowlab{max-width:1700px;margin:30px auto 18px;font-size:11px;letter-spacing:.22em;color:#8a7f74;text-transform:uppercase;text-align:center}
+.flow{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto;zoom:.72}
+.arrow{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:20px;color:#8a7f74;text-align:center;width:80px;line-height:1.2}
+.ic{width:22px;height:22px;stroke:#F4EFE8;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;row-gap:16px}
+.grid2 div{display:flex;align-items:center;gap:10px;font-family:'Instrument Serif',Georgia,serif;font-size:19px}
+.grid2 .h{opacity:.55}.grid2 .c{opacity:.22}
+.mstrip{display:flex;align-items:center;gap:10px;font-family:'Instrument Serif',Georgia,serif;font-size:15px}
+.mstrip .g{font-family:Inter;font-size:10px;opacity:.8}
+.tg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.tgl{position:relative;height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:8.5px;letter-spacing:.08em;text-transform:uppercase}
+.tgl .bg{position:absolute;inset:0;border-radius:8px;filter:blur(2px);background:rgba(244,239,232,.08)}
+.tgl.on .bg{background:rgba(244,239,232,.32)}
+.tgl>*:not(.bg){position:relative}
+.tgl .ext{position:absolute;right:6px;top:4px;font-size:11px;opacity:.7}
+.slider{position:relative;height:50px;border-radius:8px;overflow:hidden}
+.slider .b{position:absolute;inset:0;background:rgba(244,239,232,.08);filter:blur(1px)}
+.slider .v{position:absolute;left:0;top:0;bottom:0;filter:blur(2px)}
+.slider .lab{position:absolute;left:14px;top:0;bottom:0;display:flex;align-items:center;gap:10px;font-family:'Instrument Serif',Georgia,serif;font-size:17px;color:#2B2826}
+.vol{display:grid;grid-template-columns:1fr;gap:6px}
+.vrow{position:relative;height:18px;border-radius:4px;overflow:hidden}
+.vrow .b{position:absolute;inset:0;background:rgba(244,239,232,.07)}
+.vrow .v{position:absolute;left:0;top:0;bottom:0;background:rgba(244,239,232,.45);filter:blur(1px)}
+.vrow span{position:absolute;left:8px;top:2px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.nt{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid rgba(244,239,232,.1)}
+.nt .t{font-family:'Instrument Serif',Georgia,serif;font-size:16px;line-height:1.25}
+.nt .t small{display:block;font-family:Inter;font-size:9px;opacity:.6;letter-spacing:.08em}
+.held{position:relative;border-radius:8px;padding:12px 14px}
+.held .bg{position:absolute;inset:0;border-radius:8px;background:#6B5A6E;filter:blur(3px)}
+.held>*:not(.bg){position:relative}
+.sys{position:absolute;left:8px;right:8px;bottom:8px;background:#ECEEF1;color:#1f2329;border-radius:22px;padding:18px 20px;font-family:Roboto,Arial,sans-serif;z-index:6;box-shadow:0 -6px 30px rgba(0,0,0,.4)}
+.sys h4{font-weight:500;font-size:18px;margin-bottom:12px}
+.sys .r{display:flex;justify-content:space-between;align-items:center;padding:10px 0;font-size:14px;border-bottom:1px solid #d5d8dd}
+.sys .sw{width:36px;height:20px;border-radius:10px;background:#4a6fa5;position:relative}
+.sys .sw::after{content:"";position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff}
+.sys .bt{display:flex;justify-content:space-between;margin-top:14px;font-size:14px;color:#3b5f99;font-weight:500}
+.grp{border-top:1px solid rgba(244,239,232,.15);padding:10px 0}
+.grp .hd{display:flex;align-items:center;gap:10px;font-family:'Instrument Serif',Georgia,serif;font-size:19px}
+.grp .hd small{font-family:Inter;font-size:9px;letter-spacing:.1em;opacity:.6;text-transform:uppercase}
+.grp .hd .n{margin-left:auto;font-family:Inter;font-size:11px;opacity:.7}
+.grp .m{font-family:'Instrument Serif',Georgia,serif;font-size:15px;opacity:.8;padding:4px 0 0 32px;line-height:1.35}
+.feed{position:absolute;inset:30px 0 0 0;background:#C9CCD0;padding:12px}
+.feed .card{background:#E4E6E9;border-radius:10px;height:150px;margin-bottom:10px;padding:10px;font-family:Arial}
+.feed .card i{display:block;background:#B5B9BF;border-radius:4px;height:10px;margin-bottom:6px}
+.feed .card .img{height:80px;background:#A9AEB5;border-radius:6px;margin-top:8px}
+.vpanel{position:absolute;right:10px;top:200px;width:72px;height:300px;z-index:5;display:flex;gap:6px;padding:10px 8px}
+.vpanel .bg{position:absolute;inset:0;border-radius:14px;background:#2B2826;filter:blur(1px);opacity:.95}
+.vcol{position:relative;flex:1;border-radius:4px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.vcol .b{position:absolute;inset:0;background:rgba(244,239,232,.08)}
+.vcol .v{position:absolute;left:0;right:0;bottom:0;filter:blur(1px)}
+.vcol .ic{position:relative;width:14px;height:14px;margin-bottom:6px}
+.inp{border-bottom:1px solid rgba(244,239,232,.5);padding:8px 0;font-family:'Instrument Serif',Georgia,serif;font-size:19px}
+.inp.ph{opacity:.45;font-style:italic}
+.bigbtn{position:relative;padding:14px 16px;border-radius:8px;text-align:center;font-family:'Instrument Serif',Georgia,serif;font-size:21px}
+.bigbtn .bg{position:absolute;inset:0;border-radius:8px;filter:blur(2px);background:#5E6B57}
+.bigbtn span{position:relative}
+.fp{font-family:'Instrument Serif',Georgia,serif;font-size:46px;line-height:1.15;text-align:center;letter-spacing:.04em}
+.breathf{animation:bf 8s ease-in-out infinite}
+@keyframes bf{0%,100%{transform:scale(.85);opacity:.6}50%{transform:scale(1.03);opacity:1}}
+.chat{position:absolute;inset:30px 0 0 0;background:#E7E3DD;color:#222;font-family:Arial,sans-serif}
+.chat .top{background:#D3CEC6;padding:14px 18px;display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600}
+.chat .av{width:34px;height:34px;border-radius:50%;background:#8C8279}
+.bub{background:#fff;border-radius:14px 14px 14px 4px;padding:12px 14px;margin:14px 50px 6px 14px;font-size:14px;line-height:1.45;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.bub small{display:block;text-align:right;font-size:10px;color:#999;margin-top:4px}
+.ibtn{display:flex;gap:6px;margin:0 50px 0 14px}
+.ibtn span{flex:1;text-align:center;background:rgba(255,255,255,.7);border-radius:8px;padding:10px;font-size:14px;color:#3b5f99;font-weight:600}
+.share{font-family:'Instrument Serif',Georgia,serif;font-size:18px;line-height:1.6}
+.share i{font-style:normal;opacity:.5;font-size:14px}
+</style></head><body><svg width="0" height="0" style="position:absolute"><defs><symbol id="i-notes" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></symbol><symbol id="i-msg" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol><symbol id="i-cam" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M9 7l1.5-3h3L15 7"/></symbol><symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h7a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-7a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h7z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></symbol><symbol id="i-torch" viewBox="0 0 24 24"><path d="M8 3h8v4l-2 3v11h-4V10L8 7z"/><path d="M12 13v2"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z"/></symbol><symbol id="i-rot" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/></symbol><symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r=".8"/></symbol><symbol id="i-bt" viewBox="0 0 24 24"><path d="M7 7l10 10-5 4V3l5 4L7 17"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></symbol><symbol id="i-spk" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol><symbol id="i-alarm" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 9v4l3 2M4 5l3-2M20 5l-3-2"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></symbol><symbol id="i-game" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="5"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r=".8"/><circle cx="18" cy="13" r=".8"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol></defs></svg>
+<header><div><div class="tag">K4CHER · CAMPO · PILA · SISTEMA</div><h1>campo <small>sistema</small></h1></div>
+<div><p class="idea">Los menús del sistema también son campos: brillo que se aclara, volumen en tres franjas y notificaciones que esperan su turno. Lo que Android no deja tocar, se dice con honestidad.</p><ul><li><b>El panel de bajada es nuestro:</b> Android no deja retocar sus menús, así que k4cher dibuja los suyos con el mismo lenguaje de campos.</li><li><b>Brillo = un campo que se aclara</b> al arrastrarlo. El volumen son tres campos finos: multimedia, timbre y alarma.</li><li><b>Límite honesto:</b> wifi y bluetooth (↗) abren el panel del propio Android, porque una app no puede activarlos.</li><li><b>Notificaciones con tiempo propio:</b> las libres llegan al momento; las de apps censuradas se retienen y llegan juntas a las 12, 18 y 21.</li><li><b>Fase 4:</b> con permiso de accesibilidad, el volumen y el panel de campo aparecen también encima de cualquier app.</li><li><b>Emparejar con la Centralita:</b> la clave nace en el móvil; la Centralita guarda solo la parte pública y confirmas la huella en el chat.</li></ul></div></header>
+<div class="rowlab">fila 1 · panel de campo (deslizar hacia abajo en el inicio)</div><div class="flow"><figure><div class="phone"><div class="screen"><div class="status"><span>17:20</span><span>78%</span></div>
+<div class="abs sm" style="left:0;right:0;top:34px;text-align:center;opacity:.6">↓ panel</div>
+<div class="f" style="left:18px;right:18px;top:48px;height:206px;background:linear-gradient(180deg,#B85A3C 0%,#A85A45 62%,#5E6E78 100%)"></div>
+<div class="abs clock" style="left:34px;top:62px">17:20</div>
+<div class="abs sm" style="left:38px;top:150px">domingo 20 dic</div>
+<div class="abs line" style="left:38px;top:178px">próximo: <b>18:00 · Laboratorio</b><br>sigues en: <b>Ficciones · 34 %</b></div>
+<div class="f" style="left:18px;right:18px;top:264px;height:44px;background:#4A3F45;filter:blur(3px)"></div>
+<div class="abs" style="left:34px;right:34px;top:274px"><div class="mstrip"><span><i>Clair de lune</i> · Debussy</span><span style="margin-left:auto" class="g">❚❚</span><span class="g">⏭</span></div><div class="prog" style="margin-top:6px;height:1px"><i style="width:38%"></i></div></div>
+<div class="f" style="left:18px;right:18px;top:318px;height:378px;background:#3E4A55"></div>
+<div class="abs grid2" style="left:36px;right:30px;top:344px"><div class=""><svg class="ic" ><use href="#i-notes"/></svg>Notas</div><div class=""><svg class="ic" ><use href="#i-cal"/></svg>Calendario</div><div class=""><svg class="ic" ><use href="#i-chip"/></svg>Arduino</div><div class=""><svg class="ic" ><use href="#i-msg"/></svg>Mensajes</div><div class=""><svg class="ic" ><use href="#i-cam"/></svg>Cámara</div><div class=""><svg class="ic" ><use href="#i-music"/></svg>Música</div><div class=""><svg class="ic" ><use href="#i-book"/></svg>Kindle</div><div class="h"><svg class="ic" ><use href="#i-mail"/></svg>Correo</div><div class="h"><svg class="ic" ><use href="#i-globe"/></svg>Navegador</div><div class="c"><svg class="ic" ><use href="#i-grid"/></svg>Instagram</div></div>
+<div class="abs sm" style="left:0;right:0;bottom:34px;text-align:center;opacity:.45">↑ todas las apps</div><div class="dots"><i class="" style="background:#3E4A55"></i><i class="" style="background:#5E6B57"></i><i class="on" style="background:#B85A3C"></i><i class="" style="background:#4F6B78"></i><i class="" style="background:#5A4E57"></i></div></div></div><figcaption>inicio</figcaption></figure><div class="arrow">desliza ↓</div><figure><div class="phone"><div class="screen"><div class="status"><span>17:20</span><span>78%</span></div><div class="f" style="left:8px;right:8px;top:30px;bottom:30px;background:#2F3439;filter:blur(2px)"></div>
+<div class="abs" style="left:22px;right:22px;top:44px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px"><span class="se" style="font-size:34px">17:20</span><span class="sm">dom 20 dic · 78 %</span></div>
+  <div class="tg"><div class="tgl "><div class="bg"></div><svg class="ic" ><use href="#i-torch"/></svg><span>linterna</span></div><div class="tgl on"><div class="bg"></div><svg class="ic" ><use href="#i-moon"/></svg><span>no molestar</span></div><div class="tgl "><div class="bg"></div><svg class="ic" ><use href="#i-rot"/></svg><span>rotación</span></div><div class="tgl on"><div class="bg"></div><span class=ext>↗</span><svg class="ic" ><use href="#i-wifi"/></svg><span>wifi</span></div><div class="tgl "><div class="bg"></div><span class=ext>↗</span><svg class="ic" ><use href="#i-bt"/></svg><span>bluetooth</span></div></div>
+  <div class="sm" style="margin:6px 0 14px;opacity:.45">↗ abre el panel de Android: no deja activarlos desde fuera</div>
+  <div class="slider"><div class="b"></div><div class="v" style="width:62%;background:linear-gradient(90deg,#B7AFA4,#EDE6DB)"></div><div class="lab"><svg class="ic" style="stroke:#2B2826"><use href="#i-sun"/></svg>brillo</div></div>
+  <div class="sm" style="margin:6px 0 12px;opacity:.45">arrastra el campo: cuanto más claro, más brillo</div>
+  <div class="vol">
+    <div class="vrow"><div class="b"></div><div class="v" style="width:55%"></div><span>multimedia</span></div>
+    <div class="vrow"><div class="b"></div><div class="v" style="width:20%"></div><span>timbre</span></div>
+    <div class="vrow"><div class="b"></div><div class="v" style="width:80%"></div><span>alarma</span></div>
+  </div>
+  <div class="sm" style="margin:20px 0 4px">notificaciones · libres, al momento</div>
+  <div class="nt"><svg class="ic" ><use href="#i-msg"/></svg><div class="t">Mario: ¿vienes al lab a las 6?<small>MENSAJES · 17:12</small></div></div>
+  <div class="nt"><svg class="ic" ><use href="#i-cal"/></svg><div class="t">Laboratorio en 40 min · B2<small>CALENDARIO · 17:20</small></div></div>
+  <div class="held" style="margin-top:12px"><div class="bg"></div><div class="se" style="font-size:21px">retenidas: 12 <span class="sm" style="opacity:.85;margin-left:8px">próxima entrega 18:00 ›</span></div>
+  <div style="font-size:11px;opacity:.75;margin-top:4px">de apps censuradas · llegan juntas, no de una en una</div></div>
+</div><div class="handle" style="position:absolute;left:50%;margin-left:-22px;bottom:16px;width:44px;height:3px;border-radius:2px;background:rgba(244,239,232,.4)"></div></div></div><figcaption>panel de campo</figcaption></figure><div class="arrow">toca wifi ↗</div><figure><div class="phone"><div class="screen"><div class="status"><span>17:20</span><span>78%</span></div><div class="f" style="left:8px;right:8px;top:30px;bottom:30px;background:#2F3439;filter:blur(2px)"></div>
+<div class="abs" style="left:22px;right:22px;top:44px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px"><span class="se" style="font-size:34px">17:20</span><span class="sm">dom 20 dic · 78 %</span></div>
+  <div class="tg"><div class="tgl "><div class="bg"></div><svg class="ic" ><use href="#i-torch"/></svg><span>linterna</span></div><div class="tgl on"><div class="bg"></div><svg class="ic" ><use href="#i-moon"/></svg><span>no molestar</span></div><div class="tgl "><div class="bg"></div><svg class="ic" ><use href="#i-rot"/></svg><span>rotación</span></div><div class="tgl on"><div class="bg"></div><span class=ext>↗</span><svg class="ic" ><use href="#i-wifi"/></svg><span>wifi</span></div><div class="tgl "><div class="bg"></div><span class=ext>↗</span><svg class="ic" ><use href="#i-bt"/></svg><span>bluetooth</span></div></div>
+  <div class="sm" style="margin:6px 0 14px;opacity:.45">↗ abre el panel de Android: no deja activarlos desde fuera</div>
+  <div class="slider"><div class="b"></div><div class="v" style="width:62%;background:linear-gradient(90deg,#B7AFA4,#EDE6DB)"></div><div class="lab"><svg class="ic" style="stroke:#2B2826"><use href="#i-sun"/></svg>brillo</div></div>
+  <div class="sm" style="margin:6px 0 12px;opacity:.45">arrastra el campo: cuanto más claro, más brillo</div>
+  <div class="vol">
+    <div class="vrow"><div class="b"></div><div class="v" style="width:55%"></div><span>multimedia</span></div>
+    <div class="vrow"><div class="b"></div><div class="v" style="width:20%"></div><span>timbre</span></div>
+    <div class="vrow"><div class="b"></div><div class="v" style="width:80%"></div><span>alarma</span></div>
+  </div>
+  <div class="sm" style="margin:20px 0 4px">notificaciones · libres, al momento</div>
+  <div class="nt"><svg class="ic" ><use href="#i-msg"/></svg><div class="t">Mario: ¿vienes al lab a las 6?<small>MENSAJES · 17:12</small></div></div>
+  <div class="nt"><svg class="ic" ><use href="#i-cal"/></svg><div class="t">Laboratorio en 40 min · B2<small>CALENDARIO · 17:20</small></div></div>
+  <div class="held" style="margin-top:12px"><div class="bg"></div><div class="se" style="font-size:21px">retenidas: 12 <span class="sm" style="opacity:.85;margin-left:8px">próxima entrega 18:00 ›</span></div>
+  <div style="font-size:11px;opacity:.75;margin-top:4px">de apps censuradas · llegan juntas, no de una en una</div></div>
+</div><div class="handle" style="position:absolute;left:50%;margin-left:-22px;bottom:16px;width:44px;height:3px;border-radius:2px;background:rgba(244,239,232,.4)"></div><div class="abs" style="inset:0;background:rgba(0,0,0,.45);z-index:5"></div>
+<div class="abs sm" style="left:0;right:0;bottom:356px;text-align:center;z-index:6;opacity:.9">panel del sistema · lo dibuja Android, no k4cher</div>
+<div class="sys"><h4>Internet</h4>
+<div class="r"><span>Wi‑Fi</span><span class="sw"></span></div>
+<div class="r"><span>Casa_5G<br><span style="font-size:12px;color:#5c6470">Conectado</span></span><span>🔒</span></div>
+<div class="r"><span>Biblioteca_UC</span><span>🔒</span></div>
+<div class="r" style="border:none"><span>Datos móviles</span><span class="sw" style="background:#b9bec6"></span></div>
+<div class="bt"><span>Ajustes</span><span>Listo</span></div></div></div></div><figcaption>panel del sistema (límite)</figcaption></figure><div class="arrow">a las 18:00</div><figure><div class="phone"><div class="screen"><div class="status"><span>18:00</span><span>78%</span></div>
+<div class="f" style="left:18px;right:18px;top:40px;bottom:30px;background:#4B4250"></div>
+<div class="abs" style="left:34px;right:34px;top:56px">
+  <div class="sm">notificaciones retenidas</div>
+  <div class="se it" style="font-size:38px;line-height:1.05;margin:4px 0 16px">entrega de las 18:00</div>
+  <div class="grp"><div class="hd"><svg class="ic" ><use href="#i-grid"/></svg>Instagram <small>censurada</small><span class="n">7 ›</span></div></div>
+  <div class="grp"><div class="hd"><svg class="ic" ><use href="#i-game"/></svg>Discord <small>censurada</small><span class="n">3 ⌄</span></div>
+    <div class="m">#robótica: nuevo hilo sobre el brazo<br>Laura te mencionó en #general<br>3 mensajes en «grupo práctica»</div></div>
+  <div class="grp"><div class="hd"><svg class="ic" ><use href="#i-mail"/></svg>Correo <small>3 s</small><span class="n">2 ›</span></div></div>
+  <div class="grp" style="border-bottom:1px solid rgba(244,239,232,.15)"><div class="hd"><svg class="ic" ><use href="#i-globe"/></svg>Navegador <small>3 s</small><span class="n">0</span></div></div>
+  <div style="margin-top:22px"><span class="btnline">marcar todo como leído</span></div>
+  <div class="sm" style="margin-top:16px;opacity:.5;line-height:1.6">entregas: 12:00 · 18:00 · 21:00<br>abrir una censurada desde aquí también pasa por la puerta</div>
+</div></div></div><figcaption>entrega de retenidas</figcaption></figure></div>
+<div class="rowlab">fila 2 · fase 4 · en todo el móvil (accesibilidad)</div><div class="flow"><figure><div class="phone"><div class="screen"><div class="status" style="color:#333;opacity:.8"><span>17:25</span><span>78%</span></div><div class="feed"><div class="card"><i style="width:40%"></i><i style="width:70%"></i><div class="img"></div></div><div class="card"><i style="width:40%"></i><i style="width:70%"></i><div class="img"></div></div><div class="card"><i style="width:40%"></i><i style="width:70%"></i><div class="img"></div></div><div class="card"><i style="width:40%"></i><i style="width:70%"></i><div class="img"></div></div></div>
+<div class="vpanel"><div class="bg"></div>
+  <div class="vcol"><div class="b"></div><div class="v" style="height:55%;background:rgba(244,239,232,.5)"></div><svg class="ic" ><use href="#i-music"/></svg></div>
+  <div class="vcol"><div class="b"></div><div class="v" style="height:20%;background:rgba(244,239,232,.5)"></div><svg class="ic" ><use href="#i-bell"/></svg></div>
+  <div class="vcol"><div class="b"></div><div class="v" style="height:80%;background:rgba(244,239,232,.5)"></div><svg class="ic" ><use href="#i-alarm"/></svg></div>
+</div>
+<div class="abs" style="right:10px;top:510px;width:150px;text-align:right;color:#2B2826;font-family:Inter;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;line-height:1.5;z-index:5">tecla de volumen ↑↓<br>panel de campo</div></div></div><figcaption>cualquier app · tecla de volumen</figcaption></figure><div class="arrow">&nbsp;</div><figure><div class="phone"><div class="screen"><div class="status" style="color:#333;opacity:.8"><span>17:25</span><span>78%</span></div><div class="feed"><div class="card"><i style="width:40%"></i><i style="width:70%"></i><div class="img"></div></div><div class="card"><i style="width:40%"></i><i style="width:70%"></i><div class="img"></div></div><div class="card"><i style="width:40%"></i><i style="width:70%"></i><div class="img"></div></div><div class="card"><i style="width:40%"></i><i style="width:70%"></i><div class="img"></div></div></div>
+<div class="abs" style="left:0;right:0;top:0;height:640px;z-index:4;border-radius:0 0 26px 26px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.35)">
+<div style="position:absolute;inset:0;background:rgba(47,52,57,.96)"></div>
+<div class="abs" style="left:22px;right:22px;top:36px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px"><span class="se" style="font-size:34px">17:20</span><span class="sm">dom 20 dic · 78 %</span></div>
+  <div class="tg"><div class="tgl "><div class="bg"></div><svg class="ic" ><use href="#i-torch"/></svg><span>linterna</span></div><div class="tgl on"><div class="bg"></div><svg class="ic" ><use href="#i-moon"/></svg><span>no molestar</span></div><div class="tgl "><div class="bg"></div><svg class="ic" ><use href="#i-rot"/></svg><span>rotación</span></div><div class="tgl on"><div class="bg"></div><span class=ext>↗</span><svg class="ic" ><use href="#i-wifi"/></svg><span>wifi</span></div><div class="tgl "><div class="bg"></div><span class=ext>↗</span><svg class="ic" ><use href="#i-bt"/></svg><span>bluetooth</span></div></div>
+  <div class="sm" style="margin:6px 0 14px;opacity:.45">↗ abre el panel de Android: no deja activarlos desde fuera</div>
+  <div class="slider"><div class="b"></div><div class="v" style="width:62%;background:linear-gradient(90deg,#B7AFA4,#EDE6DB)"></div><div class="lab"><svg class="ic" style="stroke:#2B2826"><use href="#i-sun"/></svg>brillo</div></div>
+  <div class="sm" style="margin:6px 0 12px;opacity:.45">arrastra el campo: cuanto más claro, más brillo</div>
+  <div class="vol">
+    <div class="vrow"><div class="b"></div><div class="v" style="width:55%"></div><span>multimedia</span></div>
+    <div class="vrow"><div class="b"></div><div class="v" style="width:20%"></div><span>timbre</span></div>
+    <div class="vrow"><div class="b"></div><div class="v" style="width:80%"></div><span>alarma</span></div>
+  </div>
+  <div class="sm" style="margin:16px 0 4px">notificaciones · libres, al momento</div>
+  <div class="nt"><svg class="ic" ><use href="#i-msg"/></svg><div class="t">Mario: ¿vienes al lab a las 6?<small>MENSAJES · 17:12</small></div></div>
+  <div class="nt"><svg class="ic" ><use href="#i-cal"/></svg><div class="t">Laboratorio en 40 min · B2<small>CALENDARIO · 17:20</small></div></div>
+  <div class="held" style="margin-top:12px"><div class="bg"></div><div class="se" style="font-size:21px">retenidas: 12 <span class="sm" style="opacity:.85;margin-left:8px">próxima entrega 18:00 ›</span></div>
+  <div style="font-size:11px;opacity:.75;margin-top:4px">de apps censuradas · llegan juntas, no de una en una</div></div>
+</div></div>
+<div class="abs" style="left:0;right:0;top:652px;text-align:center;z-index:5;color:#2B2826;font-family:Inter;font-size:10px;letter-spacing:.16em;text-transform:uppercase">sustituye al panel de Android</div></div></div><figcaption>cualquier app · deslizar ↓</figcaption></figure></div>
+<div class="rowlab">fila 3 · emparejar con la centralita</div><div class="flow"><figure><div class="phone"><div class="screen"><div class="status"><span>21:30</span><span>78%</span></div>
+<div class="f" style="left:18px;right:18px;top:40px;bottom:30px;background:#5E6B57"></div>
+<div class="abs" style="left:34px;right:34px;top:56px">
+  <div class="sm">ajustes › centralita</div>
+  <div class="se it" style="font-size:40px;line-height:1;margin:4px 0 26px">emparejar</div>
+  <div class="sm">dirección</div>
+  <div class="inp ph">tu-maquina.tu-red.ts.net</div>
+  <div class="sm" style="margin-top:22px">nombre de este móvil</div>
+  <div class="inp">k4cher · Pixel</div>
+  <div style="display:flex;gap:12px;margin-top:30px;align-items:flex-start"><svg class="ic" ><use href="#i-key"/></svg><div class="se" style="font-size:19px;line-height:1.3">La clave se crea en este móvil y nunca sale de él. La Centralita solo guarda la parte pública.</div></div>
+  <div class="bigbtn" style="margin-top:34px"><div class="bg" style="background:#F4EFE8;opacity:.9"></div><span style="color:#2B2826">generar clave y emparejar</span></div>
+  <div class="sm" style="margin-top:14px;opacity:.5;line-height:1.6">solo por tu red privada · sin cuentas · revocable</div>
+</div></div></div><figcaption>ajustes › centralita</figcaption></figure><div class="arrow">→</div><figure><div class="phone"><div class="screen"><div class="status"><span>21:31</span><span>78%</span></div>
+<div class="f breathf" style="left:40px;right:40px;top:150px;height:300px;background:#4F6B78;filter:blur(22px)"></div>
+<div class="abs" style="left:34px;right:34px;top:60px"><div class="sm">esperando confirmación</div><div class="se it" style="font-size:36px;line-height:1.05;margin-top:4px">la huella de esta clave</div></div>
+<div class="abs fp" style="left:0;right:0;top:220px">4F2A · 9C71<br>B03E · 77D5</div>
+<div class="abs" style="left:34px;right:34px;top:480px"><div class="se" style="font-size:21px;line-height:1.35">Confirma en Telegram que ves esta misma huella.</div>
+<div class="sm" style="margin-top:12px;opacity:.55;line-height:1.6">si no coincide, rechaza: alguien está en medio</div></div>
+<div class="abs" style="left:34px;bottom:46px"><span class="btnline" style="opacity:.7">cancelar</span></div></div></div><figcaption>huella</figcaption></figure><div class="arrow">en el chat</div><figure><div class="phone"><div class="screen"><div class="status" style="color:#333;opacity:.8"><span>21:31</span><span>78%</span></div>
+<div class="chat"><div class="top"><div class="av"></div><div>centralita<div style="font-size:11px;font-weight:400;color:#555">bot</div></div></div>
+<div class="bub">Un dispositivo quiere conectarse:<br><b>k4cher · Pixel</b><br>huella <b>4F2A · 9C71 · B03E · 77D5</b><br><br>¿Es tuyo y ves la misma huella en el móvil?<small>21:31</small></div>
+<div class="ibtn"><span>Aceptar</span><span>Rechazar</span></div>
+<div style="position:absolute;left:0;right:0;bottom:0;height:56px;background:#D3CEC6"></div>
+<div style="position:absolute;left:0;right:0;bottom:70px;text-align:center;font-size:10px;color:#666;letter-spacing:.1em;text-transform:uppercase">chat genérico · aquí sería tu app de mensajería</div></div></div></div><figcaption>confirmación</figcaption></figure><div class="arrow">aceptado</div><figure><div class="phone"><div class="screen"><div class="status"><span>21:40</span><span>78%</span></div>
+<div class="f" style="left:18px;right:18px;top:40px;bottom:30px;background:#5E6B57"></div>
+<div class="abs" style="left:34px;right:34px;top:56px">
+  <div class="sm">ajustes › centralita</div>
+  <div class="se it" style="font-size:40px;line-height:1;margin:4px 0 6px">conectado</div>
+  <div class="sm" style="opacity:.75">última sincronización 21:40 · huella 4F2A…77D5</div>
+  <div class="sm" style="margin:26px 0 6px">qué comparte</div>
+  <div class="share">✓ tareas (leer y editar)<br>✓ plan de hoy<br>✓ tarjetas de repaso<br>✓ resumen del día <i>· solo totales</i></div>
+  <div class="sm" style="margin:22px 0 6px">qué no sale del móvil</div>
+  <div class="share" style="opacity:.8">✕ qué apps abres en detalle<br>✕ notificaciones<br>✕ lo que escribes en «¿a qué vienes?»</div>
+  <div style="margin-top:34px"><span class="btnline" style="opacity:.8">revocar este dispositivo</span></div>
+</div></div></div><figcaption>conectado</figcaption></figure></div>
+</body></html>
