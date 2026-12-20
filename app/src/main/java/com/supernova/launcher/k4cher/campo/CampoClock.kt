@@ -9,6 +9,7 @@ import android.view.View
 import android.widget.TextClock
 import android.widget.TextView
 import androidx.activity.ComponentActivity
+import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.lifecycleScope
 import com.supernova.launcher.AppFormat
 import com.supernova.launcher.AppLanguage
@@ -38,14 +39,22 @@ internal class CampoClock(private val activity: ComponentActivity, root: View) {
 
     val calendar = CalendarCardSource(activity, activity.lifecycleScope)
 
+    // The last calendar state, so the line can be redrawn without a new query.
+    private var lastCalendar: CalendarCardSource.CalendarState? = null
+
     init {
         root.findViewById<View>(R.id.campoClockField).background = field
         val skeleton = DateFormat.getBestDateTimePattern(AppLanguage.locale(activity), "EEEEdMMM").replace(",", "")
         date.format12Hour = skeleton
         date.format24Hour = skeleton
+        // The clock re-sets its text on every tick: redraw the next-event line
+        // with it, so "mañana" turns into today at midnight and an event that
+        // has begun gives way to the next one.
+        date.doAfterTextChanged { renderCalendar(lastCalendar) }
     }
 
     fun renderCalendar(state: CalendarCardSource.CalendarState?) {
+        lastCalendar = state
         val now = System.currentTimeMillis()
         val event = (state as? CalendarCardSource.CalendarState.Events)?.events?.firstOrNull { it.beginMs >= now }
         next.visibility = if (event == null) View.GONE else View.VISIBLE
