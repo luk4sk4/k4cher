@@ -1503,9 +1503,11 @@ class DrawerController(
     // own drag-dismiss feeds it from onSlide.
 
     private val homeViews: List<View> by lazy {
-        listOf(
+        listOfNotNull(
             binding.workspacePager, binding.dockBar, binding.pageIndicator,
-            binding.dockSwipeIndicator, binding.desktopSearchBar, binding.desktopSearchWidget
+            binding.dockSwipeIndicator, binding.desktopSearchBar, binding.desktopSearchWidget,
+            // k4cher CAMPO's home, when it stands in for the workspace.
+            binding.root.findViewById<View>(R.id.campoHome)
         )
     }
 

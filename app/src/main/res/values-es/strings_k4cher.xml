@@ -32,4 +32,16 @@
     <string name="k4cher_level_censored_desc">Censurada: una espera que se duplica cada vez que la abres hoy</string>
     <string name="k4cher_level_half_desc">Media: la misma espera corta siempre</string>
     <string name="k4cher_level_free_desc">Libre: se abre directamente</string>
+    <!-- Inicio de CAMPO (k4cher/campo). -->
+    <string name="k4cher_campo_hint">↑ todas las apps</string>
+    <string name="k4cher_campo_empty">Fija aquí apps desde su menú en el cajón.</string>
+    <string name="k4cher_campo_next">próximo: %1$s</string>
+    <string name="k4cher_campo_today">hoy</string>
+    <string name="k4cher_campo_tomorrow">mañana</string>
+    <string name="k4cher_campo_play">Reproducir</string>
+    <string name="k4cher_campo_pause">Pausa</string>
+    <string name="k4cher_campo_next_track">Siguiente</string>
+    <string name="k4cher_campo_pin">Fijar en el inicio</string>
+    <string name="k4cher_campo_unpin">Quitar del inicio</string>
+    <string name="k4cher_campo_full">El inicio está lleno: quita una app antes</string>
 </resources>

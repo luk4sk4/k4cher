@@ -55,4 +55,15 @@ class UsageTimeTest {
         assertEquals(1L to 12L, UsageTime.hoursAndMinutes((72 * 60 + 59) * 1_000L))
         assertEquals(0L to 0L, UsageTime.hoursAndMinutes(59_000))
     }
+
+    @Test
+    fun `each package is summed apart from one stream`() {
+        val events = listOf(
+            "a" to Event(RESUMED, 100, "A"), "a" to Event(PAUSED, 300, "A"),
+            "b" to Event(RESUMED, 300, "B"), "b" to Event(PAUSED, 1_000, "B"),
+            "a" to Event(RESUMED, 1_000, "A")
+        )
+        assertEquals(mapOf("a" to 1_200L, "b" to 700L), UsageTime.foregroundByPackage(events, start = 0, now = 2_000))
+        assertEquals(emptyMap<String, Long>(), UsageTime.foregroundByPackage(emptyList(), start = 0, now = 1))
+    }
 }

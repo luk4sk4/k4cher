@@ -28,21 +28,27 @@ object UsageReader {
     }
 
     // Time on screen since midnight, or null without usage access.
-    fun todayMillis(context: Context, packageName: String): Long? {
+    fun todayMillis(context: Context, packageName: String): Long? =
+        todayMillisByPackage(context, setOf(packageName))?.let { it[packageName] ?: 0L }
+
+    // Each of [packages]' time on screen since midnight (apps not used today
+    // are left out), or null without usage access.
+    fun todayMillisByPackage(context: Context, packages: Set<String>): Map<String, Long>? {
         val stats = context.getSystemService(UsageStatsManager::class.java)
         if (!hasAccess(context) || stats == null) return null
         val start = LocalDate.now().atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
         val now = System.currentTimeMillis()
         val events = stats.queryEvents(start, now)
         val event = UsageEvents.Event()
-        val mine = mutableListOf<UsageTime.Event>()
+        val tagged = mutableListOf<Pair<String, UsageTime.Event>>()
         while (events.hasNextEvent()) {
             events.getNextEvent(event)
-            if (event.packageName == packageName) {
-                mine += UsageTime.Event(event.eventType, event.timeStamp, event.className.orEmpty())
+            if (event.packageName in packages) {
+                val mine = UsageTime.Event(event.eventType, event.timeStamp, event.className.orEmpty())
+                tagged += event.packageName to mine
             }
         }
-        return UsageTime.foregroundMillis(mine, start, now)
+        return UsageTime.foregroundByPackage(tagged, start, now)
     }
 
     // Straight to k4cher's own switch where the system allows it.

@@ -23,6 +23,11 @@ object UsageTime {
         return tracker.total(now)
     }
 
+    // Every app's time on screen since [start], from one stream of events
+    // tagged with their package, oldest first: each app is summed apart.
+    fun foregroundByPackage(events: List<Pair<String, Event>>, start: Long, now: Long): Map<String, Long> =
+        events.groupBy({ it.first }, { it.second }).mapValues { (_, mine) -> foregroundMillis(mine, start, now) }
+
     private class Tracker(private val start: Long) {
         private var total = 0L
         private val resumed = mutableSetOf<String>()

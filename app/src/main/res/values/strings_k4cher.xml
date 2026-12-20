@@ -32,4 +32,19 @@
     <string name="k4cher_level_censored_desc">Censored: a wait that doubles every time you open it today</string>
     <string name="k4cher_level_half_desc">Half: the same short wait every time</string>
     <string name="k4cher_level_free_desc">Free: opens straight away</string>
+    <!-- CAMPO home (k4cher/campo). -->
+    <string name="k4cher_campo_hint">↑ all apps</string>
+    <string name="k4cher_campo_empty">Pin apps here from their menu in the drawer.</string>
+    <string name="k4cher_campo_next">next: %1$s</string>
+    <string name="k4cher_campo_today">today</string>
+    <string name="k4cher_campo_tomorrow">tomorrow</string>
+    <string name="k4cher_campo_play">Play</string>
+    <string name="k4cher_campo_pause">Pause</string>
+    <string name="k4cher_campo_next_track">Next track</string>
+    <string name="k4cher_campo_glyph_play" translatable="false">▶</string>
+    <string name="k4cher_campo_glyph_pause" translatable="false">❚❚</string>
+    <string name="k4cher_campo_glyph_next" translatable="false">▶❚</string>
+    <string name="k4cher_campo_pin">Pin to home</string>
+    <string name="k4cher_campo_unpin">Remove from home</string>
+    <string name="k4cher_campo_full">The home is full: remove an app first</string>
 </resources>

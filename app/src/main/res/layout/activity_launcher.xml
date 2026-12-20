@@ -99,6 +99,15 @@
         android:layout_marginBottom="@dimen/space_md"
         android:visibility="gone" />
 
+    <!-- k4cher CAMPO: its home, over the workspace and dock it stands in
+         for, under the drawer and every overlay (k4cher/campo/CampoHome). -->
+    <ViewStub
+        android:id="@+id/campoStub"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:inflatedId="@+id/campoHome"
+        android:layout="@layout/view_campo_home" />
+
     <!-- Dims the wallpaper in step with the drawer coming up (the scrim
          behind its sheet). DrawerController drives its alpha from the
          open progress and keeps it GONE while the drawer is closed; clickable

@@ -1,0 +1,92 @@
+package com.supernova.launcher.k4cher.campo
+
+import android.graphics.Typeface
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.format.DateFormat
+import android.text.style.StyleSpan
+import android.view.View
+import android.widget.TextClock
+import android.widget.TextView
+import androidx.activity.ComponentActivity
+import androidx.lifecycle.lifecycleScope
+import com.supernova.launcher.AppFormat
+import com.supernova.launcher.AppLanguage
+import com.supernova.launcher.R
+import com.supernova.launcher.feed.CalendarCardSource
+import com.supernova.launcher.k4cher.FocusStore
+import com.supernova.launcher.k4cher.UsageReader
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
+
+// k4cher CAMPO: the clock field at the top of the home. The clock and the
+// date, the next calendar event, and the field's colour, which warms from
+// blue-grey to rust with today's time in censored apps.
+internal class CampoClock(private val activity: ComponentActivity, root: View) {
+
+    private val density = activity.resources.displayMetrics.density
+    private val field = FieldDrawable(BLUR_DP * density, CORNER_DP * density).apply {
+        setColors(CampoWarmth.gradient(0f), CampoWarmth.STOPS)
+    }
+    private val date: TextClock = root.findViewById(R.id.campoDate)
+    private val next: TextView = root.findViewById(R.id.campoNext)
+
+    val calendar = CalendarCardSource(activity, activity.lifecycleScope)
+
+    init {
+        root.findViewById<View>(R.id.campoClockField).background = field
+        val skeleton = DateFormat.getBestDateTimePattern(AppLanguage.locale(activity), "EEEEdMMM").replace(",", "")
+        date.format12Hour = skeleton
+        date.format24Hour = skeleton
+    }
+
+    fun renderCalendar(state: CalendarCardSource.CalendarState?) {
+        val now = System.currentTimeMillis()
+        val event = (state as? CalendarCardSource.CalendarState.Events)?.events?.firstOrNull { it.beginMs >= now }
+        next.visibility = if (event == null) View.GONE else View.VISIBLE
+        if (event == null) return
+        val value = "${whenText(event)} · ${event.title}"
+        val line = activity.getString(R.string.k4cher_campo_next, value)
+        next.text = SpannableString(line).apply {
+            val at = line.indexOf(value)
+            if (at >= 0) setSpan(StyleSpan(Typeface.ITALIC), at, at + value.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        }
+    }
+
+    // "09:00" today, "mañana 09:00", "lun 09:00"; the day alone when all-day.
+    private fun whenText(event: CalendarCardSource.Event): String {
+        val zone = ZoneId.systemDefault()
+        val day = Instant.ofEpochMilli(event.beginMs).atZone(zone).toLocalDate()
+        val today = LocalDate.now(zone)
+        val dayName = when (day) {
+            today -> null
+            today.plusDays(1) -> activity.getString(R.string.k4cher_campo_tomorrow)
+            else -> AppFormat.date(activity, event.beginMs, AppFormat.WEEKDAY).trimEnd('.')
+        }
+        val time = if (event.allDay) null else AppFormat.time(activity, event.beginMs)
+        return listOfNotNull(dayName, time).joinToString(" ")
+            .ifEmpty { activity.getString(R.string.k4cher_campo_today) }
+    }
+
+    // Read on every return home; the cool colour without usage access.
+    fun refreshWarmth(packages: Set<String>) {
+        activity.lifecycleScope.launch {
+            val fraction = withContext(Dispatchers.Default) {
+                val focus = FocusStore.get(activity)
+                UsageReader.todayMillisByPackage(activity, packages)
+                    ?.let { CampoWarmth.fraction(CampoWarmth.censoredMillis(it, focus::levelOf)) }
+                    ?: 0f
+            }
+            field.animateTo(CampoWarmth.gradient(fraction), CampoWarmth.STOPS)
+        }
+    }
+
+    private companion object {
+        const val BLUR_DP = 6f
+        const val CORNER_DP = 6f
+    }
+}

@@ -494,6 +494,29 @@ class LauncherActivity :
         launchFree = { launchAppNow(it) }
     )
 
+    // k4cher CAMPO: its home in place of the workspace and dock while on
+    // (k4cher/campo/CampoHome.kt); null while off.
+    private var campo: com.supernova.launcher.k4cher.campo.CampoHome? = null
+
+    private fun attachCampo() {
+        campo = com.supernova.launcher.k4cher.campo.CampoHome
+            .attach(this, binding.campoStub, viewModel.state, campoHost)
+        campo?.coverChrome(binding)
+    }
+
+    private fun addCampoPinRow(menu: SupernovaPopupMenu, app: LaunchableApp) {
+        val home = campo ?: return
+        menu.addRow(home.pinRowLabel(app), R.drawable.ic_menu_add) { home.togglePin(app) }
+    }
+
+    private val campoHost = object : com.supernova.launcher.k4cher.campo.CampoHome.Host {
+        override fun launch(app: LaunchableApp, anchor: View) = launchApp(app, anchor)
+        override fun censorRow(app: LaunchableApp) = gate.rowLabel(app.packageName)
+        override fun pickLevel(app: LaunchableApp) = gate.pickLevel(app.packageName, app.label)
+        override fun openAppInfo(app: LaunchableApp) =
+            viewModel.appCatalog().openAppInfo(app.packageName, app.className, app.userSerial)
+    }
+
     private class PendingSwipeShortcut(val itemId: String, val down: Boolean, val onPicked: (String?) -> Unit)
     private var pendingSwipeShortcut: PendingSwipeShortcut? = null
 
@@ -743,6 +766,8 @@ class LauncherActivity :
             }
         }
 
+        // Before the drawer: it fades this home with the workspace.
+        attachCampo()
         setupWorkspace()
         setupDrawer()
         setupSearch()
@@ -2282,8 +2307,10 @@ class LauncherActivity :
         } else {
             null
         }
-        val icons = com.supernova.launcher.ui.SystemBarIcons.lightStatusBar(this, prefs, surface) to
-            com.supernova.launcher.ui.SystemBarIcons.lightNavBar(this, prefs, surface)
+        // k4cher CAMPO's home is dark whatever the wallpaper: light icons on it.
+        val icons = campo?.takeIf { surface == null }?.let { false to false }
+            ?: (com.supernova.launcher.ui.SystemBarIcons.lightStatusBar(this, prefs, surface) to
+                com.supernova.launcher.ui.SystemBarIcons.lightNavBar(this, prefs, surface))
         if (!force && icons == appliedBarIcons) return
         appliedBarIcons = icons
         WindowInsetsControllerCompat(window, binding.root).apply {
@@ -2926,6 +2953,7 @@ class LauncherActivity :
         }
         // On, it takes the background's place, in its colour and corners.
         if (blurPx > 0) dockBlur.set(blurPx, resolvedDock.surface, dockRadii)
+        campo?.coverChrome(binding)
     }
 
     // The dock's blur radius in px: none without a background, behind an
@@ -3294,6 +3322,7 @@ class LauncherActivity :
     private fun syncSwipeArrow(prefs: LauncherPrefs) {
         binding.dockSwipeIndicator.visibility =
             if (swipeArrowWanted(prefs) && binding.dockBar.visibility == View.VISIBLE) View.VISIBLE else View.GONE
+        campo?.coverChrome(binding)
     }
 
     // The app-open transition. Single choke point: every app, shortcut and
@@ -3731,6 +3760,7 @@ class LauncherActivity :
         menu.addRow(gate.rowLabel(app.packageName), R.drawable.ic_padlock) {
             gate.pickLevel(app.packageName, app.label)
         }
+        addCampoPinRow(menu, app)
         if (PopupExtraRow.UNINSTALL in extras) {
             val catalog = viewModel.appCatalog()
             val system = SystemApps.isSystem(this, app.packageName, catalog.userForSerial(app.userSerial)) == true

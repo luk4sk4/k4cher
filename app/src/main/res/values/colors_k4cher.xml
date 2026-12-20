@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- k4cher CAMPO palette (diseno/conceptos/campo-pila.html). -->
+<resources>
+    <color name="campo_bg">#2B2826</color>
+    <color name="campo_ink">#F4EFE8</color>
+    <color name="campo_app_field">#3E4A55</color>
+    <color name="campo_music_field">#4A3F45</color>
+</resources>

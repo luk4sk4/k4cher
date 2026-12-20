@@ -11,7 +11,10 @@ import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -41,6 +44,9 @@ class FocusStore private constructor(context: Context) {
     private val snapshot: StateFlow<Snapshot?> = store.data
         .map(::decode)
         .stateIn(scope, SharingStarted.Eagerly, null)
+
+    // Every change to the levels, for screens that draw them (CAMPO's home).
+    val levelChanges: Flow<Map<String, CensorLevel>> = snapshot.filterNotNull().map { it.levels }.distinctUntilChanged()
 
     private fun decode(prefs: Preferences) = Snapshot(
         GatePolicy.decodeLevels(prefs[LEVELS]),
