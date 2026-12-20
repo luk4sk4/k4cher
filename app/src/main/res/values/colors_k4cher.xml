@@ -5,4 +5,11 @@
     <color name="campo_ink">#F4EFE8</color>
     <color name="campo_app_field">#3E4A55</color>
     <color name="campo_music_field">#4A3F45</color>
+    <color name="campo_ink_line">#66F4EFE8</color>
+    <!-- The gate: its field per level, the breathing core, and the grey the
+         field cools to as the wait runs out. -->
+    <color name="campo_gate_censored">#C0472E</color>
+    <color name="campo_gate_half">#5E6E78</color>
+    <color name="campo_gate_core">#D96446</color>
+    <color name="campo_gate_spent">#7D7A76</color>
 </resources>

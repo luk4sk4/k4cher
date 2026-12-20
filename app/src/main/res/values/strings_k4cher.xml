@@ -47,4 +47,5 @@
     <string name="k4cher_campo_pin">Pin to home</string>
     <string name="k4cher_campo_unpin">Remove from home</string>
     <string name="k4cher_campo_full">The home is full: remove an app first</string>
+    <string name="k4cher_gate_free_separator" translatable="false">·</string>
 </resources>

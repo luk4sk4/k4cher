@@ -13,7 +13,7 @@
     <string name="k4cher_duration_m">%1$d min</string>
     <string name="k4cher_duration_under">menos de un minuto</string>
     <string name="k4cher_gate_breathe_in">Inspira</string>
-    <string name="k4cher_gate_breathe_out">Espira</string>
+    <string name="k4cher_gate_breathe_out">Suelta</string>
     <string name="k4cher_gate_reason_hint">¿A qué vienes?</string>
     <string name="k4cher_gate_reason_needed">Escribe a qué vienes para abrirla</string>
     <string name="k4cher_gate_free_title">Mientras, estas son libres</string>

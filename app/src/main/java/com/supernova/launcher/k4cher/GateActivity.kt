@@ -1,16 +1,10 @@
 package com.supernova.launcher.k4cher
 
-import android.content.ComponentName
-import android.content.Context
 import android.content.Intent
-import android.content.pm.LauncherApps
-import android.graphics.drawable.Drawable
+import android.graphics.Paint
+import android.graphics.Typeface
 import android.os.Bundle
-import android.os.UserManager
-import android.view.Gravity
 import android.view.View
-import android.widget.ImageView
-import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -40,21 +34,27 @@ class GateActivity : ComponentActivity() {
     private var remaining = 0
     private var level = CensorLevel.CENSORED
     private var breathingIn = true
+    private var wait = 0
+    private lateinit var fields: com.supernova.launcher.k4cher.campo.GateFields
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // CAMPO's ground on the window itself, not under the layout too.
+        window.setBackgroundDrawableResource(R.color.campo_bg)
         binding = ActivityK4cherGateBinding.inflate(layoutInflater)
         setContentView(binding.root)
         applyInsets()
 
         val label = intent.getStringExtra(EXTRA_LABEL).orEmpty()
-        val wait = intent.getIntExtra(EXTRA_WAIT, 0)
+        wait = intent.getIntExtra(EXTRA_WAIT, 0)
         val opens = intent.getIntExtra(EXTRA_OPENS_TODAY, 0)
         level = CensorLevel.entries.firstOrNull { it.name == intent.getStringExtra(EXTRA_LEVEL) }
             ?: CensorLevel.CENSORED
         remaining = savedInstanceState?.getInt(STATE_REMAINING) ?: wait
 
-        binding.gateTitle.text = getString(R.string.k4cher_gate_title, label)
+        binding.gateTitle.text = label
+        binding.gateField.contentDescription = getString(R.string.k4cher_gate_title, label)
+        fields = com.supernova.launcher.k4cher.campo.GateFields(this, binding.gateField, binding.gateBreath, level)
         binding.gateOpens.text = if (opens == 0) {
             getString(R.string.k4cher_gate_opens_none)
         } else {
@@ -68,7 +68,7 @@ class GateActivity : ComponentActivity() {
         binding.gateOpen.setOnClickListener { openTarget() }
         binding.gateNotNow.setOnClickListener { finish() }
 
-        loadIcons()
+        renderFree()
         renderButton()
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.RESUMED) {
@@ -149,7 +149,14 @@ class GateActivity : ComponentActivity() {
         }
         val ready = remaining == 0 && reasonGiven()
         binding.gateOpen.isEnabled = remaining == 0
-        binding.gateOpen.alpha = if (ready) 1f else DIMMED
+        binding.gateOpen.alpha = if (ready) READY else WAITING
+        // Underlined once it can be pressed, as a link would be.
+        binding.gateOpen.paintFlags = if (ready) {
+            binding.gateOpen.paintFlags or Paint.UNDERLINE_TEXT_FLAG
+        } else {
+            binding.gateOpen.paintFlags and Paint.UNDERLINE_TEXT_FLAG.inv()
+        }
+        fields.showWait(remaining, wait)
     }
 
     private fun openTarget() {
@@ -163,14 +170,16 @@ class GateActivity : ComponentActivity() {
         finish()
     }
 
-    // Four seconds in, four out, for as long as the screen is up.
+    // Four seconds in, four out, for as long as the screen is up: the core
+    // of the field swells and brightens, then settles back.
     private fun breathe() {
-        val circle = binding.gateBreath
-        val scale = if (breathingIn) 1f else BREATH_MIN_SCALE
+        val core = binding.gateBreath
+        val scale = if (breathingIn) BREATH_MAX_SCALE else BREATH_MIN_SCALE
         binding.gateBreathHint.setText(
             if (breathingIn) R.string.k4cher_gate_breathe_in else R.string.k4cher_gate_breathe_out
         )
-        circle.animate().scaleX(scale).scaleY(scale).setDuration(BREATH_MS)
+        core.animate().scaleX(scale).scaleY(scale).alpha(if (breathingIn) 1f else BREATH_MIN_ALPHA)
+            .setDuration(BREATH_MS)
             .withEndAction {
                 breathingIn = !breathingIn
                 if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) breathe()
@@ -178,31 +187,32 @@ class GateActivity : ComponentActivity() {
             .start()
     }
 
-    private fun loadIcons() {
-        val target = intent.getStringExtra(EXTRA_TARGET)
+    // The free apps as one line of names, "Notas · Arduino · Música";
+    // a tap on one opens it instead.
+    private fun renderFree() {
         val free = intent.getStringArrayListExtra(EXTRA_FREE_KEYS).orEmpty()
         val labels = intent.getStringArrayListExtra(EXTRA_FREE_LABELS).orEmpty()
+        val pad = (FREE_PAD_DP * resources.displayMetrics.density).toInt()
+        fun freeText(text: String) = TextView(this).apply {
+            this.text = text
+            typeface = Typeface.SERIF
+            textSize = FREE_SP
+            setTextColor(getColor(R.color.campo_ink))
+            setPadding(pad, pad, pad, pad)
+        }
         binding.gateFreeEmpty.visibility = if (free.isEmpty()) View.VISIBLE else View.GONE
         binding.gateFreeScroll.visibility = if (free.isEmpty()) View.GONE else View.VISIBLE
-        lifecycleScope.launch {
-            val icons = withContext(Dispatchers.IO) {
-                val all = listOfNotNull(target) + free
-                all.associateWith { iconFor(this@GateActivity, it) }
-            }
-            val targetIcon = target?.let { icons[it] } ?: withContext(Dispatchers.IO) {
-                intent.getStringExtra(EXTRA_PACKAGE)?.let { pkg ->
-                    runCatching { packageManager.getApplicationIcon(pkg) }.getOrNull()
-                }
-            }
-            binding.gateIcon.setImageDrawable(targetIcon)
-            free.forEachIndexed { i, key ->
-                binding.gateFreeApps.addView(
-                    GateTiles.freeTile(this@GateActivity, labels.getOrNull(i), icons[key]) {
+        free.forEachIndexed { i, key ->
+            if (i > 0) binding.gateFreeApps.addView(freeText(getString(R.string.k4cher_gate_free_separator)))
+            binding.gateFreeApps.addView(
+                freeText(labels.getOrNull(i).orEmpty()).apply {
+                    setBackgroundResource(android.R.drawable.list_selector_background)
+                    setOnClickListener {
                         setResult(RESULT_OK, Intent().putExtra(EXTRA_CHOSEN, key))
                         finish()
                     }
-                )
-            }
+                }
+            )
         }
     }
 
@@ -220,24 +230,20 @@ class GateActivity : ComponentActivity() {
         private const val STATE_REMAINING = "remaining"
         private const val TICK_MS = 1_000L
         private const val BREATH_MS = 4_000L
-        private const val BREATH_MIN_SCALE = 0.6f
+        private const val BREATH_MIN_SCALE = 0.8f
+        private const val BREATH_MAX_SCALE = 1.05f
+        private const val BREATH_MIN_ALPHA = 0.55f
+        private const val READY = 0.9f
+        private const val WAITING = 0.3f
+        private const val FREE_SP = 20f
+        private const val FREE_PAD_DP = 6f
         private const val MIN_REASON = 3
         private const val DIMMED = 0.45f
-        private const val STAT_SP = 26f
+        private const val STAT_SP = 21f
         private const val GRANT_SP = 15f
 
         // An app key: "package/class/userSerial", as the launcher sends it.
         fun key(packageName: String, className: String, userSerial: Long): String =
             "$packageName/$className/$userSerial"
-
-        private fun iconFor(context: Context, key: String): Drawable? = runCatching {
-            val serial = key.substringAfterLast('/').toLong()
-            val component = ComponentName(key.substringBefore('/'), key.substringAfter('/').substringBeforeLast('/'))
-            val user = context.getSystemService(UserManager::class.java).getUserForSerialNumber(serial)
-            context.getSystemService(LauncherApps::class.java)
-                .getActivityList(component.packageName, user)
-                .firstOrNull { it.componentName == component }
-                ?.getBadgedIcon(0)
-        }.getOrNull()
     }
 }

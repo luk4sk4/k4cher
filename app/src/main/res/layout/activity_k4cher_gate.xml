@@ -1,124 +1,205 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- k4cher gate: the wallpaper under a dark scrim, the app asked for, a
-     breathing countdown, and the free apps to pick instead. -->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<!-- k4cher gate in CAMPO's style (diseno/conceptos/campo-pila.html): a
+     field in the app's colour with the countdown breathing inside it, the
+     day's count in big serif lines, the reason asked on an underline, the
+     free apps as a line of names, and "Mejor no" bigger than "Abrir". The
+     fields' colours are FieldDrawables set from GateActivity, and the
+     ground is the window's background, set there too. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/gateContent"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#E6000000"
-    tools:ignore="Overdraw"
+    android:orientation="vertical"
+    android:paddingStart="12dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="12dp"
+    android:paddingBottom="20dp"
     android:clickable="true"
     android:focusable="true">
 
-    <LinearLayout
-        android:id="@+id/gateContent"
+    <FrameLayout
+        android:id="@+id/gateField"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:gravity="center_horizontal"
-        android:orientation="vertical"
-        android:paddingStart="28dp"
-        android:paddingEnd="28dp"
-        android:paddingTop="48dp"
-        android:paddingBottom="24dp">
+        android:layout_height="236dp">
 
-        <ImageView
-            android:id="@+id/gateIcon"
-            android:layout_width="56dp"
-            android:layout_height="56dp"
+        <View
+            android:id="@+id/gateBreath"
+            android:layout_width="220dp"
+            android:layout_height="150dp"
+            android:layout_gravity="center"
             android:importantForAccessibility="no" />
 
         <TextView
             android:id="@+id/gateTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:gravity="center"
-            android:textColor="#B3FFFFFF"
-            android:textSize="18sp"
-            tools:text="¿Abrir Instagram?" />
-
-        <TextView
-            android:id="@+id/gateOpens"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_marginStart="22dp"
             android:layout_marginTop="20dp"
-            android:gravity="center"
-            android:textColor="#FFFFFFFF"
-            android:textSize="26sp"
-            android:textStyle="bold"
-            tools:text="La has abierto 7 veces hoy" />
+            android:alpha="0.75"
+            android:letterSpacing="0.18"
+            android:textAllCaps="true"
+            android:textColor="@color/campo_ink"
+            android:textSize="11sp"
+            tools:text="instagram" />
 
-        <TextView
-            android:id="@+id/gateTime"
+        <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:gravity="center"
-            android:textColor="#FFFFFFFF"
-            android:textSize="26sp"
-            android:textStyle="bold"
-            tools:text="Llevas 1 h 12 min aquí hoy" />
-
-        <TextView
-            android:id="@+id/gateSubtitle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:gravity="center"
-            android:textColor="#B3FFFFFF"
-            android:textSize="14sp"
-            tools:text="Espera 40 s" />
-
-        <Space
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_weight="1" />
-
-        <FrameLayout
-            android:layout_width="150dp"
-            android:layout_height="150dp"
-            android:layout_marginTop="16dp">
-
-            <View
-                android:id="@+id/gateBreath"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:background="@drawable/k4cher_breath" />
+            android:layout_gravity="center"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
 
             <TextView
                 android:id="@+id/gateCount"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center"
+                android:fontFamily="serif"
                 android:fontFeatureSettings="tnum"
-                android:textColor="#FFFFFFFF"
-                android:textSize="56sp"
+                android:includeFontPadding="false"
+                android:textColor="@color/campo_ink"
+                android:textSize="54sp"
                 tools:text="20" />
-        </FrameLayout>
 
-        <TextView
-            android:id="@+id/gateBreathHint"
+            <TextView
+                android:id="@+id/gateBreathHint"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:alpha="0.75"
+                android:letterSpacing="0.18"
+                android:textAllCaps="true"
+                android:textColor="@color/campo_ink"
+                android:textSize="11sp"
+                tools:text="inspira" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/gateOpens"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="22dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="22dp"
+        android:fontFamily="serif"
+        android:textColor="@color/campo_ink"
+        android:textSize="29sp"
+        tools:text="La has abierto 7 veces hoy" />
+
+    <TextView
+        android:id="@+id/gateTime"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="22dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginEnd="22dp"
+        android:fontFamily="serif"
+        android:textColor="@color/campo_ink"
+        android:textSize="21sp"
+        tools:text="Llevas 1 h 12 min aquí hoy" />
+
+    <TextView
+        android:id="@+id/gateSubtitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="22dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="22dp"
+        android:alpha="0.6"
+        android:letterSpacing="0.18"
+        android:textAllCaps="true"
+        android:textColor="@color/campo_ink"
+        android:textSize="11sp"
+        tools:text="Espera 40 s" />
+
+    <EditText
+        android:id="@+id/gateReason"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="18dp"
+        android:layout_marginTop="18dp"
+        android:layout_marginEnd="18dp"
+        android:backgroundTint="@color/campo_ink_line"
+        android:fontFamily="serif"
+        android:hint="@string/k4cher_gate_reason_hint"
+        android:imeOptions="actionDone"
+        android:importantForAutofill="no"
+        android:inputType="textCapSentences"
+        android:maxLines="1"
+        android:textColor="@color/campo_ink"
+        android:textColorHint="@color/campo_ink_line"
+        android:textSize="18sp"
+        android:textStyle="italic" />
+
+    <Space
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <TextView
+        android:id="@+id/gateFreeTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="22dp"
+        android:layout_marginEnd="22dp"
+        android:alpha="0.6"
+        android:letterSpacing="0.18"
+        android:text="@string/k4cher_gate_free_title"
+        android:textAllCaps="true"
+        android:textColor="@color/campo_ink"
+        android:textSize="11sp" />
+
+    <HorizontalScrollView
+        android:id="@+id/gateFreeScroll"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="2dp"
+        android:layout_marginEnd="12dp"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/gateFreeApps"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:textColor="#B3FFFFFF"
-            android:textSize="16sp"
-            tools:text="Inspira" />
+            android:orientation="horizontal" />
+    </HorizontalScrollView>
 
-        <EditText
-            android:id="@+id/gateReason"
-            android:layout_width="match_parent"
+    <TextView
+        android:id="@+id/gateFreeEmpty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="22dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="22dp"
+        android:alpha="0.6"
+        android:fontFamily="serif"
+        android:text="@string/k4cher_gate_free_empty"
+        android:textColor="@color/campo_ink"
+        android:textSize="15sp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/gateNotNow"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:importantForAutofill="no"
-            android:backgroundTint="#80FFFFFF"
-            android:hint="@string/k4cher_gate_reason_hint"
-            android:imeOptions="actionDone"
-            android:inputType="textCapSentences"
-            android:maxLines="1"
-            android:textColor="#FFFFFFFF"
-            android:textColorHint="#80FFFFFF" />
+            android:background="?attr/selectableItemBackground"
+            android:fontFamily="serif"
+            android:minHeight="56dp"
+            android:gravity="center_vertical"
+            android:paddingStart="22dp"
+            android:paddingEnd="22dp"
+            android:text="@string/k4cher_gate_not_now"
+            android:textColor="@color/campo_ink"
+            android:textSize="30sp" />
 
         <Space
             android:layout_width="0dp"
@@ -126,57 +207,16 @@
             android:layout_weight="1" />
 
         <TextView
-            android:id="@+id/gateFreeTitle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/k4cher_gate_free_title"
-            android:textColor="#B3FFFFFF"
-            android:textSize="13sp" />
-
-        <HorizontalScrollView
-            android:id="@+id/gateFreeScroll"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:scrollbars="none">
-
-            <LinearLayout
-                android:id="@+id/gateFreeApps"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal" />
-        </HorizontalScrollView>
-
-        <TextView
-            android:id="@+id/gateFreeEmpty"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="@string/k4cher_gate_free_empty"
-            android:textColor="#80FFFFFF"
-            android:textSize="13sp"
-            android:visibility="gone" />
-
-        <com.google.android.material.button.MaterialButton
             android:id="@+id/gateOpen"
-            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:layout_marginTop="24dp"
-            android:textAllCaps="false"
-            android:textColor="#FFFFFFFF"
-            android:textSize="16sp"
-            app:strokeColor="#59FFFFFF"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:minHeight="48dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="22dp"
+            android:textColor="@color/campo_ink"
+            android:textSize="13sp"
             tools:text="Abrir en 20 s" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/gateNotNow"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:text="@string/k4cher_gate_not_now"
-            android:textAllCaps="false"
-            android:textColor="#FFFFFFFF"
-            android:textSize="16sp" />
     </LinearLayout>
-</FrameLayout>
+</LinearLayout>
