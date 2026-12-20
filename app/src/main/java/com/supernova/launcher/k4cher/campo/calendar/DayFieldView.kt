@@ -181,12 +181,17 @@ private class DayFieldPainter(private val context: Context) {
         val pad = TEXT_PAD_DP * density
         canvas.withClip(r) {
             val textWidth = r.width() - 2 * pad
-            val titleY = r.top + pad - title.ascent()
+            // A short band can't hold the padded title: centre it there instead of clipping it.
+            val roomy = r.height() >= 2 * pad + title.descent() - title.ascent()
+            val titleY =
+                if (roomy) r.top + pad - title.ascent() else r.centerY() - (title.ascent() + title.descent()) / 2
             val name = TextUtils.ellipsize(item.event.title, title, textWidth, TextUtils.TruncateAt.END)
             drawText(name, 0, name.length, r.left + pad, titleY, title)
-            if (item.event.location.isNotBlank()) {
+            val placeY = titleY + title.descent() - place.ascent()
+            // The place goes only where it fits whole.
+            if (item.event.location.isNotBlank() && placeY + place.descent() <= r.bottom - pad / 2) {
                 val where = TextUtils.ellipsize(item.event.location, place, textWidth, TextUtils.TruncateAt.END)
-                drawText(where, 0, where.length, r.left + pad, titleY + title.descent() - place.ascent(), place)
+                drawText(where, 0, where.length, r.left + pad, placeY, place)
             }
         }
     }
