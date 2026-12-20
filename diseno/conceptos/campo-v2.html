@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>k4cher · CAMPO v2 · Páginas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+@property --s { syntax: '<integer>'; inherits: false; initial-value: 40; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#E9E4DC;color:#2A2522;font-family:Inter,system-ui,sans-serif;padding:48px 20px 80px}
+header{max-width:1560px;margin:0 auto 44px;display:grid;grid-template-columns:400px 1fr;gap:48px;align-items:end}
+.tag{font-size:11px;letter-spacing:.22em;color:#8a7f74;margin-bottom:12px}
+header h1{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:100px;line-height:.9;font-style:italic}
+header h1 small{font-size:40px;color:#B85A3C}
+.idea{font-family:'Instrument Serif',Georgia,serif;font-size:25px;line-height:1.3;max-width:860px}
+header ul{list-style:none;margin-top:16px;font-size:13px;line-height:1.6;color:#5d554e;columns:2;column-gap:40px;font-weight:300}
+header li{break-inside:avoid;margin-bottom:8px}
+header li b{font-weight:500;color:#2A2522}
+.row{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;max-width:1700px;margin:0 auto}
+figure{display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:30px}
+figcaption{font-size:11px;letter-spacing:.18em;color:#8a7f74;text-transform:uppercase;max-width:360px;text-align:center}
+.phone{width:360px;height:780px;border-radius:46px;padding:9px;background:#1d1b19;box-shadow:0 30px 60px rgba(60,40,20,.25)}
+.screen{width:100%;height:100%;border-radius:38px;overflow:hidden;position:relative;background:#2B2826;color:#F4EFE8}
+.status{position:relative;z-index:3;height:30px;display:flex;justify-content:space-between;align-items:center;padding:6px 26px 0;font-size:10.5px;opacity:.75}
+.se{font-family:'Instrument Serif',Georgia,serif}
+.it{font-style:italic}
+.sm{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;opacity:.65;font-family:Inter,sans-serif}
+.f{position:absolute;border-radius:6px;filter:blur(6px)}
+.abs{position:absolute;z-index:2}
+.clock{font-family:'Instrument Serif',Georgia,serif;font-size:84px;line-height:1}
+.apps10{font-family:'Instrument Serif',Georgia,serif;font-size:23px;line-height:1.36}
+.apps10 .h{opacity:.55}.apps10 .c{opacity:.22}
+.line{font-family:'Instrument Serif',Georgia,serif;font-size:16px;line-height:1.35}
+.line b{font-weight:400;font-style:italic}
+.hr{height:1px;background:rgba(244,239,232,.16)}
+.dots{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:6px;z-index:3}
+.dots i{display:block;width:14px;height:5px;border-radius:2px;opacity:.45;filter:blur(.6px)}
+.dots i.on{width:26px;opacity:1}
+/* calendar */
+.tick{position:absolute;left:0;font-size:9px;opacity:.45;font-family:Inter}
+.ev{position:absolute;border-radius:4px;filter:blur(1.2px)}
+.evt{position:absolute;z-index:2;font-family:'Instrument Serif',Georgia,serif;font-size:15px;line-height:1.1}
+.evt small{display:block;font-family:Inter;font-size:9px;opacity:.7;letter-spacing:.06em}
+.now{position:absolute;height:1.5px;background:#F4EFE8;z-index:3;box-shadow:0 0 6px rgba(244,239,232,.6)}
+.now::before{content:"";position:absolute;left:-4px;top:-3px;width:7px;height:7px;border-radius:50%;background:#F4EFE8}
+/* widgets */
+.wlab{font-size:9px;letter-spacing:.18em;text-transform:uppercase;opacity:.5;margin-bottom:6px}
+.wf{border-radius:8px;background:rgba(244,239,232,.05);box-shadow:inset 0 0 0 1px rgba(244,239,232,.1);padding:12px;overflow:hidden}
+.wf .tint{filter:saturate(.35) brightness(.92);border-radius:14px;overflow:hidden}
+.weather{background:linear-gradient(160deg,#3B82D6,#5BB0F0);color:#fff;padding:14px 16px;font-family:Arial,sans-serif;display:flex;justify-content:space-between;align-items:center}
+.weather .t{font-size:44px;font-weight:300;line-height:1}
+.weather .d{font-size:11px;line-height:1.5;text-align:right}
+.weather .days{display:flex;gap:12px;font-size:10px;margin-top:6px}
+.music{background:#1DB06A;color:#fff;padding:12px 14px;font-family:Arial,sans-serif;display:flex;gap:12px;align-items:center}
+.music .art{width:52px;height:52px;border-radius:6px;background:linear-gradient(135deg,#F2C36B,#E0765F)}
+.music .tt{font-size:13px;font-weight:700}.music .ar{font-size:11px;opacity:.85}
+.music .pb{height:3px;background:rgba(255,255,255,.35);margin-top:8px;border-radius:2px;position:relative}
+.music .pb::after{content:"";position:absolute;left:0;top:0;bottom:0;width:38%;background:#fff;border-radius:2px}
+.music .ctl{display:flex;gap:16px;font-size:13px;margin-top:6px}
+.addw{border:1px dashed rgba(244,239,232,.25);border-radius:8px;padding:16px;text-align:center;font-family:'Instrument Serif',Georgia,serif;font-size:18px;opacity:.6}
+/* centralita */
+.task{display:flex;gap:10px;align-items:baseline;font-family:'Instrument Serif',Georgia,serif;font-size:18px;line-height:1.5}
+.task i{display:inline-block;width:11px;height:11px;border:1px solid rgba(244,239,232,.6);border-radius:2px;flex:none;transform:translateY(1px)}
+.task i.ok{background:rgba(244,239,232,.75)}
+.task.done{opacity:.45;text-decoration:line-through}
+.card{border-radius:8px;background:rgba(244,239,232,.07);padding:12px 14px;font-family:'Instrument Serif',Georgia,serif;font-size:19px;line-height:1.25}
+.btnline{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:18px;border-bottom:1px solid rgba(244,239,232,.35);display:inline-block;padding-bottom:2px}
+/* reading */
+.prog{height:2px;background:rgba(244,239,232,.18);position:relative;margin-top:8px}
+.prog i{position:absolute;left:0;top:0;bottom:0;background:#F4EFE8}
+.poem{font-family:'Instrument Serif',Georgia,serif;font-size:20px;line-height:1.38;font-style:italic}
+/* gate */
+.gfield{animation:fade 40s linear forwards}
+@keyframes fade{to{background:#7D7A76}}
+.gcore{position:absolute;border-radius:6px;filter:blur(14px);background:#D96446;animation:breath 8s ease-in-out infinite,fade2 40s linear forwards}
+@keyframes breath{0%,100%{transform:scale(.8);opacity:.55}50%{transform:scale(1.05);opacity:1}}
+@keyframes fade2{to{background:#A7A29C}}
+.gnum{font-family:'Instrument Serif',Georgia,serif;font-size:54px;line-height:1;text-align:center;counter-reset:s var(--s);animation:cd 40s steps(40) forwards}
+.gnum::before{content:counter(s)}
+@keyframes cd{from{--s:40}to{--s:0}}
+.gbr::before{content:"inspira";animation:bt 8s steps(1) infinite}
+@keyframes bt{0%{content:"inspira"}50%{content:"suelta"}}
+.ga{font-family:'Instrument Serif',Georgia,serif;font-size:29px;line-height:1.05}
+.gb{font-family:'Instrument Serif',Georgia,serif;font-size:21px;opacity:.75;margin-top:6px}
+.gask{border-bottom:1px solid rgba(244,239,232,.4);padding-bottom:5px;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:18px;opacity:.85}
+.read-alt{border-radius:8px;padding:12px 14px;position:relative}
+.read-alt .bg{position:absolute;inset:0;border-radius:8px;filter:blur(4px);background:#4F6B78}
+.read-alt>div{position:relative}
+.yes{font-size:12px;opacity:.25;animation:on 0s 40s forwards}
+@keyframes on{to{opacity:.9;text-decoration:underline}}
+.no{font-family:'Instrument Serif',Georgia,serif;font-size:30px}
+</style></head><body>
+<header><div><div class="tag">K4CHER · CAMPO v2 · PÁGINAS</div><h1>campo <small>páginas</small></h1></div>
+<div><p class="idea">Cada página es un solo campo de un color, como pasar las salas de una exposición: hoy (verde), inicio (óxido), leer (azul frío) y widgets (ciruela). El color te dice dónde estás.</p><ul><li><b>Hoy:</b> la semana son 7 campos finos teñidos por el uso de cada día; debajo, la tarde de hoy con bandas, plan y línea de ahora, y las tareas de la centralita.</li><li><b>Inicio:</b> reloj, próximo evento, «sigues en» y 10 apps. Nada más.</li><li><b>Leer:</b> libro actual, 3 posts de Substack, papers en cola y minutos leídos hoy, que enfrían el inicio. Deslizando hacia abajo, el poema ocupa la pantalla entera.</li><li><b>Puntos de página:</b> barritas con el color de cada página.</li><li><b>Puerta:</b> la primera alternativa es un poema de 1 minuto; la segunda, seguir tu libro.</li><li><b>Widgets:</b> enmarcados y desaturados al 35 %.</li></ul></div></header>
+<div class="row"><figure><div class="phone"><div class="screen"><div class="status"><span>21:47</span><span>78%</span></div>
+<div class="abs" style="left:34px;top:52px"><div class="sm">página 1 · hoy</div><div class="se it" style="font-size:40px;line-height:1">semana 51</div></div>
+<div class="abs sm" style="left:34px;top:110px;opacity:.5">cada día es un campo: su color es el uso de ese día</div>
+<div class="f" style="left:34px;width:34px;top:132px;height:120px;background:#8A5A45;filter:blur(3px)"></div><div class="abs sm" style="left:46px;top:258px;">L</div><div class="f" style="left:75px;width:34px;top:132px;height:120px;background:#6F6A66;filter:blur(3px)"></div><div class="abs sm" style="left:87px;top:258px;">M</div><div class="f" style="left:116px;width:34px;top:132px;height:120px;background:#A35A3F;filter:blur(3px)"></div><div class="abs sm" style="left:128px;top:258px;">X</div><div class="f" style="left:157px;width:34px;top:132px;height:120px;background:#5F6E78;filter:blur(3px)"></div><div class="abs sm" style="left:169px;top:258px;">J</div><div class="f" style="left:198px;width:34px;top:132px;height:120px;background:#7A5F55;filter:blur(3px)"></div><div class="abs sm" style="left:210px;top:258px;">V</div><div class="f" style="left:239px;width:34px;top:132px;height:120px;background:#566672;filter:blur(3px)"></div><div class="abs sm" style="left:251px;top:258px;">S</div><div class="f" style="left:280px;width:34px;top:132px;height:120px;background:#B85A3C;filter:blur(3px)"></div><div class="abs sm" style="left:292px;top:258px;opacity:1">D</div>
+<div class="f" style="left:58px;width:268px;top:290px;height:250px;background:#3E4A55"></div><div class="tick abs" style="left:32px;top:285px">16</div><div class="tick abs" style="left:32px;top:348px">18</div><div class="tick abs" style="left:32px;top:410px">20</div><div class="tick abs" style="left:32px;top:472px">22</div><div class="tick abs" style="left:32px;top:535px">24</div><div class="ev abs" style="left:66px;width:150px;top:290px;height:62px;background:#6B5A6E"></div><div class="evt" style="left:74px;top:295px">Laboratorio<small>robótica</small></div><div class="ev abs" style="left:66px;width:150px;top:415px;height:31px;background:#5E6B57"></div><div class="evt" style="left:74px;top:420px">Gimnasio<small></small></div><div class="ev abs" style="left:224px;width:91px;top:368px;height:47px;background:rgba(244,239,232,.12);border:1px dashed rgba(244,239,232,.3);filter:none"></div><div class="evt" style="left:230px;top:372px;font-size:12px;font-style:italic;opacity:.85">sensores</div><div class="ev abs" style="left:224px;width:91px;top:478px;height:31px;background:rgba(244,239,232,.12);border:1px dashed rgba(244,239,232,.3);filter:none"></div><div class="evt" style="left:230px;top:482px;font-size:12px;font-style:italic;opacity:.85">leer</div><div class="now" style="left:58px;width:268px;top:471px"></div>
+<div class="abs" style="left:34px;right:34px;top:560px"><div class="sm" style="margin-bottom:4px">centralita · tareas</div><div class="task done"><i class="ok"></i>Revisar apuntes de control</div>
+<div class="task"><i></i>Terminar práctica de sensores</div>
+<div class="task"><i></i>Leer el paper de SLAM (sec. 3)</div>
+<div style="margin-top:10px"><span class="btnline" style="font-size:15px">enviar resumen a Centralita →</span></div></div><div class="dots"><i class="on" style="background:#5E6B57"></i><i class="" style="background:#B85A3C"></i><i class="" style="background:#4F6B78"></i><i class="" style="background:#6B5A6E"></i></div></div></div><figcaption>01 · Hoy: semana + tarde + tareas</figcaption></figure>
+<figure><div class="phone"><div class="screen"><div class="status"><span>21:47</span><span>78%</span></div>
+<div class="f" style="left:18px;right:18px;top:40px;height:230px;background:#B85A3C"></div>
+<div class="f" style="left:18px;right:18px;top:286px;height:430px;background:#3E4A55"></div>
+<div class="abs clock" style="left:34px;top:60px">21:47</div>
+<div class="abs sm" style="left:38px;top:150px">domingo 20 dic</div>
+<div class="abs line" style="left:38px;top:180px">próximo: <b>mañana 09:00 · Control</b><br>sigues en: <b>Ficciones · 34 %</b></div>
+<div class="abs apps10" style="left:38px;top:304px;font-size:23px"><div class="">Notas</div><div class="">Calendario</div><div class="">Arduino</div><div class="">Mensajes</div><div class="">Cámara</div><div class="">Música</div><div class="">Kindle</div><div class="h">Correo</div><div class="h">Navegador</div><div class="c">Instagram</div></div><div class="dots"><i class="" style="background:#5E6B57"></i><i class="on" style="background:#B85A3C"></i><i class="" style="background:#4F6B78"></i><i class="" style="background:#6B5A6E"></i></div></div></div><figcaption>02 · Inicio (10 apps)</figcaption></figure>
+<figure><div class="phone"><div class="screen"><div class="status"><span>21:48</span><span>78%</span></div>
+<div class="f" style="left:18px;right:18px;top:40px;bottom:40px;background:#4F6B78"></div>
+<div class="abs" style="left:34px;right:34px;top:58px"><div class="sm" style="margin-bottom:4px">página 3 · leer</div><div class="se it" style="font-size:40px;line-height:1;margin-bottom:18px">biblioteca</div><div class="sm">sigues en</div>
+<div class="se" style="font-size:30px;line-height:1.05;margin-top:4px"><i>Ficciones</i></div>
+<div style="font-size:11px;opacity:.75;margin-top:2px">Borges · epub · p. 112 de 330</div><div class="prog"><i style="width:34%"></i></div>
+<div class="sm" style="margin-top:22px">substack · 3 sin leer</div>
+<div class="line" style="margin-top:6px">Por qué los robots aún no doblan ropa<br><span style="opacity:.6">El estado del aprendizaje por imitación</span><br><span style="opacity:.6">Notas sobre leer despacio</span></div>
+<div class="sm" style="margin-top:20px">papers en cola</div>
+<div class="line" style="margin-top:6px">ORB-SLAM3 · pdf · 12 %<br><span style="opacity:.6">Mi borrador: control del rover · pdf</span></div>
+<div class="sm" style="margin-top:20px">hoy has leído</div><div class="se" style="font-size:30px">20 min <span style="font-size:15px;opacity:.7">· el inicio está 1 tono más frío</span></div>
+<div class="sm" style="margin-top:12px;opacity:.5">desliza ↓ para el poema</div></div><div class="dots"><i class="" style="background:#5E6B57"></i><i class="" style="background:#B85A3C"></i><i class="on" style="background:#4F6B78"></i><i class="" style="background:#6B5A6E"></i></div></div></div><figcaption>03 · Leer</figcaption></figure>
+<figure><div class="phone"><div class="screen"><div class="status"><span>21:48</span><span>78%</span></div>
+<div class="f" style="left:18px;right:18px;top:40px;bottom:40px;background:#2F3B44"></div>
+<div class="f" style="left:60px;right:60px;top:150px;height:330px;background:#4F6B78;opacity:.55;filter:blur(24px)"></div>
+<div class="abs" style="left:40px;right:36px;top:200px"><div class="sm" style="margin-bottom:16px">poema de hoy</div><div class="poem" style="font-size:26px">¿Qué es poesía?, dices mientras clavas<br>en mi pupila tu pupila azul.<br>¿Qué es poesía? ¿Y tú me lo preguntas?<br>Poesía... eres tú.</div>
+<div class="sm" style="margin-top:22px">Gustavo Adolfo Bécquer · Rima XXI</div></div>
+<div class="abs" style="left:40px;bottom:66px"><span class="btnline">guardar en notas</span></div><div class="dots"><i class="" style="background:#5E6B57"></i><i class="" style="background:#B85A3C"></i><i class="on" style="background:#4F6B78"></i><i class="" style="background:#6B5A6E"></i></div></div></div><figcaption>04 · ↓ Poema a pantalla completa</figcaption></figure>
+<figure><div class="phone"><div class="screen"><div class="status"><span>21:50</span><span>78%</span></div>
+<div class="f" style="left:18px;right:18px;top:40px;bottom:40px;background:#5A4E57"></div>
+<div class="abs" style="left:34px;right:34px;top:62px">
+  <div class="sm">página 4 · widgets</div>
+  <div class="se it" style="font-size:40px;line-height:1;margin:6px 0 22px">aparatos</div>
+  <div class="wlab">tiempo · widget de otra app</div>
+  <div class="wf"><div class="tint weather"><div><div class="t">14°</div><div class="days"><span>lun 12°</span><span>mar 9°</span><span>mié 11°</span></div></div><div class="d">Nublado<br>máx 15° · mín 7°<br>lluvia 20 %</div></div></div>
+  <div class="wlab" style="margin-top:18px">música · widget de otra app</div>
+  <div class="wf"><div class="tint music"><div class="art"></div><div style="flex:1"><div class="tt">Clair de lune</div><div class="ar">Debussy · Suite bergamasque</div><div class="pb"></div><div class="ctl"><span>⏮</span><span>❚❚</span><span>⏭</span></div></div></div></div>
+  <div class="addw" style="margin-top:18px">+ añadir widget</div>
+  <div class="line" style="margin-top:16px;opacity:.6;font-size:13px">Los widgets entran desaturados al 35 % y enmarcados por el campo, para que no griten.</div>
+  
+</div><div class="dots"><i class="" style="background:#5E6B57"></i><i class="" style="background:#B85A3C"></i><i class="" style="background:#4F6B78"></i><i class="on" style="background:#6B5A6E"></i></div></div></div><figcaption>05 · Widgets</figcaption></figure>
+<figure><div class="phone"><div class="screen"><div class="status"><span>21:49</span><span>78%</span></div>
+<div class="f gfield" style="left:18px;right:18px;top:40px;height:236px;background:#C0472E"></div>
+<div class="gcore" style="left:70px;right:70px;top:90px;height:130px"></div>
+<div class="abs sm" style="left:34px;top:58px">instagram</div>
+<div class="abs" style="left:0;right:0;top:120px"><div class="gnum"></div><div class="sm gbr" style="text-align:center;margin-top:4px"></div></div>
+<div class="abs" style="left:34px;right:30px;top:294px"><div class="ga">La has abierto 7 veces hoy</div><div class="gb">Llevas 1 h 12 min aquí hoy</div></div>
+<div class="abs gask" style="left:34px;right:34px;top:414px">¿A qué vienes?</div>
+<div class="abs" style="left:26px;right:26px;top:458px"><div class="sm" style="margin:0 0 8px 8px">en vez de eso</div>
+  <div class="read-alt"><div class="bg"></div><div class="se" style="font-size:24px;line-height:1.1">Lee un poema</div><div style="font-size:11px;opacity:.8;margin-top:4px">Rima XXI · Bécquer · 1 minuto</div><div class="prog"><i style="width:34%"></i></div></div>
+  <div class="se it" style="font-size:18px;margin:12px 8px 0">o sigue con Ficciones, p. 112</div>
+  <div class="sm" style="margin:14px 8px 0">mientras, estas son libres · Notas · Arduino · Música</div></div>
+<div class="abs" style="left:34px;right:34px;bottom:30px;display:flex;justify-content:space-between;align-items:baseline"><span class="no">Mejor no</span><span class="yes">Abrir igualmente</span></div></div></div><figcaption>06 · Puerta: un poema primero</figcaption></figure></div></body></html>
