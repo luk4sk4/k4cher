@@ -21,7 +21,8 @@ class Gate(
     // Opens a free app the gate picked, without asking again.
     private val launchFree: (LaunchableApp) -> Unit
 ) {
-    private val store = FocusStore.get(activity)
+    // Lazy: the gate is built while its activity is, before it has a context.
+    private val store by lazy { FocusStore.get(activity) }
     private var held: Held? = null
 
     private class Held(val packageName: String, val launch: () -> Unit)
@@ -52,7 +53,11 @@ class Gate(
         val opens = store.opensToday(packageName)
         val target = apps().firstOrNull { it.packageName == packageName }
         val free = LabelOrder.sorted(
-            apps().filter { it.packageName != packageName && store.levelOf(it.packageName) == CensorLevel.FREE }
+            // k4cher's own entries (Settings) are never gated, but no way out either.
+            apps().filter {
+                it.packageName != packageName && it.packageName != activity.packageName &&
+                    store.levelOf(it.packageName) == CensorLevel.FREE
+            }
                 .distinctBy { keyOf(it) }
         ) { it.label }
         held = Held(packageName, launch)
