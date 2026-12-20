@@ -22,7 +22,16 @@ class Gate(
     private val launchFree: (LaunchableApp) -> Unit
 ) {
     // Lazy: the gate is built while its activity is, before it has a context.
+    // The activity's onCreate makes it, so the file is read before any tap.
     private val store by lazy { FocusStore.get(activity) }
+
+    init {
+        activity.lifecycle.addObserver(object : androidx.lifecycle.DefaultLifecycleObserver {
+            override fun onCreate(owner: androidx.lifecycle.LifecycleOwner) {
+                FocusStore.get(activity)
+            }
+        })
+    }
     private var held: Held? = null
 
     private class Held(val packageName: String, val launch: () -> Unit)

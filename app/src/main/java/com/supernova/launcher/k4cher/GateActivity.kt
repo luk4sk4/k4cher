@@ -55,11 +55,12 @@ class GateActivity : ComponentActivity() {
         remaining = savedInstanceState?.getInt(STATE_REMAINING) ?: wait
 
         binding.gateTitle.text = getString(R.string.k4cher_gate_title, label)
-        binding.gateSubtitle.text = if (opens == 0) {
-            getString(R.string.k4cher_gate_first_today, wait)
+        binding.gateOpens.text = if (opens == 0) {
+            getString(R.string.k4cher_gate_opens_none)
         } else {
-            resources.getQuantityString(R.plurals.k4cher_gate_opens_today, opens, opens, wait)
+            resources.getQuantityString(R.plurals.k4cher_gate_opens, opens, opens)
         }
+        binding.gateSubtitle.text = getString(R.string.k4cher_gate_wait, wait)
         // Half-censored apps are tools: the reason is asked only of censored ones.
         binding.gateReason.visibility = if (level == CensorLevel.CENSORED) View.VISIBLE else View.GONE
         binding.gateReason.doAfterTextChanged { renderButton() }
@@ -85,6 +86,38 @@ class GateActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    // Read on every return, so it fills in once usage access is granted.
+    override fun onResume() {
+        super.onResume()
+        val pkg = intent.getStringExtra(EXTRA_PACKAGE) ?: return
+        lifecycleScope.launch {
+            val spent = withContext(Dispatchers.IO) { UsageReader.todayMillis(this@GateActivity, pkg) }
+            renderTime(spent)
+        }
+    }
+
+    private fun renderTime(spent: Long?) {
+        val time = binding.gateTime
+        if (spent == null) {
+            time.text = getString(R.string.k4cher_gate_time_grant)
+            time.textSize = GRANT_SP
+            time.alpha = DIMMED
+            time.setOnClickListener { UsageReader.openAccessSettings(this) }
+            return
+        }
+        time.setOnClickListener(null)
+        time.isClickable = false
+        time.textSize = STAT_SP
+        time.alpha = 1f
+        val (hours, minutes) = UsageTime.hoursAndMinutes(spent)
+        val amount = when {
+            hours > 0 -> getString(R.string.k4cher_duration_hm, hours, minutes)
+            minutes > 0 -> getString(R.string.k4cher_duration_m, minutes)
+            else -> getString(R.string.k4cher_duration_under)
+        }
+        time.text = getString(R.string.k4cher_gate_time, amount)
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -163,42 +196,14 @@ class GateActivity : ComponentActivity() {
             }
             binding.gateIcon.setImageDrawable(targetIcon)
             free.forEachIndexed { i, key ->
-                binding.gateFreeApps.addView(freeTile(key, labels.getOrNull(i), icons[key]))
+                binding.gateFreeApps.addView(
+                    GateTiles.freeTile(this@GateActivity, labels.getOrNull(i), icons[key]) {
+                        setResult(RESULT_OK, Intent().putExtra(EXTRA_CHOSEN, key))
+                        finish()
+                    }
+                )
             }
         }
-    }
-
-    private fun freeTile(key: String, label: String?, icon: Drawable?): View {
-        val density = resources.displayMetrics.density
-        val tile = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            gravity = Gravity.CENTER_HORIZONTAL
-            layoutParams = LinearLayout.LayoutParams(
-                (TILE_DP * density).toInt(), LinearLayout.LayoutParams.WRAP_CONTENT
-            )
-            isClickable = true
-            isFocusable = true
-            contentDescription = label
-            setOnClickListener {
-                setResult(RESULT_OK, Intent().putExtra(EXTRA_CHOSEN, key))
-                finish()
-            }
-        }
-        tile.addView(ImageView(this).apply {
-            setImageDrawable(icon)
-            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-            layoutParams = LinearLayout.LayoutParams((ICON_DP * density).toInt(), (ICON_DP * density).toInt())
-        })
-        tile.addView(TextView(this).apply {
-            text = label
-            setTextColor(LABEL_COLOR)
-            textSize = LABEL_SP
-            maxLines = 1
-            ellipsize = android.text.TextUtils.TruncateAt.END
-            gravity = Gravity.CENTER
-            setPadding(0, (LABEL_GAP_DP * density).toInt(), 0, 0)
-        })
-        return tile
     }
 
     companion object {
@@ -218,11 +223,8 @@ class GateActivity : ComponentActivity() {
         private const val BREATH_MIN_SCALE = 0.6f
         private const val MIN_REASON = 3
         private const val DIMMED = 0.45f
-        private const val TILE_DP = 76
-        private const val ICON_DP = 48
-        private const val LABEL_GAP_DP = 6
-        private const val LABEL_SP = 12f
-        private const val LABEL_COLOR = 0xCCFFFFFF.toInt()
+        private const val STAT_SP = 26f
+        private const val GRANT_SP = 15f
 
         // An app key: "package/class/userSerial", as the launcher sends it.
         fun key(packageName: String, className: String, userSerial: Long): String =

@@ -13,9 +13,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import java.time.LocalDate
 
 // k4cher's own file, apart from Supernova's store, so upstream changes to
@@ -25,25 +27,33 @@ private val Context.k4cherStore by preferencesDataStore(
     corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() }
 )
 
-// Censor levels and today's opens, one per process. Until the file is read
-// every app reads as CENSORED, which errs on the side of friction.
+// Censor levels and today's opens, one per process. Read eagerly once made;
+// a read before the file is in waits for it, so a tap right after the
+// launcher starts never sees free apps as censored.
 class FocusStore private constructor(context: Context) {
 
     private val app = context.applicationContext
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val store = app.k4cherStore
 
-    val levels: StateFlow<Map<String, CensorLevel>> = store.data
-        .map { GatePolicy.decodeLevels(it[LEVELS]) }
-        .stateIn(scope, SharingStarted.Eagerly, emptyMap())
+    private class Snapshot(val levels: Map<String, CensorLevel>, val opens: GatePolicy.Opens)
 
-    private val opens: StateFlow<GatePolicy.Opens> = store.data
-        .map { GatePolicy.decodeOpens(it[OPENS_DAY], it[OPENS]) }
-        .stateIn(scope, SharingStarted.Eagerly, GatePolicy.Opens("", emptyMap()))
+    private val snapshot: StateFlow<Snapshot?> = store.data
+        .map(::decode)
+        .stateIn(scope, SharingStarted.Eagerly, null)
 
-    fun levelOf(packageName: String): CensorLevel = GatePolicy.levelOf(packageName, levels.value, app.packageName)
+    private fun decode(prefs: Preferences) = Snapshot(
+        GatePolicy.decodeLevels(prefs[LEVELS]),
+        GatePolicy.decodeOpens(prefs[OPENS_DAY], prefs[OPENS])
+    )
 
-    fun opensToday(packageName: String): Int = opens.value.today(today()).of(packageName)
+    // A small local file: the wait, once per process at most, is a few ms.
+    private fun current(): Snapshot = snapshot.value ?: runBlocking { decode(store.data.first()) }
+
+    fun levelOf(packageName: String): CensorLevel =
+        GatePolicy.levelOf(packageName, current().levels, app.packageName)
+
+    fun opensToday(packageName: String): Int = current().opens.today(today()).of(packageName)
 
     fun setLevel(packageNames: Collection<String>, level: CensorLevel) {
         scope.launch {

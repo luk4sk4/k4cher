@@ -34,19 +34,41 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:gravity="center"
-            android:textColor="#FFFFFFFF"
-            android:textSize="24sp"
+            android:textColor="#B3FFFFFF"
+            android:textSize="18sp"
             tools:text="¿Abrir Instagram?" />
+
+        <TextView
+            android:id="@+id/gateOpens"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:gravity="center"
+            android:textColor="#FFFFFFFF"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            tools:text="La has abierto 7 veces hoy" />
+
+        <TextView
+            android:id="@+id/gateTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:textColor="#FFFFFFFF"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            tools:text="Llevas 1 h 12 min aquí hoy" />
 
         <TextView
             android:id="@+id/gateSubtitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="16dp"
             android:gravity="center"
             android:textColor="#B3FFFFFF"
             android:textSize="14sp"
-            tools:text="Abierta 2 veces hoy · espera 20 s" />
+            tools:text="Espera 40 s" />
 
         <Space
             android:layout_width="0dp"
@@ -54,8 +76,9 @@
             android:layout_weight="1" />
 
         <FrameLayout
-            android:layout_width="200dp"
-            android:layout_height="200dp">
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            android:layout_marginTop="16dp">
 
             <View
                 android:id="@+id/gateBreath"

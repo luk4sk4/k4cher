@@ -1,11 +1,17 @@
 <resources>
     <string name="k4cher_gate_title">¿Abrir %1$s?</string>
-    <plurals name="k4cher_gate_opens_today">
-        <item quantity="one">Abierta una vez hoy · espera %2$d s</item>
-        <item quantity="many">Abierta %1$d veces hoy · espera %2$d s</item>
-        <item quantity="other">Abierta %1$d veces hoy · espera %2$d s</item>
+    <plurals name="k4cher_gate_opens">
+        <item quantity="one">La has abierto una vez hoy</item>
+        <item quantity="many">La has abierto %1$d veces hoy</item>
+        <item quantity="other">La has abierto %1$d veces hoy</item>
     </plurals>
-    <string name="k4cher_gate_first_today">Primera vez hoy · espera %1$d s</string>
+    <string name="k4cher_gate_opens_none">Primera vez hoy</string>
+    <string name="k4cher_gate_time">Llevas %1$s aquí hoy</string>
+    <string name="k4cher_gate_time_grant">Toca para ver cuánto tiempo llevas aquí hoy (acceso al uso)</string>
+    <string name="k4cher_gate_wait">Espera %1$d s</string>
+    <string name="k4cher_duration_hm">%1$d h %2$d min</string>
+    <string name="k4cher_duration_m">%1$d min</string>
+    <string name="k4cher_duration_under">menos de un minuto</string>
     <string name="k4cher_gate_breathe_in">Inspira</string>
     <string name="k4cher_gate_breathe_out">Espira</string>
     <string name="k4cher_gate_reason_hint">¿A qué vienes?</string>

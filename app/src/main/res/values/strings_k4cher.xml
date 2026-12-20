@@ -1,11 +1,17 @@
 <resources>
     <!-- k4cher: the gate in front of censored apps, and the censor levels. -->
     <string name="k4cher_gate_title">Open %1$s?</string>
-    <plurals name="k4cher_gate_opens_today">
-        <item quantity="one">Opened once today · wait %2$d s</item>
-        <item quantity="other">Opened %1$d times today · wait %2$d s</item>
+    <plurals name="k4cher_gate_opens">
+        <item quantity="one">You\'ve opened it once today</item>
+        <item quantity="other">You\'ve opened it %1$d times today</item>
     </plurals>
-    <string name="k4cher_gate_first_today">First time today · wait %1$d s</string>
+    <string name="k4cher_gate_opens_none">First time today</string>
+    <string name="k4cher_gate_time">You\'ve spent %1$s here today</string>
+    <string name="k4cher_gate_time_grant">Tap to see how long you\'ve spent in it today (usage access)</string>
+    <string name="k4cher_gate_wait">Wait %1$d s</string>
+    <string name="k4cher_duration_hm">%1$d h %2$d min</string>
+    <string name="k4cher_duration_m">%1$d min</string>
+    <string name="k4cher_duration_under">less than a minute</string>
     <string name="k4cher_gate_breathe_in">Breathe in</string>
     <string name="k4cher_gate_breathe_out">Breathe out</string>
     <string name="k4cher_gate_reason_hint">What did you come for?</string>
