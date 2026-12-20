@@ -3723,6 +3723,22 @@ class LauncherActivity :
                 ?.getShortcutIconDrawable(shortcut, resources.displayMetrics.densityDpi)
         }.getOrNull()
 
+    // Nothing of a private space app goes home (longPressNewApp). k4cher: nor
+    // while CAMPO covers the workspace, which pins apps its own way
+    // (addCampoPinRow): it would land on the hidden workspace.
+    private fun homeClosedTo(app: LaunchableApp): Boolean = desktopLocked || app.privateSpace || campo != null
+
+    // The drawer menu's Add to home.
+    private fun addToHomeRow(menu: SupernovaPopupMenu, app: LaunchableApp, source: android.widget.PopupWindow?) {
+        menu.addRow(getString(R.string.add_to_home), R.drawable.ic_menu_add) {
+            placeTapped(viewModel.state.value.currentPage) { spot ->
+                viewModel.addAppToWorkspace(app, spot.page, spot.cellX, spot.cellY)
+                source?.dismiss()
+                closeItemSources()
+            }
+        }
+    }
+
     // source: the drawer folder's window the app was long-pressed in, if any.
     // It closes with the drawer when the app goes home, before Edit (as a
     // focusable window it would keep the sheet's field from the keyboard),
@@ -3743,17 +3759,8 @@ class LauncherActivity :
         // Drawer menu: Add to home, App info, Uninstall, Edit (+
         // Hide). Placement into the dock, opening, and widgets are all
         // drag/tap gestures, so they leave the menu. Extra rows stay opt-in.
-        // Nothing of a private space app goes home (longPressNewApp).
-        val homeClosed = desktopLocked || app.privateSpace
-        if (!homeClosed) {
-            menu.addRow(getString(R.string.add_to_home), R.drawable.ic_menu_add) {
-                placeTapped(viewModel.state.value.currentPage) { spot ->
-                    viewModel.addAppToWorkspace(app, spot.page, spot.cellX, spot.cellY)
-                    source?.dismiss()
-                    closeItemSources()
-                }
-            }
-        }
+        val homeClosed = homeClosedTo(app)
+        if (!homeClosed) addToHomeRow(menu, app, source)
         menu.addRow(getString(R.string.app_info), R.drawable.ic_menu_info, MenuPlace.APP_INFO) {
             viewModel.appCatalog().openAppInfo(app.packageName, app.className, app.userSerial)
         }
