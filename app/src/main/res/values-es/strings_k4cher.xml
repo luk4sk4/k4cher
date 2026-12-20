@@ -1,0 +1,29 @@
+<resources>
+    <string name="k4cher_gate_title">¿Abrir %1$s?</string>
+    <plurals name="k4cher_gate_opens_today">
+        <item quantity="one">Abierta una vez hoy · espera %2$d s</item>
+        <item quantity="many">Abierta %1$d veces hoy · espera %2$d s</item>
+        <item quantity="other">Abierta %1$d veces hoy · espera %2$d s</item>
+    </plurals>
+    <string name="k4cher_gate_first_today">Primera vez hoy · espera %1$d s</string>
+    <string name="k4cher_gate_breathe_in">Inspira</string>
+    <string name="k4cher_gate_breathe_out">Espira</string>
+    <string name="k4cher_gate_reason_hint">¿A qué vienes?</string>
+    <string name="k4cher_gate_reason_needed">Escribe a qué vienes para abrirla</string>
+    <string name="k4cher_gate_free_title">Mientras, estas son libres</string>
+    <string name="k4cher_gate_free_empty">Aún no hay apps libres. Mantén pulsada una app › Censura › Libre.</string>
+    <string name="k4cher_gate_open_in">Abrir en %1$d s</string>
+    <string name="k4cher_gate_open_anyway">Abrir igualmente</string>
+    <string name="k4cher_gate_not_now">Mejor no</string>
+
+    <string name="k4cher_censor_row">Censura: %1$s</string>
+    <string name="k4cher_censor_group_row">Censura del grupo</string>
+    <string name="k4cher_censor_title">Censura de %1$s</string>
+    <string name="k4cher_censor_group_title">Censura de todas las apps de %1$s</string>
+    <string name="k4cher_level_censored">Censurada</string>
+    <string name="k4cher_level_half">Media</string>
+    <string name="k4cher_level_free">Libre</string>
+    <string name="k4cher_level_censored_desc">Censurada: una espera que se duplica cada vez que la abres hoy</string>
+    <string name="k4cher_level_half_desc">Media: la misma espera corta siempre</string>
+    <string name="k4cher_level_free_desc">Libre: se abre directamente</string>
+</resources>

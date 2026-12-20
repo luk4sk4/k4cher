@@ -184,6 +184,15 @@
             </intent-filter>
         </activity>
 
+        <!-- k4cher: the pause in front of a censored app. Out of recents, so
+             it can't be parked there and come back to later. -->
+        <activity
+            android:name=".k4cher.GateActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:theme="@style/Theme.Supernova"
+            android:windowSoftInputMode="adjustResize" />
+
         <!-- Its own task: a distinct
              taskAffinity plus singleTask puts Settings in a separate recents
              card instead of stacking on the home task (which recents never

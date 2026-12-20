@@ -1,0 +1,29 @@
+<resources>
+    <!-- k4cher: the gate in front of censored apps, and the censor levels. -->
+    <string name="k4cher_gate_title">Open %1$s?</string>
+    <plurals name="k4cher_gate_opens_today">
+        <item quantity="one">Opened once today · wait %2$d s</item>
+        <item quantity="other">Opened %1$d times today · wait %2$d s</item>
+    </plurals>
+    <string name="k4cher_gate_first_today">First time today · wait %1$d s</string>
+    <string name="k4cher_gate_breathe_in">Breathe in</string>
+    <string name="k4cher_gate_breathe_out">Breathe out</string>
+    <string name="k4cher_gate_reason_hint">What did you come for?</string>
+    <string name="k4cher_gate_reason_needed">Write what you came for to open it</string>
+    <string name="k4cher_gate_free_title">Meanwhile, these are free</string>
+    <string name="k4cher_gate_free_empty">No free apps yet. Long-press an app › Censorship › Free.</string>
+    <string name="k4cher_gate_open_in">Open in %1$d s</string>
+    <string name="k4cher_gate_open_anyway">Open anyway</string>
+    <string name="k4cher_gate_not_now">Better not</string>
+
+    <string name="k4cher_censor_row">Censorship: %1$s</string>
+    <string name="k4cher_censor_group_row">Group censorship</string>
+    <string name="k4cher_censor_title">Censorship for %1$s</string>
+    <string name="k4cher_censor_group_title">Censorship for every app in %1$s</string>
+    <string name="k4cher_level_censored">Censored</string>
+    <string name="k4cher_level_half">Half</string>
+    <string name="k4cher_level_free">Free</string>
+    <string name="k4cher_level_censored_desc">Censored: a wait that doubles every time you open it today</string>
+    <string name="k4cher_level_half_desc">Half: the same short wait every time</string>
+    <string name="k4cher_level_free_desc">Free: opens straight away</string>
+</resources>

@@ -487,6 +487,13 @@ class LauncherActivity :
 
     // An icon swipe waiting on an app's shortcut screen (the action picker's
     // Shortcuts tab), and where its answer goes.
+    // k4cher: the pause in front of censored apps (k4cher/Gate.kt).
+    private val gate = com.supernova.launcher.k4cher.Gate(
+        this,
+        apps = { viewModel.state.value.apps.filterNot { it.privateSpace || viewModel.isAppHidden(it) } },
+        launchFree = { launchAppNow(it) }
+    )
+
     private class PendingSwipeShortcut(val itemId: String, val down: Boolean, val onPicked: (String?) -> Unit)
     private var pendingSwipeShortcut: PendingSwipeShortcut? = null
 
@@ -3215,6 +3222,11 @@ class LauncherActivity :
     }
 
     private fun launchApp(app: LaunchableApp, anchor: View? = null) {
+        if (gate.intercept(app.packageName, app.label) { launchAppNow(app, anchor) }) return
+        launchAppNow(app, anchor)
+    }
+
+    private fun launchAppNow(app: LaunchableApp, anchor: View? = null) {
         launchWithAnimation(anchor) { bounds, options ->
             runLogged("launch app") {
                 viewModel.appCatalog().launchFollowing(app, bounds, options)
@@ -3453,6 +3465,15 @@ class LauncherActivity :
             offerTurnOnWorkApps()
             return
         }
+        val label = installedApp(packageName, userSerial)?.label ?: packageName
+        val gated = gate.intercept(packageName, label) {
+            launchShortcutNow(packageName, shortcutId, userSerial, anchor)
+        }
+        if (gated) return
+        launchShortcutNow(packageName, shortcutId, userSerial, anchor)
+    }
+
+    private fun launchShortcutNow(packageName: String, shortcutId: String, userSerial: Long, anchor: View?) {
         val launcherApps = getSystemService(LauncherApps::class.java) ?: return
         val user = viewModel.appCatalog().userForSerial(userSerial) ?: Process.myUserHandle()
         launchWithAnimation(anchor) { bounds, options ->
@@ -3707,6 +3728,9 @@ class LauncherActivity :
         menu.addRow(getString(R.string.app_info), R.drawable.ic_menu_info, MenuPlace.APP_INFO) {
             viewModel.appCatalog().openAppInfo(app.packageName, app.className, app.userSerial)
         }
+        menu.addRow(gate.rowLabel(app.packageName), R.drawable.ic_padlock) {
+            gate.pickLevel(app.packageName, app.label)
+        }
         if (PopupExtraRow.UNINSTALL in extras) {
             val catalog = viewModel.appCatalog()
             val system = SystemApps.isSystem(this, app.packageName, catalog.userForSerial(app.userSerial)) == true
@@ -3802,6 +3826,9 @@ class LauncherActivity :
         // A drawer folder lists its apps in the drawer's order, so it has no
         // order of its own to Sort.
         menu.addRow(getString(R.string.select_apps), R.drawable.ic_menu_select_apps) { showDrawerGroupChecklist(group) }
+        menu.addRow(getString(R.string.k4cher_censor_group_row), R.drawable.ic_padlock) {
+            gate.pickGroupLevel(group.name, viewModel.appsInGroup(group))
+        }
         // Its page in Settings > Drawer groups: name, icon, tab or folder,
         // apps, and Delete.
         menu.addRow(getString(R.string.edit), R.drawable.ic_menu_edit) { openDrawerGroupSettings(group.id) }
@@ -3992,6 +4019,7 @@ class LauncherActivity :
                     menu.addRow(getString(R.string.app_info), R.drawable.ic_menu_info, MenuPlace.APP_INFO) {
                         viewModel.appCatalog().openAppInfo(pkg, item.className, item.userSerial)
                     }
+                    menu.addRow(gate.rowLabel(pkg), R.drawable.ic_padlock) { gate.pickLevel(pkg, item.label) }
                 }
                 menu.addRow(getString(R.string.edit), R.drawable.ic_menu_edit) {
                     showItemEditSheet(item, allowSwipe = !locked)
@@ -5031,6 +5059,9 @@ class LauncherActivity :
             addGroupToHomeRow(menu, group, viewModel.appsInGroup(group))
             menu.addRow(getString(R.string.select_apps), R.drawable.ic_menu_select_apps) {
                 showDrawerGroupChecklist(group)
+            }
+            menu.addRow(getString(R.string.k4cher_censor_group_row), R.drawable.ic_padlock) {
+                gate.pickGroupLevel(group.name, viewModel.appsInGroup(group))
             }
             menu.addRow(getString(R.string.edit), R.drawable.ic_menu_edit) { openDrawerGroupSettings(group.id) }
         }
