@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>k4cher · Concepto ANDÉN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --board:#0d0d0e; --flap:#1b1b1d; --flap2:#151517; --ink:#f3e9cc; --dim:#8b8577;
+  --amber:#ffb020; --red:#e8402f; --green:#3ad17a; --steel:#2a2c30; --paper:#efe6d2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#1a1916;color:#e9e2cf;font-family:'Barlow Condensed','Arial Narrow',sans-serif;padding:36px 16px 60px;
+  background-image:radial-gradient(circle at 20% 0%,#2a2720 0,transparent 50%);}
+header{max-width:1560px;margin:0 auto 34px;display:grid;grid-template-columns:auto 1fr;gap:12px 40px;align-items:end}
+header .tag{font-family:'JetBrains Mono';font-size:12px;letter-spacing:.2em;color:var(--amber)}
+header h1{font-size:96px;line-height:.85;font-weight:800;letter-spacing:.02em;color:var(--ink)}
+header h1 span{color:var(--amber)}
+header .idea{font-size:28px;font-weight:500;color:#d8cfb6;max-width:760px;line-height:1.1}
+header ul{grid-column:1/-1;list-style:none;display:flex;flex-wrap:wrap;gap:10px 28px;font-family:'JetBrains Mono';font-size:13px;color:#b9b19c}
+header li::before{content:'▸ ';color:var(--amber)}
+.row{display:flex;gap:24px;justify-content:center;flex-wrap:wrap}
+.col{display:flex;flex-direction:column;align-items:center;gap:12px}
+.col .cap{font-family:'JetBrains Mono';font-size:12px;letter-spacing:.18em;color:#8f887a}
+.phone{width:360px;height:780px;border-radius:44px;background:var(--board);position:relative;overflow:hidden;
+  box-shadow:0 0 0 10px #050505,0 0 0 11px #3b3a36,0 30px 60px rgba(0,0,0,.6);
+  background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 2px,transparent 2px 4px)}
+.status{height:34px;display:flex;justify-content:space-between;align-items:center;padding:6px 26px 0;font-family:'JetBrains Mono';font-size:11px;color:#77715f}
+.scr{position:absolute;inset:34px 0 0 0;padding:10px 16px 18px;display:flex;flex-direction:column}
+
+/* split-flap tile */
+.fl{display:inline-flex;gap:2px}
+.fl i{font-style:normal;display:inline-block;width:.78em;text-align:center;position:relative;
+  background:linear-gradient(var(--flap) 0 50%,var(--flap2) 50% 100%);color:var(--ink);border-radius:2px;
+  font-family:'JetBrains Mono';font-weight:700;line-height:1.35;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 1px 0 #000}
+.fl i::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:#000;opacity:.9}
+.fl.amber i{color:var(--amber)} .fl.red i{color:var(--red)} .fl.green i{color:var(--green)}
+.fl i.sp{background:transparent;box-shadow:none} .fl i.sp::after{display:none}
+
+/* station sign */
+.sign{background:#f4f1e8;color:#111;font-weight:800;letter-spacing:.04em;padding:2px 8px;border-radius:3px;display:inline-flex;align-items:center;gap:6px;font-size:13px}
+.sign b{background:#111;color:#f4f1e8;border-radius:50%;width:18px;height:18px;display:inline-grid;place-items:center;font-size:11px}
+.lbl{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.18em;color:var(--dim)}
+
+/* HOME */
+.clockwrap{display:flex;justify-content:center;margin-top:8px}
+.clock{width:178px;height:178px}
+.datebar{display:flex;justify-content:center;margin:10px 0 4px}
+.boardhead{display:grid;grid-template-columns:1fr 58px 84px;font-family:'JetBrains Mono';font-size:9px;letter-spacing:.16em;color:var(--amber);
+  border-bottom:1px solid #2c2b28;padding:12px 2px 5px;margin-top:6px}
+.dep{display:grid;grid-template-columns:1fr 58px 84px;align-items:center;padding:9px 2px;border-bottom:1px dashed #232220;font-size:15px}
+.dep .fl{font-size:15px}
+.dep .via{font-family:'JetBrains Mono';font-size:12px;color:#cfc6ad;text-align:center}
+.st{font-family:'JetBrains Mono';font-size:10px;font-weight:700;letter-spacing:.06em;display:flex;align-items:center;gap:5px;justify-self:end}
+.st::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 6px currentColor}
+.st.c{color:var(--red)} .st.h{color:var(--amber)} .st.f{color:var(--green)}
+.blink::before{animation:bl 1.2s steps(2) infinite}
+@keyframes bl{50%{opacity:.15}}
+.onboard{margin-top:auto;margin-bottom:10px}.seg{display:flex;gap:2px;height:8px;margin:6px 0 4px}.seg b{border-radius:1px}
+.ticker{background:#000;border-top:1px solid #2a2925;border-bottom:1px solid #2a2925;overflow:hidden;white-space:nowrap;
+  font-family:'JetBrains Mono';font-size:11px;color:var(--amber);padding:7px 0}
+.ticker span{display:inline-block;padding-left:100%;animation:tk 16s linear infinite}
+@keyframes tk{to{transform:translateX(-100%)}}
+.hint{display:flex;justify-content:space-between;font-family:'JetBrains Mono';font-size:10px;color:#6f6a5c;margin-top:10px}
+
+/* DRAWER */
+.vias{display:flex;gap:6px;overflow:hidden;margin:6px 0 10px;flex-wrap:wrap}
+.vias .sign{font-size:12px;opacity:.55}
+.vias .sign.on{opacity:1;background:var(--amber)}
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.legend div{border:1px solid #2b2a27;border-radius:6px;padding:6px 6px 5px;font-family:'JetBrains Mono';font-size:9px;color:#a49c86;line-height:1.35}
+.legend b{display:block;font-size:11px;margin-bottom:2px}
+.legend .c b{color:var(--red)} .legend .h b{color:var(--amber)} .legend .f b{color:var(--green)}
+.app{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #1f1e1c}
+.glyph{width:34px;height:34px;border-radius:7px;background:#1c1c1e;display:grid;place-items:center;border:1px solid #2e2d2a}
+.glyph svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:1.6}
+.app .nm{font-size:18px;font-weight:600;color:var(--ink);line-height:1}
+.app .cats{display:flex;gap:4px;margin-top:4px}
+.app .cats span{font-family:'JetBrains Mono';font-size:8.5px;color:#111;background:#cfc6ad;padding:1px 4px;border-radius:2px;font-weight:700}
+.app .cats span.v2{background:#7fb3d8} .app .cats span.v3{background:#e3a2c0} .app .cats span.v4{background:#a6d49a}
+.delay{font-family:'JetBrains Mono';font-size:11px;text-align:right;line-height:1.25}
+.delay small{display:block;font-size:8.5px;color:#6f6a5c}
+.delay.c{color:var(--red)} .delay.h{color:var(--amber)} .delay.f{color:var(--green)}
+.newcat{margin-top:auto;border:1px dashed #4a463d;border-radius:8px;padding:10px;text-align:center;font-family:'JetBrains Mono';font-size:11px;color:#a49c86}
+
+/* GATE */
+.gate .scr{padding-top:6px}
+.annc{display:flex;align-items:center;gap:8px;font-family:'JetBrains Mono';font-size:10px;color:var(--amber);letter-spacing:.12em}
+.annc svg{width:16px;height:16px}
+.dest{margin:6px 0 2px;font-size:13px;color:var(--dim);font-family:'JetBrains Mono';letter-spacing:.1em}
+.dest .fl{font-size:19px;vertical-align:middle}
+.big{margin-top:18px;line-height:.95}
+.big .k{font-size:15px;font-weight:600;color:#bfb6a0;letter-spacing:.02em}
+.big .n{display:flex;align-items:baseline;gap:8px;margin:3px 0 10px}
+.big .n .fl{font-size:58px}
+.big .n em{font-style:normal;font-size:30px;font-weight:700;color:var(--ink)}
+.cd{display:flex;align-items:center;gap:14px;background:#000;border:1px solid #2a2925;border-radius:10px;padding:10px 12px;margin-top:2px}
+.cd .fl{font-size:50px}
+.cd .fl i.flip{animation:flip .32s ease-in}
+@keyframes flip{0%{transform:perspective(200px) rotateX(0)}45%{transform:perspective(200px) rotateX(-88deg)}55%{transform:perspective(200px) rotateX(88deg)}100%{transform:perspective(200px) rotateX(0)}}
+.cd .meta{font-family:'JetBrains Mono';font-size:9.5px;color:var(--dim);line-height:1.5}
+.cd .meta b{color:var(--red);font-size:11px;letter-spacing:.08em}
+.progress{height:4px;background:#1c1b19;border-radius:2px;overflow:hidden;margin:8px 0 0}
+.progress div{height:100%;background:repeating-linear-gradient(90deg,var(--amber) 0 6px,transparent 6px 9px);width:100%;transform-origin:left;animation:drain 40s linear infinite}
+@keyframes drain{to{transform:scaleX(0)}}
+.ticket{margin-top:12px;background:var(--paper);color:#2b261b;border-radius:6px;padding:9px 12px 10px;position:relative;
+  -webkit-mask:radial-gradient(circle 7px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 7px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat}
+.ticket .t{font-family:'JetBrains Mono';font-size:9px;letter-spacing:.18em;color:#7d725a;display:flex;justify-content:space-between}
+.ticket .q{font-weight:700;font-size:19px;margin-top:2px}
+.ticket .line{font-family:'Caveat','Segoe Print','Comic Sans MS',cursive;font-size:22px;color:#1d3a8a;border-bottom:1px dotted #9a8f76;line-height:1.1;margin-top:2px;min-height:26px}
+.ticket .line::after{content:'|';animation:bl 1s steps(2) infinite;color:#1d3a8a}
+.free{margin-top:16px}
+.free .lbl{color:var(--green)}
+.free .apps{display:flex;gap:8px;margin-top:6px}
+.free .apps div{flex:1;border:1px solid #23422f;background:#0f1a13;border-radius:8px;padding:7px 4px;text-align:center;font-family:'JetBrains Mono';font-size:9px;color:#bfe6cc}
+.free .apps svg{display:block;margin:0 auto 4px;width:18px;height:18px;stroke:var(--green);fill:none;stroke-width:1.6}
+.edge{margin-top:auto;margin-bottom:12px}.edge .dots{height:16px;background:radial-gradient(circle,#0d0d0e 0 2.2px,transparent 2.6px) 0 0/8px 8px,#f5c400;border-radius:2px}.edge span{display:block;font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.08em;color:#8b8577;margin-top:5px;text-align:center}
+.btns{display:grid;grid-template-columns:1fr 1.25fr;gap:10px}
+.btn{border-radius:10px;padding:13px 8px;text-align:center;font-weight:700;font-size:17px;letter-spacing:.03em}
+.btn.no{background:var(--ink);color:#111}
+.btn.go{border:1px dashed #4a463d;color:#5f5a4e;position:relative}
+.btn.go small{display:block;font-family:'JetBrains Mono';font-size:8.5px;font-weight:500;letter-spacing:.12em;margin-top:2px}
+.btn.go.ready{border:1px solid var(--red);color:var(--red)}
+
+/* FEED */
+.ftitle{display:flex;justify-content:space-between;align-items:end;margin:6px 0 8px}
+.ftitle h2{font-size:30px;font-weight:800;color:var(--ink);line-height:.9}
+.ftitle .tot .fl{font-size:16px}
+.trip{display:grid;grid-template-columns:76px 1fr 46px;gap:8px;align-items:center;font-family:'JetBrains Mono';font-size:10.5px;padding:4px 0;color:#cfc6ad}
+.bar{height:10px;background:#1a1917;border-radius:1px;position:relative;overflow:hidden}
+.bar b{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(90deg,currentColor 0 5px,transparent 5px 7px)}
+.trip.c{color:var(--red)} .trip.h{color:var(--amber)} .trip.f{color:var(--green)}
+.trip span:first-child{color:#cfc6ad} .trip span:last-child{color:#cfc6ad;text-align:right}
+.sec{margin-top:14px;display:flex;justify-content:space-between;align-items:center}
+.habits{margin-top:6px;background:var(--paper);border-radius:6px;padding:8px 10px;color:#2b261b}
+.hab{display:grid;grid-template-columns:1fr repeat(7,16px) 34px;gap:4px;align-items:center;padding:3px 0;font-size:15px;font-weight:600}
+.hab .d{width:16px;height:16px;border-radius:50%;border:1.3px solid #b5a98d}
+.hab .d.p{border:none;background:#0d0d0e;box-shadow:inset 0 2px 2px rgba(0,0,0,.8),0 1px 0 #fff}
+.hab .d.today{border:1.5px dashed #a3382a}
+.hab .s{font-family:'JetBrains Mono';font-size:10px;text-align:right;color:#a3382a;font-weight:700}
+.hab.hd{font-family:'JetBrains Mono';font-size:8.5px;color:#7d725a;font-weight:500;letter-spacing:.06em}
+.hab.hd span{text-align:center}
+.notes{margin-top:6px;display:flex;flex-direction:column;gap:6px}
+.note{background:#17171a;border-left:3px solid var(--amber);border-radius:4px;padding:6px 9px;font-family:'Caveat','Segoe Print','Comic Sans MS',cursive;font-size:19px;color:#e9e0c6;line-height:1.05}
+.note small{display:block;font-family:'JetBrains Mono';font-size:8.5px;color:#6f6a5c}
+.week{display:flex;gap:6px;align-items:end;height:46px;margin-top:6px}.week i{flex:1;background:repeating-linear-gradient(0deg,#3a372f 0 3px,transparent 3px 5px)}.week i.t{background:repeating-linear-gradient(0deg,var(--amber) 0 3px,transparent 3px 5px)}
+.addnote{border:1px dashed #3a372f;border-radius:4px;padding:6px 9px;font-family:'JetBrains Mono';font-size:10px;color:#77715f}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="tag">K4CHER · CONCEPTO 01 · OBJETOS FÍSICOS</div>
+    <h1>AND<span>É</span>N</h1>
+  </div>
+  <div class="idea">Tu móvil es una estación de tren: cada app es un tren que sale a su hora, y los trenes adictivos siempre salen con retraso. Esperar en el andén te devuelve el tiempo para pensar si de verdad querías ir.</div>
+  <ul>
+    <li>Paneles split-flap: cada número cae letra a letra, nunca aparece "al instante"</li>
+    <li>Categorías = vías (VÍA 1 ESTUDIO, VÍA 2 SOCIAL…); una app puede parar en varias vías</li>
+    <li>Censura como estado del tren: RETENIDO (rojo), CONTROL 3 s (ámbar), LIBRE (verde)</li>
+    <li>Puerta = panel de salida: el retraso cae en fichas, el motivo se escribe en un billete</li>
+    <li>Feed = "registro de viajes" + billete de hábitos que se perfora cada día</li>
+  </ul>
+</header>
+
+<div class="row">
+<!-- ===== HOME ===== -->
+<div class="col"><div class="phone">
+  <div class="status"><span>k4cher</span><span>▮▮▮ 78%</span></div>
+  <div class="scr">
+    <div class="clockwrap">
+      <svg class="clock" viewBox="0 0 200 200" id="clock">
+        <circle cx="100" cy="100" r="96" fill="#f4f1e8"/>
+        <circle cx="100" cy="100" r="96" fill="none" stroke="#2a2c30" stroke-width="5"/>
+        <g id="ticks"></g>
+        <g id="hh"><rect x="96" y="48" width="8" height="60" fill="#111"/></g>
+        <g id="mh"><rect x="97" y="22" width="6" height="86" fill="#111"/></g>
+        <g id="sh"><rect x="99" y="34" width="2" height="88" fill="#e8402f"/><circle cx="100" cy="34" r="8" fill="#e8402f"/></g>
+        <circle cx="100" cy="100" r="3" fill="#111"/>
+      </svg>
+    </div>
+    <div class="datebar"><span class="fl" data-t="DOM 20 DIC" style="font-size:15px"></span></div>
+    <div class="boardhead"><span>SALIDAS · DESTINO</span><span style="text-align:center">VÍA</span><span style="text-align:right">ESTADO</span></div>
+    <div class="dep"><span class="fl" data-t="NOTAS"></span><span class="via">1</span><span class="st f">LIBRE</span></div>
+    <div class="dep"><span class="fl" data-t="CALENDARIO"></span><span class="via">1·4</span><span class="st f">LIBRE</span></div>
+    <div class="dep"><span class="fl" data-t="BUSCADOR"></span><span class="via">1</span><span class="st h">3 S</span></div>
+    <div class="dep"><span class="fl" data-t="MENSAJES"></span><span class="via">2</span><span class="st c">+20 S</span></div>
+    <div class="dep"><span class="fl" data-t="FOTOGRAM"></span><span class="via">2·3</span><span class="st c blink">+40 S</span></div>
+    <div class="dep"><span class="fl" data-t="VIDEOS"></span><span class="via">3</span><span class="st c">+10 S</span></div>
+    <div class="dep"><span class="fl" data-t="LECTOR"></span><span class="via">1·3</span><span class="st f">LIBRE</span></div>
+    <div class="onboard">
+      <div class="lbl" style="display:flex;justify-content:space-between"><span>A BORDO HOY</span><span style="color:var(--ink)">2 H 41 MIN · 38 DESBLOQUEOS</span></div>
+      <div class="seg"><b style="flex:72;background:var(--red)"></b><b style="flex:22;background:var(--amber)"></b><b style="flex:15;background:var(--green)"></b><b style="flex:131;background:#1d1c1a"></b></div>
+      <div class="lbl" style="display:flex;justify-content:space-between;font-size:8.5px"><span>06:00</span><span>LÍMITE 4 H</span></div>
+    </div>
+    <div class="ticker"><span>AVISO · HOY LLEVAS 2 H 41 MIN A BORDO · 38 DESBLOQUEOS · FOTOGRAM ACUMULA 40 S DE RETRASO · PRÓXIMO HÁBITO: LEER 20 MIN ·</span></div>
+    <div class="hint"><span>↑ VÍAS</span><span>← REGISTRO</span></div>
+  </div>
+</div><div class="cap">01 · INICIO</div></div>
+
+<!-- ===== DRAWER ===== -->
+<div class="col"><div class="phone">
+  <div class="status"><span>k4cher</span><span>▮▮▮ 78%</span></div>
+  <div class="scr">
+    <div class="lbl">VÍAS · TUS CATEGORÍAS</div>
+    <div class="vias">
+      <span class="sign"><b>∗</b>TODAS</span>
+      <span class="sign on"><b>2</b>SOCIAL</span>
+      <span class="sign"><b>1</b>ESTUDIO</span>
+      <span class="sign"><b>3</b>OCIO</span>
+      <span class="sign"><b>4</b>VIDA</span>
+    </div>
+    <div class="legend">
+      <div class="c"><b>● RETENIDO</b>5·10·20·40·60 s, dobla cada vez</div>
+      <div class="h"><b>● CONTROL</b>siempre 3 s, herramientas</div>
+      <div class="f"><b>● LIBRE</b>sale al instante</div>
+    </div>
+    <div class="app"><div class="glyph"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".8"/></svg></div>
+      <div><div class="nm">Fotogram</div><div class="cats"><span class="v2">2 SOCIAL</span><span class="v3">3 OCIO</span></div></div>
+      <div class="delay c">+40 s<small>5ª SALIDA HOY</small></div></div>
+    <div class="app"><div class="glyph"><svg viewBox="0 0 24 24"><path d="M4 6h16v10H9l-5 4z"/></svg></div>
+      <div><div class="nm">Mensajes</div><div class="cats"><span class="v2">2 SOCIAL</span><span class="v4">4 VIDA</span></div></div>
+      <div class="delay c">+20 s<small>4ª SALIDA HOY</small></div></div>
+    <div class="app"><div class="glyph"><svg viewBox="0 0 24 24"><path d="M4 12c3-6 13-6 16 0-3 6-13 6-16 0z"/><circle cx="12" cy="12" r="2.5"/></svg></div>
+      <div><div class="nm">Hilo</div><div class="cats"><span class="v2">2 SOCIAL</span></div></div>
+      <div class="delay c">+5 s<small>1ª SALIDA HOY</small></div></div>
+    <div class="app"><div class="glyph"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg></div>
+      <div><div class="nm">Buscador</div><div class="cats"><span>1 ESTUDIO</span><span class="v2">2 SOCIAL</span></div></div>
+      <div class="delay h">3 s<small>SIEMPRE</small></div></div>
+    <div class="app"><div class="glyph"><svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z"/><path d="M8 11h8M8 15h6"/></svg></div>
+      <div><div class="nm">Notas</div><div class="cats"><span>1 ESTUDIO</span><span class="v2">2 SOCIAL</span><span class="v4">4 VIDA</span></div></div>
+      <div class="delay f">0 s<small>DIRECTO</small></div></div>
+    <div class="app"><div class="glyph"><svg viewBox="0 0 24 24"><path d="M3 18c4-1 6-8 9-8s5 7 9 8"/><path d="M3 21h18"/></svg></div>
+      <div><div class="nm">Mapas</div><div class="cats"><span class="v2">2 SOCIAL</span><span class="v4">4 VIDA</span></div></div>
+      <div class="delay h">3 s<small>SIEMPRE</small></div></div>
+    <div class="app"><div class="glyph"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M10 9.5v5l4-2.5z"/></svg></div>
+      <div><div class="nm">Vídeos</div><div class="cats"><span class="v3">3 OCIO</span><span class="v2">2 SOCIAL</span></div></div>
+      <div class="delay c">+10 s<small>2ª SALIDA HOY</small></div></div>
+    <div class="app"><div class="glyph"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></div>
+      <div><div class="nm">Música</div><div class="cats"><span class="v2">2 SOCIAL</span><span class="v3">3 OCIO</span></div></div>
+      <div class="delay f">0 s<small>DIRECTO</small></div></div>
+    <div class="newcat">+ ABRIR UNA VÍA NUEVA · mantén pulsada una app para cambiar su estado</div>
+  </div>
+</div><div class="cap">02 · VÍAS / CAJÓN</div></div>
+
+<!-- ===== GATE ===== -->
+<div class="col"><div class="phone gate">
+  <div class="status"><span>k4cher</span><span>▮▮▮ 78%</span></div>
+  <div class="scr">
+    <div class="annc"><svg viewBox="0 0 24 24" fill="none" stroke="#ffb020" stroke-width="1.8"><path d="M4 10v4h3l5 4V6L7 10z"/><path d="M16 9c1.5 1.5 1.5 4.5 0 6"/></svg>AVISO A LOS VIAJEROS</div>
+    <div class="dest">PRÓXIMA SALIDA &nbsp;<span class="fl amber" data-t="FOTOGRAM"></span></div>
+    <div class="big">
+      <div class="k">La has abierto</div>
+      <div class="n"><span class="fl" data-t="7"></span><em>veces hoy</em></div>
+      <div class="k">Llevas aquí hoy</div>
+      <div class="n"><span class="fl" data-t="1H12"></span><em>min</em></div>
+    </div>
+    <div class="cd">
+      <span class="fl red" id="cd"><i>0</i><i>0</i><i class="sp">:</i><i>4</i><i>0</i></span>
+      <div class="meta"><b>RETRASO</b><br>5ª salida hoy<br>mañana vuelve a 5 s</div>
+    </div>
+    <div class="progress"><div></div></div>
+    <div class="ticket">
+      <div class="t"><span>BILLETE · MOTIVO DEL VIAJE</span><span>Nº 0007</span></div>
+      <div class="q">¿A qué vienes?</div>
+      <div class="line">contestar a Marta</div>
+    </div>
+    <div class="free">
+      <div class="lbl">MIENTRAS, ESTAS SON LIBRES · SALIDA INMEDIATA</div>
+      <div class="apps">
+        <div><svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z"/><path d="M8 11h8M8 15h6"/></svg>Notas</div>
+        <div><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 9h16M9 3v4M15 3v4"/></svg>Calendario</div>
+        <div><svg viewBox="0 0 24 24"><path d="M6 4h9a3 3 0 013 3v13H9a3 3 0 01-3-3z"/><path d="M6 17a3 3 0 013-3h9"/></svg>Lector</div>
+        <div><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>Música</div>
+      </div>
+    </div>
+    <div class="edge"><div class="dots"></div><span>NO REBASE LA LÍNEA AMARILLA HASTA QUE EL TREN SE DETENGA</span></div>
+    <div class="btns">
+      <div class="btn no">Mejor no</div>
+      <div class="btn go" id="go">Abrir igualmente<small id="gosub">ESPERA EN EL ANDÉN</small></div>
+    </div>
+  </div>
+</div><div class="cap">03 · PUERTA (ANIMADA)</div></div>
+
+<!-- ===== FEED ===== -->
+<div class="col"><div class="phone">
+  <div class="status"><span>k4cher</span><span>▮▮▮ 78%</span></div>
+  <div class="scr">
+    <div class="ftitle"><h2>REGISTRO<br>DE VIAJES</h2><div class="tot"><div class="lbl" style="text-align:right">HOY</div><span class="fl" data-t="2H41"></span></div></div>
+    <div class="trip c"><span>FOTOGRAM</span><div class="bar"><b style="width:72%"></b></div><span>1h12</span></div>
+    <div class="trip c"><span>VIDEOS</span><div class="bar"><b style="width:38%"></b></div><span>38m</span></div>
+    <div class="trip c"><span>MENSAJES</span><div class="bar"><b style="width:22%"></b></div><span>22m</span></div>
+    <div class="trip h"><span>BUSCADOR</span><div class="bar"><b style="width:14%"></b></div><span>14m</span></div>
+    <div class="trip f"><span>NOTAS</span><div class="bar"><b style="width:9%"></b></div><span>9m</span></div>
+    <div class="trip f"><span>LECTOR</span><div class="bar"><b style="width:6%"></b></div><span>6m</span></div>
+    <div class="sec"><span class="lbl">BILLETE DE HÁBITOS · SE PERFORA</span><span class="lbl" style="color:var(--amber)">RACHA</span></div>
+    <div class="habits">
+      <div class="hab hd"><span></span><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span><span></span></div>
+      <div class="hab"><span>Leer 20 min</span><i class="d p"></i><i class="d p"></i><i class="d p"></i><i class="d p"></i><i class="d p"></i><i class="d p"></i><i class="d today"></i><span class="s">6 d</span></div>
+      <div class="hab"><span>Gimnasio</span><i class="d p"></i><i class="d"></i><i class="d p"></i><i class="d"></i><i class="d p"></i><i class="d"></i><i class="d"></i><span class="s">1 d</span></div>
+      <div class="hab"><span>Sin móvil en cama</span><i class="d p"></i><i class="d p"></i><i class="d p"></i><i class="d"></i><i class="d p"></i><i class="d p"></i><i class="d p"></i><span class="s">3 d</span></div>
+    </div>
+    <div class="sec"><span class="lbl">CUADERNO DEL REVISOR</span><span class="lbl">3</span></div>
+    <div class="notes">
+      <div class="note"><small>09:14 · VÍA 1</small>Repasar cinemática inversa del brazo</div>
+      <div class="note" style="border-color:var(--green)"><small>12:40</small>Comprar estaño y termorretráctil</div>
+      <div class="note" style="border-color:#7fb3d8"><small>18:02 · VÍA 4</small>Llamar a la abuela el domingo</div>
+      <div class="addnote">+ escribir nota…</div>
+    </div>
+    <div class="sec"><span class="lbl">ESTA SEMANA · HORAS A BORDO</span><span class="lbl" style="color:var(--green)">−34%</span></div>
+    <div class="week"><i style="height:80%"></i><i style="height:95%"></i><i style="height:70%"></i><i style="height:62%"></i><i style="height:50%"></i><i style="height:44%"></i><i class="t" style="height:38%"></i>
+    </div>
+  </div>
+</div><div class="cap">04 · REGISTRO / FEED</div></div>
+</div>
+
+<script>
+// split text into flap tiles
+document.querySelectorAll('.fl[data-t]').forEach(el=>{
+  el.innerHTML=[...el.dataset.t].map(c=>c===' '?'<i class="sp"> </i>':'<i>'+c+'</i>').join('');
+});
+// clock ticks + hands
+const t=document.getElementById('ticks');let s='';
+for(let i=0;i<60;i++){const big=i%5===0;s+=`<rect x="${big?97:99}" y="8" width="${big?6:2}" height="${big?20:8}" fill="#111" transform="rotate(${i*6} 100 100)"/>`;}
+t.innerHTML=s;
+function tick(){const d=new Date();const h=d.getHours()%12,m=d.getMinutes(),se=d.getSeconds();
+  document.getElementById('hh').setAttribute('transform',`rotate(${h*30+m*.5} 100 100)`);
+  document.getElementById('mh').setAttribute('transform',`rotate(${m*6} 100 100)`);
+  document.getElementById('sh').setAttribute('transform',`rotate(${se*6} 100 100)`);}
+tick();setInterval(tick,1000);
+// countdown 40 -> 0 in flaps, then enable button, loop
+const cd=document.getElementById('cd').querySelectorAll('i'),go=document.getElementById('go'),gs=document.getElementById('gosub');
+let n=40;
+function render(){const s=String(n).padStart(2,'0');[[3,s[0]],[4,s[1]]].forEach(([k,v])=>{if(cd[k].textContent!==v){cd[k].textContent=v;cd[k].classList.remove('flip');void cd[k].offsetWidth;cd[k].classList.add('flip');}});
+  if(n===0){go.classList.add('ready');gs.textContent='SALE YA · ÚLTIMO AVISO';}else{go.classList.remove('ready');gs.textContent='ESPERA EN EL ANDÉN';}}
+setInterval(()=>{n=n===0?40:n-1;if(n===40){const p=document.querySelector('.progress div');p.style.animation='none';void p.offsetWidth;p.style.animation='';}render();},1000);
+</script>
+</body>
+</html>

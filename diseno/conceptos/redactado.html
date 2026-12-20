@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>k4cher · Concepto REDACTADO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+@property --s { syntax: '<integer>'; inherits: false; initial-value: 40; }
+:root{
+  --paper:#EFE8D8; --paper2:#E6DDC8; --ink:#17161A; --pink:#FF3D9A; --blue:#1C6FD1; --grey:#8C857A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#2A2826;color:#EFE8D8;font-family:'IBM Plex Mono',monospace;padding:40px 20px 80px}
+header{max-width:1560px;margin:0 auto 44px;display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:end}
+header h1{font-family:Anton,Impact,'Arial Narrow',sans-serif;font-size:120px;line-height:.85;letter-spacing:.01em;position:relative;color:var(--paper)}
+header h1 span.bar{display:inline-block;background:var(--paper);color:var(--paper);padding:0 6px;margin-left:8px;transform:rotate(-1.5deg)}
+header h1{text-shadow:4px 3px 0 rgba(255,61,154,.6)}
+header .idea{font-size:20px;line-height:1.4;max-width:760px;color:#fff}
+header .idea b{background:var(--pink);color:var(--ink);padding:0 4px}
+header ul{list-style:none;margin-top:16px;font-size:13.5px;line-height:1.55;color:#CFC7B6;columns:2;column-gap:36px}
+header li{break-inside:avoid;margin-bottom:8px;padding-left:18px;position:relative}
+header li::before{content:"■";position:absolute;left:0;color:var(--pink)}
+.tag{font-size:12px;letter-spacing:.2em;color:var(--pink);margin-bottom:10px}
+.row{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;max-width:1600px;margin:0 auto}
+figure{display:flex;flex-direction:column;align-items:center;gap:14px}
+figcaption{font-size:12px;letter-spacing:.18em;color:#A89F8E;text-transform:uppercase}
+.phone{width:360px;height:780px;border-radius:46px;padding:9px;background:#0d0d0f;box-shadow:0 30px 60px rgba(0,0,0,.5),inset 0 0 0 2px #333}
+.screen{width:100%;height:100%;border-radius:38px;overflow:hidden;position:relative;background:var(--paper);color:var(--ink);
+  background-image:
+   radial-gradient(rgba(0,0,0,.06) 1px,transparent 1.2px),
+   radial-gradient(rgba(120,90,40,.05) 1px,transparent 1.4px);
+  background-size:5px 5px,9px 9px;background-position:0 0,2px 3px}
+.status{height:30px;display:flex;justify-content:space-between;align-items:center;padding:6px 26px 0;font-size:11px;font-weight:500}
+.mono{font-family:'IBM Plex Mono',monospace}
+.type{font-family:'Special Elite','Courier New',monospace}
+.anton{font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400}
+/* riso misregistration */
+.riso{position:relative;color:var(--ink)}
+.riso::before{content:attr(data-t);position:absolute;left:3px;top:2px;color:var(--pink);mix-blend-mode:multiply;z-index:0}
+.riso>span{position:relative;z-index:1;mix-blend-mode:multiply}
+/* redaction */
+.red{background:var(--ink);color:transparent;border-radius:1px;padding:0 3px;
+  box-shadow:1px 0 0 var(--ink), -1px 1px 0 var(--ink);
+  -webkit-mask: linear-gradient(90deg,#000 96%,transparent);}
+.half{background:linear-gradient(transparent 52%,var(--ink) 52%,var(--ink) 92%,transparent 92%);}
+.stamp{display:inline-block;border:2px solid currentColor;padding:1px 6px;font-family:Anton,Impact,'Arial Narrow',sans-serif;letter-spacing:.06em;transform:rotate(-4deg);font-size:12px}
+.hole{position:absolute;left:12px;width:10px;height:10px;border-radius:50%;background:#cfc6b1;box-shadow:inset 1px 1px 2px rgba(0,0,0,.35)}
+
+/* ---------- HOME ---------- */
+.home{padding:0 22px}
+.dossier{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.12em;border-bottom:1.5px solid var(--ink);padding:14px 0 6px}
+.clock{font-family:Anton,Impact,'Arial Narrow',sans-serif;font-size:132px;line-height:.9;margin-top:14px;letter-spacing:-.01em}
+.date{font-family:'Special Elite','Courier New',monospace;font-size:15px;margin-top:4px}
+.usage-line{margin-top:14px;font-size:11.5px;line-height:1.5;border:1.5px dashed var(--ink);padding:8px 10px;position:relative}
+.usage-line b{background:var(--pink);color:#fff;padding:0 3px}
+.usage-line .stamp{position:absolute;right:-6px;top:-12px;color:var(--blue);background:var(--paper);font-size:11px}
+.sec{margin-top:20px;font-size:10px;letter-spacing:.2em;display:flex;gap:8px;align-items:center}
+.sec::after{content:"";flex:1;border-bottom:1px solid var(--ink)}
+.apps{list-style:none;margin-top:6px}
+.apps li{font-size:22px;line-height:1.35;font-family:'Special Elite','Courier New',monospace;display:flex;justify-content:space-between;align-items:center}
+.apps li small{font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.08em;color:var(--grey)}
+.dock{position:absolute;bottom:22px;left:22px;right:22px;display:flex;justify-content:space-between;font-size:10px;letter-spacing:.15em;border-top:1.5px solid var(--ink);padding-top:8px}
+
+/* ---------- DRAWER ---------- */
+.tabs{display:flex;gap:2px;padding:16px 14px 0;align-items:flex-end}
+.tabs div{font-size:10.5px;padding:7px 9px 5px;background:var(--paper2);border:1.5px solid var(--ink);border-bottom:none;border-radius:6px 6px 0 0;letter-spacing:.06em}
+.tabs div.on{background:#F7F1E3;padding-top:10px;font-weight:700}
+.tabs div.new{border-style:dashed;color:var(--grey)}
+.folder{background:#F7F1E3;border:1.5px solid var(--ink);margin:0 10px;height:640px;padding:14px 14px;position:relative}
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:9px;letter-spacing:.06em;margin-bottom:12px}
+.legend div{border:1px solid var(--ink);padding:5px 6px;line-height:1.35}
+.legend i{display:block;height:9px;margin-bottom:4px}
+.lst{list-style:none}
+.lst li{display:grid;grid-template-columns:1fr auto;align-items:center;padding:7px 0;border-bottom:1px dotted var(--ink)}
+.lst .nm{font-family:'Special Elite','Courier New',monospace;font-size:19px}
+.lst .cats{font-size:8.5px;letter-spacing:.06em;color:var(--grey);margin-top:2px}
+.lst .cats em{font-style:normal;border:1px solid var(--grey);padding:0 3px;margin-right:3px}
+.lvl{font-size:9px;font-family:Anton,Impact,sans-serif;letter-spacing:.08em;padding:2px 6px;border:1.5px solid;transform:rotate(-3deg)}
+.lvl.c{color:var(--ink);background:var(--ink);color:var(--paper)}
+.lvl.h{color:var(--blue)}
+.lvl.f{color:var(--pink)}
+.lvl small{font-family:'IBM Plex Mono',monospace;font-size:8px;opacity:.8}
+.margin-note{position:absolute;right:-2px;bottom:62px;transform:rotate(-6deg);font-family:'Special Elite','Courier New',monospace;color:var(--blue);font-size:12px;width:150px;line-height:1.2;text-align:right}
+
+/* ---------- GATE ---------- */
+.gate{padding:0 20px;position:relative;height:732px}
+.gate .hdr{display:flex;justify-content:space-between;font-size:9.5px;letter-spacing:.16em;padding-top:10px}
+.subject{margin-top:16px;font-size:10px;letter-spacing:.2em}
+.subject-name{position:relative;display:inline-block;font-family:Anton,Impact,sans-serif;font-size:44px;line-height:1.05;margin-top:2px}
+.subject-name .bar{position:absolute;inset:4px -6px 2px -6px;background:var(--ink);transform-origin:right center;
+  animation:declass 40s linear forwards}
+.subject-name .bar::after{content:"";position:absolute;left:-1px;top:0;bottom:0;width:10px;background:
+  repeating-linear-gradient(180deg,var(--ink) 0 3px,transparent 3px 5px)}
+@keyframes declass{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.big{margin-top:14px;position:relative}
+.big .n{font-family:Anton,Impact,sans-serif;font-size:170px;line-height:.78;color:var(--pink);mix-blend-mode:multiply;position:absolute;right:-6px;top:-8px;opacity:.95}
+.big .l1{font-family:Anton,Impact,sans-serif;font-size:40px;line-height:.98;text-transform:uppercase;position:relative;width:240px}
+.big .l2{font-family:Anton,Impact,sans-serif;font-size:40px;line-height:.98;text-transform:uppercase;margin-top:10px;position:relative}
+.big .l2 b{font-weight:400;background:var(--blue);color:var(--paper);padding:0 4px}
+.count{margin-top:16px;display:flex;align-items:center;gap:12px;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);padding:8px 0}
+.count .num{font-family:Anton,Impact,sans-serif;font-size:46px;line-height:1;width:74px;animation:cd 40s steps(40) forwards;counter-reset:s var(--s)}
+.count .num::before{content:counter(s)}
+.count .num::after{content:"s";font-size:22px}
+@keyframes cd{from{--s:40}to{--s:0}}
+.count .txt{font-size:10px;line-height:1.45;letter-spacing:.04em}
+.count .txt b{letter-spacing:.14em}
+.motivo{margin-top:12px;font-size:10px;letter-spacing:.16em}
+.motivo .ln{font-family:'Special Elite','Courier New',monospace;font-size:16px;letter-spacing:0;border-bottom:1.5px solid var(--ink);padding:4px 0 3px;color:var(--grey)}
+.motivo .ln::after{content:"▌";color:var(--ink);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.free{margin-top:14px;font-size:10px;letter-spacing:.16em}
+.chips{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.chips span{font-family:'Special Elite','Courier New',monospace;font-size:14px;border:1.5px solid var(--pink);color:var(--ink);padding:3px 8px;background:rgba(255,61,154,.12)}
+.log{display:flex;gap:4px;margin-top:6px}
+.log span{font-size:10px;letter-spacing:0;padding:3px 4px;border:1px solid var(--ink);text-decoration:line-through;text-decoration-color:var(--pink);text-decoration-thickness:2px}
+.log span.now{background:var(--ink);color:var(--paper);text-decoration:none}
+.btns{position:absolute;left:20px;right:20px;bottom:24px;display:flex;justify-content:space-between;align-items:center}
+.nope{font-family:Anton,Impact,sans-serif;font-size:30px;color:var(--pink);border:3px solid var(--pink);padding:2px 14px;transform:rotate(-5deg);letter-spacing:.04em;background:rgba(255,61,154,.06)}
+.anyway{font-size:11px;letter-spacing:.12em;padding:10px 12px;border:1.5px dashed var(--grey);color:var(--grey);animation:enable 0s 40s forwards}
+@keyframes enable{to{border:1.5px solid var(--ink);color:var(--paper);background:var(--ink)}}
+
+/* ---------- FEED ---------- */
+.feed{padding:0 20px}
+.feed h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:46px;line-height:.95;margin-top:12px}
+.feed .meta{font-size:9.5px;letter-spacing:.14em;border-bottom:1.5px solid var(--ink);padding-bottom:6px}
+.ledger{list-style:none;margin-top:8px}
+.ledger li{display:grid;grid-template-columns:86px 1fr 56px;gap:6px;align-items:center;font-size:12px;padding:4px 0}
+.ledger .b{height:14px;background-image:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 3px)}
+.ledger .b.p{background-image:repeating-linear-gradient(90deg,var(--pink) 0 2px,transparent 2px 3px)}
+.ledger .t{text-align:right;font-weight:700}
+.ledger .nm-r{background:var(--ink);color:transparent;user-select:none}
+.h3{font-size:10px;letter-spacing:.2em;margin-top:14px;display:flex;justify-content:space-between}
+.habits{margin-top:6px;border:1.5px solid var(--ink)}
+.habits .r{display:grid;grid-template-columns:108px repeat(7,1fr);border-bottom:1px solid var(--ink);align-items:center;height:34px}
+.habits .r:last-child{border-bottom:none}
+.habits .r>div{font-size:10px;text-align:center}
+.habits .r>div:first-child{text-align:left;padding-left:6px;font-family:'Special Elite','Courier New',monospace;font-size:12.5px}
+.habits .r>div:first-child{white-space:nowrap;font-size:12px}
+.habits .hd>div{font-size:9px;letter-spacing:.1em}
+.st{display:block;width:20px;height:20px;border-radius:50%;border:2px solid var(--pink);margin:auto;transform:rotate(-12deg);position:relative;opacity:.9}
+.st::after{content:"✓";position:absolute;inset:0;font-size:12px;line-height:16px;color:var(--pink);font-weight:700;text-align:center}
+.st.b{border-color:var(--blue)} .st.b::after{color:var(--blue)}
+.x{color:var(--grey)}
+.streak{display:flex;align-items:center;gap:10px;margin-top:8px}
+.streak .anton{font-size:42px;line-height:1;color:var(--blue)}
+.streak span{font-size:10px;line-height:1.35;letter-spacing:.06em}
+.notes{margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.note{background:#FBF7EC;border:1px solid #c9bfa8;padding:9px 9px;min-height:80px;font-family:'Special Elite','Courier New',monospace;font-size:13.5px;line-height:1.3;position:relative;box-shadow:2px 2px 0 rgba(0,0,0,.12)}
+.note:nth-child(1){transform:rotate(-1.4deg)}
+.note:nth-child(2){transform:rotate(1.2deg)}
+.note::before{content:"";position:absolute;top:-7px;left:40%;width:36px;height:12px;background:rgba(255,61,154,.45)}
+.note .d{font-family:'IBM Plex Mono',monospace;font-size:8.5px;color:var(--grey);margin-top:4px;letter-spacing:.08em}
+.add{grid-column:1/-1;border:1.5px dashed var(--ink);font-size:11px;padding:7px;text-align:center;letter-spacing:.12em}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="tag">K4CHER · CONCEPTO 01 · RISO / DOCUMENTO DESCLASIFICADO</div>
+    <h1>REDAC<br>TADO<span class="bar">█</span></h1>
+  </div>
+  <div>
+    <p class="idea">Tu móvil es un <b>expediente</b>: lo que te engancha aparece tachado como un documento censurado, y para leerlo tienes que esperar a que se <b>desclasifique</b>.</p>
+    <ul>
+      <li>Impresión risográfica: papel crudo, tinta negra + rosa fluorescente + azul, con desajuste de registro (dos capas de color desplazadas 2-3 px).</li>
+      <li>Censura literal: CENSURADA = barra negra encima del nombre; MEDIA = subrayado grueso a media altura; LIBRE = texto limpio con sello rosa.</li>
+      <li>La puerta es un formulario de "solicitud de acceso": la barra negra se va retirando durante la espera hasta revelar el nombre de la app.</li>
+      <li>"Mejor no" es un sello de goma, grande y fácil; "Abrir igualmente" es un botón punteado que solo se entinta al terminar la cuenta.</li>
+      <li>Viable en Views: un fondo de ruido en mosaico, texto con sombra desplazada, rectángulos con <span class="mono">scaleX</span> animado y tres fuentes.</li>
+    </ul>
+  </div>
+</header>
+
+<div class="row">
+
+<!-- ============ HOME ============ -->
+<figure>
+<div class="phone"><div class="screen">
+  <div class="status"><span>21:47</span><span>▮▮▮ 78%</span></div>
+  <div class="home">
+    <div class="dossier"><span>EXPEDIENTE Nº 354</span><span>K4CHER</span><span>HOJA 1/1</span></div>
+    <div class="clock riso" data-t="21:47"><span>21:47</span></div>
+    <div class="date">domingo, 20 de diciembre</div>
+    <div class="usage-line">
+      HOY: <b>2 h 04 min</b> de pantalla · 23 aperturas<br>
+      Ayer a esta hora: 2 h 51 min ↓
+      <span class="stamp">VA MEJOR</span>
+    </div>
+
+    <div class="sec">§1 ESTUDIO</div>
+    <ul class="apps">
+      <li>Notas <small>LIBRE</small></li>
+      <li>Calendario <small>LIBRE</small></li>
+      <li><span class="half">Brave</span> <small>MEDIA · 3 s</small></li>
+    </ul>
+    <div class="sec">§2 SOCIAL</div>
+    <ul class="apps">
+      <li>Mensajes <small>LIBRE</small></li>
+      <li><span class="red">Instagram__</span> <small>CENSURADA · 40 s</small></li>
+      <li><span class="red">Discord</span> <small>CENSURADA · 10 s</small></li>
+    </ul>
+    <div class="sec">§3 TALLER</div>
+    <ul class="apps">
+      <li>Arduino <small>LIBRE</small></li>
+    </ul>
+
+    <div class="dock"><span>☎ TELÉFONO</span><span>↑ ARCHIVO</span><span>▤ INFORME</span></div>
+  </div>
+</div></div>
+<figcaption>01 · Inicio</figcaption>
+</figure>
+
+<!-- ============ DRAWER ============ -->
+<figure>
+<div class="phone"><div class="screen">
+  <div class="status"><span>21:48</span><span>▮▮▮ 78%</span></div>
+  <div class="tabs">
+    <div>TODO</div><div>ESTUDIO</div><div class="on">SOCIAL</div><div>OCIO</div><div>TALLER</div><div class="new">+ </div>
+  </div>
+  <div class="folder">
+    <div class="legend">
+      <div><i style="background:var(--ink)"></i>CENSURADA<br><span style="color:var(--grey)">5·10·20·40·60 s</span></div>
+      <div><i class="half" style="background:linear-gradient(transparent 40%,var(--ink) 40%)"></i>MEDIA<br><span style="color:var(--grey)">siempre 3 s</span></div>
+      <div><i style="border:1.5px solid var(--pink)"></i>LIBRE<br><span style="color:var(--grey)">al instante</span></div>
+    </div>
+    <ul class="lst">
+      <li><div><div class="nm"><span class="red">Instagram__</span></div><div class="cats"><em>SOCIAL</em><em>OCIO</em> · 7 hoy</div></div><span class="lvl c">CENSURADA <small>· 60 s</small></span></li>
+      <li><div><div class="nm"><span class="red">TikTok__</span></div><div class="cats"><em>SOCIAL</em><em>OCIO</em> · 3 hoy</div></div><span class="lvl c">CENSURADA <small>· 20 s</small></span></li>
+      <li><div><div class="nm"><span class="red">Discord</span></div><div class="cats"><em>SOCIAL</em><em>TALLER</em> · 1 hoy</div></div><span class="lvl c">CENSURADA <small>· 10 s</small></span></li>
+      <li><div><div class="nm"><span class="red">X___</span></div><div class="cats"><em>SOCIAL</em> · 0 hoy</div></div><span class="lvl c">CENSURADA <small>· 5 s</small></span></li>
+      <li><div><div class="nm"><span class="half">Brave</span></div><div class="cats"><em>SOCIAL</em><em>ESTUDIO</em></div></div><span class="lvl h">MEDIA <small>· 3 s</small></span></li>
+      <li><div><div class="nm"><span class="half">Correo</span></div><div class="cats"><em>SOCIAL</em><em>ESTUDIO</em></div></div><span class="lvl h">MEDIA <small>· 3 s</small></span></li>
+      <li><div><div class="nm">Mensajes</div><div class="cats"><em>SOCIAL</em></div></div><span class="lvl f">LIBRE</span></li>
+      <li><div><div class="nm">Teléfono</div><div class="cats"><em>SOCIAL</em></div></div><span class="lvl f">LIBRE</span></li>
+      <li><div><div class="nm">Cámara</div><div class="cats"><em>SOCIAL</em><em>TALLER</em></div></div><span class="lvl f">LIBRE</span></li>
+    </ul>
+    <div class="margin-note">mantén pulsado para cambiar nivel o categorías →</div>
+  </div>
+</div></div>
+<figcaption>02 · Archivo por categorías</figcaption>
+</figure>
+
+<!-- ============ GATE ============ -->
+<figure>
+<div class="phone"><div class="screen">
+  <div class="status"><span>21:49</span><span>▮▮▮ 78%</span></div>
+  <div class="gate">
+    <div class="hdr"><span>SOLICITUD DE ACCESO</span><span>Nº 0007</span></div>
+    <div class="subject">ASUNTO:</div>
+    <div class="subject-name">INSTAGRAM<span class="bar"></span></div>
+
+    <div class="big">
+      <div class="n">7</div>
+      <div class="l1 riso" data-t="La has abierto 7 veces hoy"><span>La has abierto 7 veces hoy</span></div>
+      <div class="l2">Llevas <b>1 h 12 min</b> aquí hoy</div>
+    </div>
+
+    <div class="count">
+      <div class="num"></div>
+      <div class="txt"><b>DESCLASIFICANDO…</b><br>La barra se retira mientras esperas.<br>Mañana a primera hora: 5 s.</div>
+    </div>
+
+    <div class="motivo">¿A QUÉ VIENES?
+      <div class="ln">Motivo: </div>
+    </div>
+
+    <div class="free">MIENTRAS, ESTAS SON LIBRES
+      <div class="chips"><span>Notas</span><span>Arduino</span><span>Cámara</span><span>Música</span></div>
+    </div>
+
+    <div class="free">REGISTRO DE HOY
+      <div class="log"><span>09:12</span><span>10:40</span><span>13:05</span><span>15:31</span><span>17:58</span><span>20:14</span><span class="now">21:49</span></div>
+    </div>
+
+    <div class="btns">
+      <span class="nope">MEJOR NO</span>
+      <span class="anyway">ABRIR IGUALMENTE</span>
+    </div>
+  </div>
+</div></div>
+<figcaption>03 · Puerta (animada: 40 s reales)</figcaption>
+</figure>
+
+<!-- ============ FEED ============ -->
+<figure>
+<div class="phone"><div class="screen">
+  <div class="status"><span>21:52</span><span>▮▮▮ 77%</span></div>
+  <div class="feed">
+    <h2 class="riso" data-t="INFORME DIARIO"><span>INFORME DIARIO</span></h2>
+    <div class="meta">20·12·2026 — 2 h 04 min — 23 APERTURAS</div>
+    <ul class="ledger">
+      <li><span><span class="nm-r">Instagram</span></span><span class="b p" style="width:100%"></span><span class="t">1h 12m</span></li>
+      <li><span><span class="nm-r">TikTok_</span></span><span class="b p" style="width:30%"></span><span class="t">21m</span></li>
+      <li><span>Brave</span><span class="b" style="width:22%"></span><span class="t">16m</span></li>
+      <li><span>Mensajes</span><span class="b" style="width:12%"></span><span class="t">9m</span></li>
+      <li><span>Arduino</span><span class="b" style="width:8%"></span><span class="t">6m</span></li>
+    </ul>
+
+    <div class="h3"><span>HÁBITOS</span><span>L M X J V S D</span></div>
+    <div class="habits">
+      <div class="r"><div>Leer 20 min</div><div><i class="st"></i></div><div><i class="st"></i></div><div><i class="st b"></i></div><div><i class="st"></i></div><div><i class="st"></i></div><div><i class="st b"></i></div><div><i class="st"></i></div></div>
+      <div class="r"><div>Gimnasio</div><div><i class="st b"></i></div><div class="x">—</div><div><i class="st"></i></div><div class="x">—</div><div><i class="st"></i></div><div class="x">—</div><div><i class="st b"></i></div></div>
+      <div class="r"><div>Sin móvil 22h</div><div><i class="st"></i></div><div><i class="st"></i></div><div><i class="st"></i></div><div class="x">✕</div><div><i class="st"></i></div><div><i class="st"></i></div><div style="color:var(--grey);font-size:9px">hoy</div></div>
+    </div>
+    <div class="streak"><span class="anton">12</span><span>DÍAS SEGUIDOS<br>leyendo. Sello nº 13 mañana.</span></div>
+
+    <div class="h3"><span>NOTAS</span><span>3</span></div>
+    <div class="notes">
+      <div class="note">Comprar servos MG90S para el brazo.<div class="d">HOY 18:02</div></div>
+      <div class="note">Idea: el PID del rover oscila con Kp&gt;2.<div class="d">AYER</div></div>
+      <div class="note" style="transform:rotate(.6deg)">Llamar a la abuela el domingo.<div class="d">LUN</div></div>
+      <div class="note" style="transform:rotate(-.8deg)">Libro: "Vehicles", Braitenberg, cap. 4.<div class="d">SÁB</div></div>
+      <div class="add">+ ESCRIBIR NOTA</div>
+    </div>
+  </div>
+</div></div>
+<figcaption>04 · Feed / informe</figcaption>
+</figure>
+
+</div>
+</body>
+</html>

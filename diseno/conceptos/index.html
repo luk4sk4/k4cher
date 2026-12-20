@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>k4cher · conceptos de diseño</title>
+<style>
+  :root { --bg:#0d0d0f; --fg:#f2f0ea; --mute:#8b8a86; --line:#26262a; }
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--bg); color:var(--fg); font:15px/1.45 system-ui, sans-serif; height:100vh; display:flex; flex-direction:column; }
+  header { display:flex; align-items:baseline; gap:24px; padding:18px 28px 0; }
+  h1 { font-size:20px; letter-spacing:.02em; }
+  header p { color:var(--mute); }
+  nav { display:flex; gap:8px; padding:14px 28px; border-bottom:1px solid var(--line); overflow-x:auto; }
+  nav button { flex:none; background:none; color:var(--fg); border:1px solid var(--line); border-radius:999px; padding:8px 16px; font:inherit; cursor:pointer; text-align:left; }
+  nav button small { display:block; color:var(--mute); font-size:12px; }
+  nav button[aria-selected="true"] { background:var(--fg); color:var(--bg); border-color:var(--fg); }
+  nav button[aria-selected="true"] small { color:#555; }
+  nav button:focus-visible { outline:2px solid #f5c542; outline-offset:2px; }
+  iframe { flex:1; width:100%; border:0; background:#fff; }
+</style>
+</head>
+<body>
+<header>
+  <h1>k4cher · 6 conceptos</h1>
+  <p>Inicio, cajón, espera y feed de cada uno. Elige uno (o mezcla).</p>
+</header>
+<nav role="tablist" id="tabs"></nav>
+<iframe id="view" title="Concepto"></iframe>
+<script>
+  const concepts = [
+    ["redactado.html", "REDACTADO", "Arte · documento censurado"],
+    ["constructo.html", "CONSTRUCTO", "Arte · Bauhaus"],
+    ["interlock.html", "INTERLOCK", "Robótica · panel industrial"],
+    ["ensamblaje.html", "ENSAMBLAJE", "Robótica · plano técnico"],
+    ["anden.html", "ANDÉN", "Objeto · estación de tren"],
+    ["cuerda.html", "CUERDA K-1", "Objeto · hardware de taller"],
+  ];
+  const tabs = document.getElementById("tabs"), view = document.getElementById("view");
+  const show = (i) => {
+    view.src = concepts[i][0];
+    [...tabs.children].forEach((b, j) => b.setAttribute("aria-selected", i === j));
+    history.replaceState(null, "", "#" + concepts[i][0].replace(".html", ""));
+  };
+  concepts.forEach(([, name, kind], i) => {
+    const b = document.createElement("button");
+    b.setAttribute("role", "tab");
+    b.innerHTML = `${name}<small>${kind}</small>`;
+    b.onclick = () => show(i);
+    tabs.append(b);
+  });
+  const start = concepts.findIndex(c => "#" + c[0].replace(".html", "") === location.hash);
+  show(start < 0 ? 0 : start);
+</script>
+</body>
+</html>

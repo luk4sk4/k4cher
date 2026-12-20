@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>k4cher · Concepto INTERLOCK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Big+Shoulders+Stencil+Display:wght@700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --panel:#2b2e31; --panel2:#232628; --deep:#151719; --edge:#3c4044;
+  --yellow:#f2c230; --red:#e5402c; --green:#5ff28a; --amber:#ffb43a;
+  --cream:#ece5d2; --ink:#14161a; --dim:#8a8f94;
+  --cond:'Barlow Condensed','Arial Narrow','Roboto Condensed',sans-serif; --mono:'Share Tech Mono',Consolas,monospace; --sten:'Big Shoulders Stencil Display','Impact','Arial Narrow',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0e0f10;color:var(--cream);font-family:var(--cond);padding:48px 40px 80px;
+  background-image:repeating-linear-gradient(135deg,#111214 0 18px,#0e0f10 18px 36px)}
+header{max-width:1560px;margin:0 auto 40px;display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:start}
+.badge{font-family:var(--sten);font-size:96px;line-height:.85;color:var(--yellow);letter-spacing:2px}
+.badge small{display:block;font-family:var(--mono);font-size:14px;color:var(--dim);letter-spacing:3px;margin-top:10px}
+.idea{font-size:30px;font-weight:600;line-height:1.1;max-width:900px}
+.idea em{font-style:normal;color:var(--yellow)}
+ul.bul{list-style:none;margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:6px 28px;max-width:1100px}
+ul.bul li{font-size:18px;color:#c9c3b2;padding-left:22px;position:relative;line-height:1.25}
+ul.bul li:before{content:"";position:absolute;left:0;top:6px;width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red)}
+.row{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;max-width:1600px;margin:0 auto}
+figure{display:flex;flex-direction:column;align-items:center;gap:14px}
+figcaption{font-family:var(--mono);color:var(--dim);letter-spacing:3px;font-size:13px}
+figcaption b{color:var(--yellow);font-weight:400}
+.phone{width:376px;height:796px;border-radius:46px;padding:8px;background:linear-gradient(145deg,#4a4e52,#1b1d1f);box-shadow:0 30px 60px #000a,inset 0 0 0 1px #5c6166}
+.screen{width:360px;height:780px;border-radius:38px;overflow:hidden;position:relative;
+  background:var(--panel);
+  background-image:repeating-linear-gradient(90deg,#ffffff05 0 1px,transparent 1px 3px),linear-gradient(180deg,#303336,#25282a)}
+.sb{height:30px;display:flex;justify-content:space-between;align-items:center;padding:0 24px;font-family:var(--mono);font-size:12px;color:#b8b2a2}
+.sb i{display:inline-block;width:16px;height:9px;border:1px solid #b8b2a2;border-radius:2px;margin-left:6px;position:relative}
+.sb i:after{content:"";position:absolute;inset:1px 5px 1px 1px;background:#b8b2a2}
+/* hardware bits */
+.screw{position:absolute;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#8c9196,#3d4145);box-shadow:inset 0 0 0 1px #1b1d1f}
+.screw:after{content:"";position:absolute;left:2px;right:2px;top:5px;height:2px;background:#25282a;transform:rotate(35deg)}
+.plate{position:relative;background:linear-gradient(180deg,#36393c,#2a2d30);border-radius:8px;box-shadow:inset 0 1px 0 #ffffff14,inset 0 -1px 0 #0006,0 2px 4px #0007}
+.lcd{background:#0b0d0b;border-radius:6px;box-shadow:inset 0 2px 8px #000,0 1px 0 #ffffff10;font-family:var(--mono);color:var(--amber);text-shadow:0 0 10px #ffb43a88}
+.label{display:inline-block;background:var(--cream);color:var(--ink);font-family:var(--cond);font-weight:800;font-size:11px;letter-spacing:2px;padding:2px 7px;border-radius:2px;box-shadow:0 1px 0 #0008}
+.led{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.led.g{background:var(--green);box-shadow:0 0 8px var(--green)}
+.led.a{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.led.r{background:var(--red);box-shadow:0 0 8px var(--red)}
+.led.off{background:#3a2c2a}
+.hz{background:repeating-linear-gradient(-45deg,var(--yellow) 0 12px,var(--ink) 12px 24px)}
+svg.gl{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* keycaps */
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 8px;padding:0 4px}
+.key{display:flex;flex-direction:column;align-items:center;gap:5px}
+.cap{width:62px;height:58px;border-radius:10px;position:relative;display:grid;place-items:center;color:#d8d2c1;
+  background:linear-gradient(180deg,#4a4e52,#34373a);box-shadow:inset 0 1px 0 #ffffff2a,inset 0 -3px 0 #0006,0 3px 0 #111,0 5px 8px #0008}
+.cap .led{position:absolute;top:6px;right:6px;width:6px;height:6px}
+.cap.cen{color:#9a948a}
+.tag{position:absolute;top:-8px;left:-8px;width:22px;height:28px;background:var(--red);border-radius:2px 2px 4px 4px;transform:rotate(-14deg);box-shadow:0 2px 3px #0009;display:grid;place-items:center}
+.tag:before{content:"";position:absolute;top:3px;width:6px;height:6px;border-radius:50%;background:#2b2e31}
+.tag svg{width:12px;height:12px;margin-top:8px;stroke:#fff;fill:none;stroke-width:2.4}
+.kname{font-size:12px;font-weight:600;letter-spacing:1px;color:#b9b3a3;text-transform:uppercase}
+.sect{display:flex;align-items:center;gap:8px;margin:14px 18px 10px}
+.sect:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#ffffff22,transparent)}
+/* rotary */
+.knob{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#55595e,#1d1f21 70%);box-shadow:0 4px 10px #000,inset 0 0 0 3px #2a2d30;position:relative}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="g-cam" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></symbol>
+    <symbol id="g-play" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></symbol>
+    <symbol id="g-wave" viewBox="0 0 24 24"><path d="M3 12h3l2-6 3 12 3-9 2 3h5"/></symbol>
+    <symbol id="g-chat" viewBox="0 0 24 24"><path d="M4 19l1.5-4A8 8 0 1 1 9 18.5z"/></symbol>
+    <symbol id="g-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol>
+    <symbol id="g-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></symbol>
+    <symbol id="g-pin" viewBox="0 0 24 24"><path d="M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></symbol>
+    <symbol id="g-page" viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M9 9h6M9 13h6M9 17h4"/></symbol>
+    <symbol id="g-cards" viewBox="0 0 24 24"><rect x="4" y="6" width="12" height="15" rx="2"/><path d="M8 3h10a2 2 0 0 1 2 2v12"/></symbol>
+    <symbol id="g-music" viewBox="0 0 24 24"><circle cx="7" cy="17" r="3"/><circle cx="17" cy="15" r="3"/><path d="M10 17V5l10-2v12"/></symbol>
+    <symbol id="g-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+    <symbol id="g-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="g-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="g-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="g-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="badge">INTER<br>LOCK<small>k4cher · CONCEPTO A</small></div>
+  <div>
+    <p class="idea">Tu móvil es una <em>máquina industrial</em>: las apps adictivas están bajo <em>bloqueo y etiquetado (LOTO)</em>, y para arrancarlas hay que esperar a que el interlock libere, igual que en una célula robótica.</p>
+    <ul class="bul">
+      <li>Cada app es una tecla física con piloto: verde LIBRE, ámbar MEDIA, rojo + etiqueta colgada CENSURADA.</li>
+      <li>La puerta es un interlock: barra de 40 LEDs que se va apagando y un rellano de presión 5→10→20→40→60 s.</li>
+      <li>"Abrir igualmente" es un interruptor con tapa de seguridad que solo se levanta al liberar; "Mejor no" es la seta de emergencia.</li>
+      <li>El motivo se escribe en cinta Dymo; el feed es el "registro de turno" con vúmetros, pilotos de hábitos y contador mecánico de racha.</li>
+      <li>En Android: Views con gradientes, sombras y un Canvas para la barra LED y el manómetro. Nada imposible.</li>
+    </ul>
+  </div>
+</header>
+
+<div class="row">
+
+<!-- ===================== 01 HOME ===================== -->
+<figure>
+<div class="phone"><div class="screen">
+  <div class="sb"><span>21:47</span><span>4G <i></i></span></div>
+
+  <div class="plate" style="margin:10px 14px 0;padding:14px 14px 12px">
+    <span class="screw" style="top:6px;left:6px"></span><span class="screw" style="top:6px;right:6px"></span>
+    <span class="screw" style="bottom:6px;left:6px"></span><span class="screw" style="bottom:6px;right:6px"></span>
+    <div style="display:flex;gap:12px;align-items:stretch">
+      <div class="lcd" style="flex:1;padding:8px 12px 6px">
+        <div style="font-size:11px;letter-spacing:2px;color:#ffb43a99">HORA LOCAL</div>
+        <div style="font-size:58px;line-height:1;letter-spacing:2px">21<span style="animation:blink 1s steps(1) infinite">:</span>47</div>
+        <div style="font-size:13px;letter-spacing:3px;margin-top:2px">DOM · 20 DIC</div>
+      </div>
+      <!-- gauge -->
+      <div style="width:104px;display:flex;flex-direction:column;align-items:center">
+        <svg viewBox="0 0 100 70" width="104" height="74">
+          <path d="M10 60 A40 40 0 0 1 90 60" stroke="#111" stroke-width="12" fill="none"/>
+          <path d="M10 60 A40 40 0 0 1 70 25.4" stroke="#5ff28a" stroke-width="5" fill="none" opacity=".7"/>
+          <path d="M70 25.4 A40 40 0 0 1 84.6 40" stroke="#ffb43a" stroke-width="5" fill="none" opacity=".8"/>
+          <path d="M84.6 40 A40 40 0 0 1 90 60" stroke="#e5402c" stroke-width="5" fill="none"/>
+          <g stroke="#ece5d2" stroke-width="1.2"><path d="M10 60h6M50 20v6M90 60h-6M21.7 31.7l4 4M78.3 31.7l-4 4"/></g>
+          <line x1="50" y1="60" x2="50" y2="24" stroke="#e5402c" stroke-width="2.2" stroke-linecap="round" transform="rotate(46 50 60)"/>
+          <circle cx="50" cy="60" r="5" fill="#ece5d2"/>
+          <text x="6" y="69" font-family="Share Tech Mono" font-size="7" fill="#8a8f94">0</text>
+          <text x="86" y="69" font-family="Share Tech Mono" font-size="7" fill="#8a8f94">4h</text>
+        </svg>
+        <div style="font-family:var(--mono);font-size:15px;color:var(--cream)">2h 41m</div>
+        <div class="label" style="font-size:9px;margin-top:3px">USO HOY</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sect"><span class="label">ESTUDIO</span></div>
+  <div class="keys">
+    <div class="key"><div class="cap"><span class="led g"></span><svg class="gl"><use href="#g-cards"/></svg></div><span class="kname">Anki</span></div>
+    <div class="key"><div class="cap"><span class="led g"></span><svg class="gl"><use href="#g-page"/></svg></div><span class="kname">Notion</span></div>
+    <div class="key"><div class="cap"><span class="led g"></span><svg class="gl"><use href="#g-calc"/></svg></div><span class="kname">Calc</span></div>
+    <div class="key"><div class="cap"><span class="led a"></span><svg class="gl"><use href="#g-search"/></svg></div><span class="kname">Google</span></div>
+  </div>
+
+  <div class="sect"><span class="label">SOCIAL</span><span style="font-family:var(--mono);font-size:10px;color:var(--red)">2 BLOQUEADAS</span></div>
+  <div class="keys">
+    <div class="key"><div class="cap cen"><span class="led r"></span><svg class="gl"><use href="#g-cam"/></svg><span class="tag"><svg viewBox="0 0 24 24"><use href="#g-lock"/></svg></span></div><span class="kname">Instagram</span></div>
+    <div class="key"><div class="cap cen"><span class="led r"></span><svg class="gl"><use href="#g-wave"/></svg><span class="tag"><svg viewBox="0 0 24 24"><use href="#g-lock"/></svg></span></div><span class="kname">TikTok</span></div>
+    <div class="key"><div class="cap"><span class="led g"></span><svg class="gl"><use href="#g-chat"/></svg></div><span class="kname">Mensajes</span></div>
+    <div class="key"><div class="cap"><span class="led g"></span><svg class="gl"><use href="#g-phone"/></svg></div><span class="kname">Teléfono</span></div>
+  </div>
+
+  <div class="sect"><span class="label">OCIO</span><span class="label" style="background:#ffb43a">MÚSICA</span></div>
+  <div class="keys">
+    <div class="key"><div class="cap cen"><span class="led r"></span><svg class="gl"><use href="#g-play"/></svg><span class="tag"><svg viewBox="0 0 24 24"><use href="#g-lock"/></svg></span></div><span class="kname">YouTube</span></div>
+    <div class="key"><div class="cap"><span class="led g"></span><svg class="gl"><use href="#g-music"/></svg></div><span class="kname">Música</span></div>
+    <div class="key"><div class="cap"><span class="led a"></span><svg class="gl"><use href="#g-shield"/></svg></div><span class="kname">Brave</span></div>
+    <div class="key"><div class="cap"><span class="led g"></span><svg class="gl"><use href="#g-pin"/></svg></div><span class="kname">Mapas</span></div>
+  </div>
+
+  <div class="sect"><span class="label">HERRAMIENTAS</span></div>
+  <div class="keys">
+    <div class="key"><div class="cap"><span class="led g"></span><svg class="gl"><use href="#g-mail"/></svg></div><span class="kname">Correo</span></div>
+    <div class="key"><div class="cap"><span class="led g"></span><svg class="gl"><use href="#g-cal"/></svg></div><span class="kname">Agenda</span></div>
+    <div class="key"><div class="cap"><span class="led g"></span><svg class="gl"><use href="#g-phone"/></svg></div><span class="kname">Llamar</span></div>
+    <div class="key"><div class="cap"><span class="led a"></span><svg class="gl"><use href="#g-search"/></svg></div><span class="kname">Buscar</span></div>
+  </div>
+
+  <!-- footer rail -->
+  <div style="position:absolute;left:0;right:0;bottom:0;height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 22px 10px;background:linear-gradient(180deg,transparent,#0006)">
+    <div style="display:flex;align-items:center;gap:8px"><span class="led g"></span><span style="font-family:var(--mono);font-size:11px;letter-spacing:2px;color:#b9b3a3">SISTEMA SEGURO</span></div>
+    <div style="font-family:var(--mono);font-size:11px;letter-spacing:2px;color:#8a8f94">▲ PANEL · ◀ REGISTRO</div>
+  </div>
+  <div class="hz" style="position:absolute;left:0;right:0;bottom:0;height:6px;opacity:.9"></div>
+</div></div>
+<figcaption><b>01</b> · INICIO — cuadro de mandos</figcaption>
+</figure>
+
+<!-- ===================== 02 DRAWER ===================== -->
+<figure>
+<div class="phone"><div class="screen">
+  <div class="sb"><span>21:47</span><span>4G <i></i></span></div>
+  <div style="display:flex;gap:14px;align-items:center;padding:8px 18px 4px">
+    <!-- rotary selector -->
+    <div style="position:relative;width:120px;height:116px;flex:none">
+      <svg viewBox="0 0 120 116" width="120" height="116" style="position:absolute;inset:0">
+        <g font-family="Barlow Condensed" font-weight="700" font-size="9" fill="#8a8f94" letter-spacing="1">
+          <text x="0" y="112">TODO</text><text x="8" y="22">ESTUDIO</text><text x="48" y="9" fill="#f2c230">SOCIAL</text><text x="88" y="22">OCIO</text><text x="96" y="112">HERR.</text>
+        </g>
+        <g stroke="#8a8f94" stroke-width="1.5"><path d="M22 98l6-4M34 30l5 4M60 14v6M86 30l-5 4M98 98l-6-4"/></g>
+      </svg>
+      <div class="knob" style="position:absolute;left:18px;top:22px">
+        <div style="position:absolute;left:39px;top:6px;width:6px;height:30px;border-radius:3px;background:var(--yellow);box-shadow:0 0 6px #f2c23088"></div>
+      </div>
+    </div>
+    <div>
+      <div style="font-family:var(--sten);font-size:34px;line-height:.9;color:var(--cream)">SOCIAL</div>
+      <div style="font-family:var(--mono);font-size:11px;color:var(--dim);margin-top:6px;letter-spacing:1px">6 APPS · 2 CONJUNTOS<br>COMPARTIDOS</div>
+      <div class="label" style="margin-top:10px;background:var(--yellow)">+ NUEVA CATEGORÍA</div>
+    </div>
+  </div>
+
+  <!-- legend -->
+  <div class="plate" style="margin:8px 14px;padding:10px 12px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-family:var(--mono);font-size:10px;letter-spacing:.5px">
+    <div><span class="led r"></span> <b style="color:var(--red)">CENSURADA</b><br><span style="color:var(--dim)">5→10→20→40→60 s</span></div>
+    <div><span class="led a"></span> <b style="color:var(--amber)">MEDIA</b><br><span style="color:var(--dim)">siempre 3 s</span></div>
+    <div><span class="led g"></span> <b style="color:var(--green)">LIBRE</b><br><span style="color:var(--dim)">al instante</span></div>
+  </div>
+
+  <div style="padding:0 14px;display:flex;flex-direction:column;gap:7px">
+  <!-- row template -->
+    <div class="plate row-app" style="display:flex;align-items:center;gap:10px;padding:9px 10px">
+      <span class="led r"></span><svg class="gl" style="color:#9a948a"><use href="#g-cam"/></svg>
+      <div style="flex:1"><div style="font-weight:700;font-size:17px;line-height:1">Instagram</div>
+        <div style="margin-top:3px"><span class="label" style="font-size:8px;padding:1px 5px">SOCIAL</span> <span class="label" style="font-size:8px;padding:1px 5px">FOTO</span></div></div>
+      <div class="sw3" data-p="2"></div>
+    </div>
+    <div class="plate" style="display:flex;align-items:center;gap:10px;padding:9px 10px">
+      <span class="led r"></span><svg class="gl" style="color:#9a948a"><use href="#g-wave"/></svg>
+      <div style="flex:1"><div style="font-weight:700;font-size:17px;line-height:1">TikTok</div>
+        <div style="margin-top:3px"><span class="label" style="font-size:8px;padding:1px 5px">SOCIAL</span> <span class="label" style="font-size:8px;padding:1px 5px">OCIO</span></div></div>
+      <div class="sw3" data-p="2"></div>
+    </div>
+    <div class="plate" style="display:flex;align-items:center;gap:10px;padding:9px 10px">
+      <span class="led a"></span><svg class="gl"><use href="#g-shield"/></svg>
+      <div style="flex:1"><div style="font-weight:700;font-size:17px;line-height:1">Brave</div>
+        <div style="margin-top:3px"><span class="label" style="font-size:8px;padding:1px 5px">SOCIAL</span> <span class="label" style="font-size:8px;padding:1px 5px">HERR.</span></div></div>
+      <div class="sw3" data-p="1"></div>
+    </div>
+    <div class="plate" style="display:flex;align-items:center;gap:10px;padding:9px 10px">
+      <span class="led g"></span><svg class="gl"><use href="#g-chat"/></svg>
+      <div style="flex:1"><div style="font-weight:700;font-size:17px;line-height:1">Mensajes</div>
+        <div style="margin-top:3px"><span class="label" style="font-size:8px;padding:1px 5px">SOCIAL</span></div></div>
+      <div class="sw3" data-p="0"></div>
+    </div>
+    <div class="plate" style="display:flex;align-items:center;gap:10px;padding:9px 10px">
+      <span class="led g"></span><svg class="gl"><use href="#g-mail"/></svg>
+      <div style="flex:1"><div style="font-weight:700;font-size:17px;line-height:1">Correo</div>
+        <div style="margin-top:3px"><span class="label" style="font-size:8px;padding:1px 5px">SOCIAL</span> <span class="label" style="font-size:8px;padding:1px 5px">UNI</span></div></div>
+      <div class="sw3" data-p="0"></div>
+    </div>
+    <div class="plate" style="display:flex;align-items:center;gap:10px;padding:9px 10px">
+      <span class="led r"></span><svg class="gl" style="color:#9a948a"><use href="#g-play"/></svg>
+      <div style="flex:1"><div style="font-weight:700;font-size:17px;line-height:1">YouTube</div>
+        <div style="margin-top:3px"><span class="label" style="font-size:8px;padding:1px 5px">SOCIAL</span> <span class="label" style="font-size:8px;padding:1px 5px">OCIO</span> <span class="label" style="font-size:8px;padding:1px 5px">ESTUDIO</span></div></div>
+      <div class="sw3" data-p="2"></div>
+    </div>
+    <div class="plate" style="display:flex;align-items:center;gap:10px;padding:9px 10px">
+      <span class="led g"></span><svg class="gl"><use href="#g-music"/></svg>
+      <div style="flex:1"><div style="font-weight:700;font-size:17px;line-height:1">Música</div>
+        <div style="margin-top:3px"><span class="label" style="font-size:8px;padding:1px 5px">SOCIAL</span> <span class="label" style="font-size:8px;padding:1px 5px;background:#ffb43a">MÚSICA</span></div></div>
+      <div class="sw3" data-p="0"></div>
+    </div>
+  </div>
+  <div style="position:absolute;bottom:18px;left:0;right:0;text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--dim)">MANTÉN UNA TECLA → CAMBIAR NIVEL / CATEGORÍAS</div>
+</div></div>
+<figcaption><b>02</b> · CAJÓN — selector rotativo</figcaption>
+</figure>
+
+<!-- ===================== 03 GATE ===================== -->
+<figure>
+<div class="phone"><div class="screen gate" id="gateA" style="background:#1d1f21">
+  <div class="sb"><span>21:47</span><span>4G <i></i></span></div>
+  <div class="hz" style="height:30px;display:flex;align-items:center;justify-content:center">
+    <span style="background:var(--ink);color:var(--yellow);font-family:var(--sten);font-size:17px;letter-spacing:3px;padding:2px 10px">INTERLOCK ACTIVO</span>
+  </div>
+
+  <!-- LOTO tag + stats -->
+  <div style="display:flex;gap:12px;padding:14px 16px 0">
+    <div style="position:relative;width:70px;flex:none">
+      <svg viewBox="0 0 70 130" width="70" height="130">
+        <path d="M22 18 V8 a13 13 0 0 1 26 0 V18" stroke="#b8b2a2" stroke-width="5" fill="none"/>
+        <rect x="14" y="16" width="42" height="34" rx="5" fill="#e5402c"/>
+        <circle cx="35" cy="31" r="4" fill="#1d1f21"/><rect x="33.5" y="31" width="3" height="9" fill="#1d1f21"/>
+        <path d="M35 50 v8" stroke="#b8b2a2" stroke-width="2"/>
+        <g transform="rotate(-6 35 92)">
+          <rect x="8" y="58" width="54" height="68" rx="4" fill="#f2c230"/>
+          <circle cx="35" cy="66" r="3.5" fill="#1d1f21"/>
+          <rect x="8" y="74" width="54" height="14" fill="#1d1f21"/>
+          <text x="35" y="85" text-anchor="middle" font-family="Big Shoulders Stencil Display" font-weight="900" font-size="11" fill="#f2c230">PELIGRO</text>
+          <text x="35" y="100" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="9" fill="#14161a">NO OPERAR</text>
+          <text x="35" y="112" text-anchor="middle" font-family="Share Tech Mono" font-size="7" fill="#14161a">por: tú, 09:12</text>
+        </g>
+      </svg>
+    </div>
+    <div style="flex:1">
+      <div style="font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--dim)">EQUIPO BLOQUEADO</div>
+      <div style="font-family:var(--sten);font-size:32px;line-height:1;color:var(--cream);margin-bottom:8px">INSTAGRAM</div>
+      <div style="font-size:27px;font-weight:700;line-height:1.02">La has abierto <span style="color:var(--yellow);font-family:var(--mono);font-size:34px">7</span> veces hoy</div>
+      <div style="font-size:27px;font-weight:700;line-height:1.02;margin-top:6px">Llevas <span style="color:var(--yellow);font-family:var(--mono);font-size:30px">1 h 12 min</span> aquí hoy</div>
+    </div>
+  </div>
+
+  <!-- countdown -->
+  <div class="plate" style="margin:14px 14px 0;padding:12px 12px 10px">
+    <div style="display:flex;justify-content:space-between;align-items:end">
+      <div style="font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--dim)">LIBERANDO INTERLOCK…</div>
+      <div class="lcd" style="padding:2px 10px;font-size:34px;line-height:1"><span id="cntA">40</span><span style="font-size:16px"> s</span></div>
+    </div>
+    <div class="ledbar" id="barA" style="display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin-top:9px;height:18px"></div>
+    <div style="display:flex;gap:6px;margin-top:9px;font-family:var(--mono);font-size:11px;color:#6b7075">
+      <span>5</span><span>→</span><span>10</span><span>→</span><span>20</span><span>→</span><span style="color:var(--ink);background:var(--yellow);padding:0 4px">40</span><span>→</span><span>60 s</span>
+      <span style="margin-left:auto">8ª APERTURA</span>
+    </div>
+  </div>
+
+  <!-- dymo input -->
+  <div style="margin:14px 14px 0">
+    <div style="font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--dim);margin-bottom:5px">MOTIVO DE LA MANIOBRA</div>
+    <div style="background:#141414;border-radius:3px;padding:9px 12px;box-shadow:inset 0 1px 0 #ffffff14,0 2px 0 #000;font-family:var(--mono);font-size:17px;letter-spacing:3px;color:#f2f2f2;text-shadow:0 1px 0 #000,0 -1px 0 #555;display:flex;align-items:center">
+      ¿A QUÉ VIENES?<span style="display:inline-block;width:9px;height:18px;background:#f2f2f2;margin-left:4px;animation:blink 1s steps(1) infinite"></span>
+    </div>
+  </div>
+
+  <!-- free apps -->
+  <div style="margin:14px 14px 0">
+    <div style="font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--green);margin-bottom:8px">MIENTRAS, ESTAS SON LIBRES</div>
+    <div style="display:flex;justify-content:space-between">
+      <div class="pb"><div><svg class="gl"><use href="#g-cards"/></svg></div><span>Anki</span></div>
+      <div class="pb"><div><svg class="gl"><use href="#g-page"/></svg></div><span>Notas</span></div>
+      <div class="pb"><div><svg class="gl"><use href="#g-music"/></svg></div><span>Música</span></div>
+      <div class="pb"><div><svg class="gl"><use href="#g-chat"/></svg></div><span>Mensajes</span></div>
+      <div class="pb"><div><svg class="gl"><use href="#g-pin"/></svg></div><span>Mapas</span></div>
+    </div>
+  </div>
+
+  <!-- controls -->
+  <div style="position:absolute;left:0;right:0;bottom:0;height:150px;background:linear-gradient(180deg,#26292b,#1a1c1e);border-top:1px solid #3c4044;display:flex;justify-content:space-around;align-items:center;padding-bottom:6px">
+    <!-- guarded toggle -->
+    <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+      <div class="guard">
+        <div class="toggle"></div>
+        <div class="cover"></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px"><span class="led off" id="ledA"></span><span class="label" style="font-size:12px">ABRIR IGUALMENTE</span></div>
+    </div>
+    <!-- e-stop -->
+    <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+      <div style="width:94px;height:94px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;box-shadow:0 3px 6px #000a">
+        <div style="width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#ff8a74,#e5402c 45%,#8f1d10);box-shadow:0 6px 0 #6e140a,0 10px 14px #000a;display:grid;place-items:center;font-family:var(--sten);font-size:15px;color:#fff3;letter-spacing:1px">STOP</div>
+      </div>
+      <span class="label" style="font-size:12px;background:var(--red);color:#fff">MEJOR NO</span>
+    </div>
+  </div>
+</div></div>
+<figcaption><b>03</b> · PUERTA — interlock (animado ×4)</figcaption>
+</figure>
+
+<!-- ===================== 04 FEED ===================== -->
+<figure>
+<div class="phone"><div class="screen">
+  <div class="sb"><span>21:47</span><span>4G <i></i></span></div>
+  <div style="padding:6px 18px 0;display:flex;justify-content:space-between;align-items:end">
+    <div><div style="font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--dim)">20 DIC · TURNO 06:58–</div>
+    <div style="font-family:var(--sten);font-size:34px;line-height:.95">REGISTRO<br>DE TURNO</div></div>
+    <div class="lcd" style="padding:6px 10px;text-align:right"><div style="font-size:10px;color:#ffb43a99">TOTAL</div><div style="font-size:24px">2:41</div></div>
+  </div>
+
+  <!-- VU meters -->
+  <div class="plate" style="margin:12px 14px 0;padding:10px 12px">
+    <div class="sect" style="margin:0 0 8px"><span class="label">CONSUMO POR APP</span></div>
+    <div class="vu" data-n="15" data-c="r"><span>Instagram</span><i></i><b>1:12</b></div>
+    <div class="vu" data-n="9" data-c="r"><span>YouTube</span><i></i><b>0:44</b></div>
+    <div class="vu" data-n="5" data-c="a"><span>Brave</span><i></i><b>0:22</b></div>
+    <div class="vu" data-n="3" data-c="g"><span>Anki</span><i></i><b>0:15</b></div>
+    <div class="vu" data-n="2" data-c="g"><span>Mensajes</span><i></i><b>0:08</b></div>
+  </div>
+
+  <!-- habits -->
+  <div class="plate" style="margin:10px 14px 0;padding:10px 12px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span class="label">HÁBITOS</span>
+      <div style="display:flex;align-items:center;gap:6px">
+        <span style="font-family:var(--mono);font-size:10px;color:var(--dim)">RACHA</span>
+        <div class="odo"><span>0</span><span>1</span><span class="roll">2</span></div>
+        <span style="font-family:var(--mono);font-size:10px;color:var(--dim)">DÍAS</span>
+      </div>
+    </div>
+    <div class="hab"><span></span><em>L</em><em>M</em><em>X</em><em>J</em><em>V</em><em>S</em><em>D</em></div>
+    <div class="hab"><span>Leer 20 min</span><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on now"></i></div>
+    <div class="hab"><span>Gimnasio</span><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="now"></i></div>
+    <div class="hab"><span>Sin móvil 22h</span><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="now"></i></div>
+  </div>
+
+  <!-- notes -->
+  <div style="margin:10px 14px 0;background:var(--cream);color:var(--ink);border-radius:4px;padding:10px 12px 8px;position:relative;box-shadow:0 4px 10px #0008;
+     background-image:repeating-linear-gradient(180deg,transparent 0 21px,#14161a22 21px 22px)">
+    <div style="position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:80px;height:16px;border-radius:4px;background:linear-gradient(180deg,#9ca1a6,#55595e)"></div>
+    <div style="display:flex;justify-content:space-between;font-family:var(--cond);font-weight:800;font-size:12px;letter-spacing:2px"><span>NOTAS RÁPIDAS</span><span style="color:var(--red)">+ NUEVA</span></div>
+    <div style="font-family:var(--mono);font-size:13px;line-height:22px;margin-top:2px">
+      <div>21:30 · llamar a mamá mañana</div>
+      <div>18:02 · PID: subir Kd del servo 2</div>
+      <div>12:15 · comprar filamento PETG</div>
+    </div>
+  </div>
+
+  <!-- chart recorder -->
+  <div class="plate" style="margin:10px 14px 0;padding:8px 12px 6px">
+    <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:1px;color:var(--dim)"><span>REGISTRADOR · 7 DÍAS</span><span style="color:var(--green)">−18% vs semana pasada</span></div>
+    <svg viewBox="0 0 300 54" width="100%" height="54" style="display:block;margin-top:4px;background:#0b0d0b;border-radius:4px">
+      <g stroke="#5ff28a22" stroke-width="1"><path d="M0 13.5h300M0 27h300M0 40.5h300M43 0v54M86 0v54M129 0v54M172 0v54M215 0v54M258 0v54"/></g>
+      <line x1="0" y1="18" x2="300" y2="18" stroke="#e5402c" stroke-dasharray="4 4" stroke-width="1"/>
+      <polyline points="0,12 43,16 86,10 129,22 172,26 215,30 258,24 300,32" fill="none" stroke="#5ff28a" stroke-width="2" style="filter:drop-shadow(0 0 3px #5ff28a)"/>
+      <circle cx="300" cy="32" r="3" fill="#5ff28a"/>
+      <text x="4" y="16" font-family="Share Tech Mono" font-size="8" fill="#e5402c">LÍMITE 3h</text>
+    </svg>
+  </div>
+</div></div>
+<figcaption><b>04</b> · FEED — registro de turno</figcaption>
+</figure>
+
+</div>
+
+<style>
+@keyframes blink{50%{opacity:0}}
+.sw3{width:78px;height:24px;border-radius:12px;background:#111;box-shadow:inset 0 2px 4px #000;position:relative;flex:none}
+.sw3:before{content:"LIB MED CEN";position:absolute;inset:0;display:flex;align-items:center;justify-content:space-around;font-family:var(--mono);font-size:8px;color:#555;word-spacing:4px;padding:0 4px}
+.sw3:after{content:"";position:absolute;top:2px;width:24px;height:20px;border-radius:10px;background:linear-gradient(180deg,#6a6e72,#3a3d40);box-shadow:0 1px 2px #000}
+.sw3[data-p="0"]:after{left:2px;box-shadow:0 0 0 2px var(--green),0 0 8px var(--green)}
+.sw3[data-p="1"]:after{left:27px;box-shadow:0 0 0 2px var(--amber),0 0 8px var(--amber)}
+.sw3[data-p="2"]:after{left:52px;box-shadow:0 0 0 2px var(--red),0 0 8px var(--red)}
+.ledbar i{border-radius:2px;background:var(--amber);box-shadow:0 0 6px #ffb43a99;transition:all .2s}
+.ledbar i.off{background:#2e2620;box-shadow:none}
+.ledbar i.done{background:var(--green);box-shadow:0 0 6px var(--green)}
+.pb{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;font-weight:600;letter-spacing:.5px;color:#b9b3a3;text-transform:uppercase}
+.pb div{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;color:#0d2b15;background:radial-gradient(circle at 40% 35%,#b6ffcb,#5ff28a 50%,#2a9c4d);box-shadow:0 0 0 4px #2b2e31,0 0 0 5px #000,0 0 18px #5ff28a66}
+.guard{width:84px;height:94px;position:relative;perspective:300px}
+.guard .toggle{position:absolute;left:30px;top:20px;width:24px;height:54px;border-radius:12px;background:#111;box-shadow:inset 0 2px 4px #000}
+.guard .toggle:after{content:"";position:absolute;left:5px;top:28px;width:14px;height:22px;border-radius:7px;background:linear-gradient(90deg,#9ca1a6,#e8e8e8,#7a7e82);transition:top .3s}
+.guard .cover{position:absolute;inset:0;border-radius:12px;background:linear-gradient(180deg,#ff5a4466,#e5402c55);border:2px solid #ff6b5a;box-shadow:inset 0 0 20px #e5402c55;transform-origin:50% 0;transition:transform .6s cubic-bezier(.3,1.4,.5,1);display:grid;place-items:end center;padding-bottom:6px;font-family:var(--mono);font-size:9px;color:#fff;letter-spacing:1px}
+.guard .cover:before{content:"BLOQUEADO"}
+.gate.ready .guard .cover{transform:rotateX(78deg)}
+.gate.ready .guard .cover:before{content:""}
+.gate.ready #ledA{background:var(--green);box-shadow:0 0 8px var(--green)}
+.vu{display:grid;grid-template-columns:72px 1fr 34px;gap:8px;align-items:center;margin:5px 0;font-size:13px;font-weight:600}
+.vu i{display:grid;grid-template-columns:repeat(16,1fr);gap:2px;height:11px}
+.vu i s{background:#1a1c1e;border-radius:1px}
+.vu i s.g{background:var(--green);box-shadow:0 0 4px var(--green)}
+.vu i s.a{background:var(--amber);box-shadow:0 0 4px var(--amber)}
+.vu i s.r{background:var(--red);box-shadow:0 0 4px var(--red)}
+.vu b{font-family:var(--mono);font-weight:400;text-align:right;color:var(--cream)}
+.hab{display:grid;grid-template-columns:1fr repeat(7,18px);gap:5px;align-items:center;margin:4px 0;font-size:13px;font-weight:600}
+.hab em{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--dim);text-align:center}
+.hab i{height:18px;border-radius:3px;background:#1a1c1e;box-shadow:inset 0 1px 3px #000}
+.hab i.on{background:radial-gradient(circle,#b6ffcb,#5ff28a 60%,#2a9c4d);box-shadow:0 0 6px #5ff28a88}
+.hab i.now{outline:1px dashed var(--yellow);outline-offset:2px}
+.hab i.now:not(.on){animation:pulse 1.6s infinite}
+@keyframes pulse{50%{background:#3a3418}}
+.odo{display:flex;gap:2px}
+.odo span{width:16px;height:22px;background:linear-gradient(180deg,#000,#2a2a2a 30%,#f4f0e6 32%,#f4f0e6 68%,#2a2a2a 70%,#000);color:#14161a;font-family:var(--mono);font-size:15px;display:grid;place-items:center;border-radius:2px}
+.odo .roll{animation:roll 3s infinite}
+@keyframes roll{0%,70%{transform:translateY(0)}80%{transform:translateY(-3px)}100%{transform:translateY(0)}}
+</style>
+<script>
+// VU meters
+document.querySelectorAll('.vu').forEach(v=>{const n=+v.dataset.n,c=v.dataset.c,i=v.querySelector('i');
+  for(let k=0;k<16;k++){const s=document.createElement('s');if(k<n)s.className=k<6?'g':k<11?'a':'r';if(k<n&&c==='g')s.className='g';i.appendChild(s)}});
+// gate countdown (accelerated x4 for the mockup)
+(function(){const bar=document.getElementById('barA'),cnt=document.getElementById('cntA'),g=document.getElementById('gateA');
+  for(let k=0;k<20;k++)bar.appendChild(document.createElement('i'));
+  const leds=[...bar.children];let t=40;
+  function tick(){t--; if(t<0){g.classList.remove('ready');t=40;leds.forEach(l=>l.className='');cnt.textContent=40;return setTimeout(tick,1000)}
+    cnt.textContent=t; const on=Math.ceil(t/2); leds.forEach((l,k)=>l.className=k<on?'':'off');
+    if(t===0){leds.forEach(l=>l.className='done');g.classList.add('ready');return setTimeout(tick,3500)}
+    setTimeout(tick,250)}
+  setTimeout(tick,1200)})();
+</script>
+</body>
+</html>

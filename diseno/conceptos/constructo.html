@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>k4cher · Concepto CONSTRUCTO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+@property --s { syntax: '<integer>'; inherits: false; initial-value: 40; }
+@property --p { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+:root{--bg:#EEEAE0;--k:#141414;--r:#D9301F;--y:#F2C11A;--b:#1D4DB0;--g:#9A958A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#1a1a1a;color:var(--bg);font-family:Jost,'Futura','Century Gothic',sans-serif;padding:40px 20px 80px}
+.mono{font-family:'Space Mono',monospace}
+header{max-width:1560px;margin:0 auto 44px;display:grid;grid-template-columns:520px 1fr;gap:40px;align-items:end}
+.title{position:relative;height:190px}
+.title h1{font-weight:900;font-size:96px;line-height:.82;letter-spacing:-.04em;position:relative;z-index:2}
+.title h1 span{color:var(--r)}
+.title .c{position:absolute;width:170px;height:170px;border-radius:50%;background:var(--b);left:300px;top:6px;z-index:1}
+.title .t{position:absolute;left:420px;top:90px;width:0;height:0;border-left:50px solid transparent;border-right:50px solid transparent;border-bottom:88px solid var(--y);z-index:3}
+.title .q{position:absolute;left:250px;top:120px;width:54px;height:54px;background:var(--r);transform:rotate(12deg);z-index:3}
+.tag{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.18em;color:var(--y);margin-bottom:10px}
+.idea{font-size:22px;line-height:1.35;color:#fff;max-width:800px;font-weight:400}
+.idea b{font-weight:700;color:var(--y)}
+header ul{list-style:none;margin-top:14px;font-size:14px;line-height:1.5;color:#c9c4b8;columns:2;column-gap:36px}
+header li{break-inside:avoid;margin-bottom:8px;padding-left:20px;position:relative}
+header li::before{content:"";position:absolute;left:0;top:6px;width:9px;height:9px;background:var(--r)}
+header li:nth-child(2)::before{background:var(--y)}
+header li:nth-child(3)::before{background:var(--b);border-radius:50%}
+.row{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;max-width:1600px;margin:0 auto}
+figure{display:flex;flex-direction:column;align-items:center;gap:14px}
+figcaption{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.16em;color:#8f8a80;text-transform:uppercase}
+.phone{width:360px;height:780px;border-radius:46px;padding:9px;background:#050505;box-shadow:0 30px 60px rgba(0,0,0,.55),inset 0 0 0 2px #2c2c2c}
+.screen{width:100%;height:100%;border-radius:38px;overflow:hidden;position:relative;background:var(--bg);color:var(--k)}
+.status{height:30px;display:flex;justify-content:space-between;align-items:center;padding:6px 26px 0;font-family:'Space Mono',monospace;font-size:10.5px;position:relative;z-index:5}
+
+/* shapes */
+.sq,.ci,.tr{display:inline-block;flex:none}
+.sq{width:14px;height:14px;background:var(--r)}
+.ci{width:15px;height:15px;border-radius:50%;background:var(--b)}
+.tr{width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:14px solid var(--y)}
+
+/* ---------- HOME ---------- */
+.h-circle{position:absolute;width:290px;height:290px;border-radius:50%;background:var(--b);left:-70px;top:40px}
+.h-bar{position:absolute;left:-30px;top:352px;width:470px;height:30px;background:var(--k);transform:rotate(-8deg);transform-origin:left center}
+.h-bar .fill{position:absolute;inset:0;width:69%;background:var(--r)}
+.h-bar span{position:absolute;left:50px;top:6px;color:#fff;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.1em;white-space:nowrap}
+.h-clock{position:absolute;left:22px;top:66px;z-index:3;color:var(--bg);font-weight:800;font-size:128px;line-height:.8;letter-spacing:-.05em}
+.h-clock .m{color:var(--k);display:block;margin-left:110px}
+.h-date{position:absolute;right:22px;top:58px;writing-mode:vertical-rl;font-weight:500;letter-spacing:.2em;font-size:13px;text-transform:uppercase}
+.h-apps{position:absolute;left:24px;right:22px;top:396px}
+.h-apps .cat{font-family:'Space Mono',monospace;font-size:9.5px;letter-spacing:.2em;color:var(--g);margin:10px 0 2px}
+.h-apps .a{display:flex;align-items:center;gap:12px;font-size:25px;font-weight:500;line-height:1.32;letter-spacing:-.01em}
+.h-apps .a .x{margin-left:auto;font-family:'Space Mono',monospace;font-size:9.5px;color:var(--g)}
+.h-apps .a.cens{color:var(--g)}
+.h-foot{position:absolute;bottom:0;left:0;right:0;height:56px;background:var(--k);color:var(--bg);display:flex;align-items:center;justify-content:space-between;padding:0 24px 6px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.12em}
+.h-foot b{color:var(--y);font-weight:700}
+
+/* ---------- DRAWER ---------- */
+.mond{margin:10px 12px 0;height:232px;display:grid;grid-template-columns:1.5fr 1fr .7fr;grid-template-rows:1.2fr 1fr .8fr;gap:6px;background:var(--k);border:6px solid var(--k)}
+.mond div{background:var(--bg);padding:7px 8px;font-weight:700;font-size:14px;letter-spacing:.02em;display:flex;flex-direction:column;justify-content:space-between}
+.mond div small{font-family:'Space Mono',monospace;font-weight:400;font-size:9px;letter-spacing:.06em}
+.mond .on{outline:4px solid var(--bg);outline-offset:-10px}
+.legend{display:flex;justify-content:space-between;padding:10px 16px 4px;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.04em}
+.legend span{display:flex;align-items:center;gap:6px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:6px 14px}
+.tile{height:100px;position:relative;padding:8px;display:flex;flex-direction:column;justify-content:flex-end;font-weight:700;font-size:14px;line-height:1.1}
+.tile small{font-family:'Space Mono',monospace;font-weight:400;font-size:8.5px;letter-spacing:.03em;margin-top:3px;display:block}
+.tile.c{background:var(--r);color:#fff}
+.tile.c::after{content:"";position:absolute;right:8px;top:8px;width:26px;height:26px;border:2.5px solid #fff}
+.tile.c .w{position:absolute;left:8px;top:8px;font-family:'Space Mono',monospace;font-size:10px;font-weight:700}
+.tile.h{background:var(--bg);border:2.5px solid var(--k)}
+.tile.h::before{content:"";position:absolute;right:8px;top:8px;border-left:15px solid transparent;border-right:15px solid transparent;border-bottom:26px solid var(--y)}
+.tile.h .w{position:absolute;left:8px;top:8px;font-family:'Space Mono',monospace;font-size:10px}
+.tile.f{background:var(--bg);border:2.5px solid var(--k)}
+.tile.f::before{content:"";position:absolute;right:8px;top:8px;width:28px;height:28px;border-radius:50%;background:var(--b)}
+.dots{display:flex;gap:3px;margin-top:4px}
+.dots i{width:7px;height:7px;display:block;border:1.5px solid currentColor}
+.dots i.k{background:currentColor}
+.hint{font-family:'Space Mono',monospace;font-size:9px;color:var(--g);padding:6px 16px;letter-spacing:.04em}
+
+/* ---------- GATE ---------- */
+.gate{height:732px;position:relative}
+.comp{position:relative;height:300px;margin:4px 0 0;overflow:hidden}
+.ring{position:absolute;left:50%;top:20px;width:236px;height:236px;margin-left:-118px;border-radius:50%;
+  background:conic-gradient(var(--k) var(--p),transparent 0);animation:ring 40s linear forwards}
+@keyframes ring{from{--p:0%}to{--p:100%}}
+.ring::after{content:"";position:absolute;inset:12px;border-radius:50%;background:var(--bg)}
+.breath{position:absolute;left:50%;top:44px;width:188px;height:188px;margin-left:-94px;border-radius:50%;background:var(--b);z-index:2;animation:breath 8s ease-in-out infinite}
+@keyframes breath{0%,100%{transform:scale(.62)}50%{transform:scale(1)}}
+.num{position:absolute;left:0;right:0;top:92px;text-align:center;z-index:4;font-weight:800;font-size:84px;line-height:1;color:#fff;counter-reset:s var(--s);animation:cd 40s steps(40) forwards}
+.num::before{content:counter(s)}
+@keyframes cd{from{--s:40}to{--s:0}}
+.breath-lbl{position:absolute;left:0;right:0;top:268px;text-align:center;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.3em;z-index:4}
+.breath-lbl::before{content:"INSPIRA";animation:lbl 8s steps(1) infinite}
+@keyframes lbl{0%{content:"INSPIRA"}50%{content:"SUELTA"}}
+/* 7 pieces arriving: one per open today */
+.pc{position:absolute;z-index:3;opacity:0;animation:pop .6s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes pop{from{opacity:0;transform:var(--t0)}to{opacity:1;transform:var(--t1)}}
+.p1{left:22px;top:28px;width:46px;height:46px;background:var(--r);--t0:rotate(0) scale(.2);--t1:rotate(14deg);animation-delay:.3s}
+.p2{right:30px;top:36px;border-left:24px solid transparent;border-right:24px solid transparent;border-bottom:42px solid var(--y);--t0:translateY(-30px);--t1:none;animation-delay:5s}
+.p3{left:0;top:200px;width:150px;height:9px;background:var(--k);--t0:scaleX(0);--t1:rotate(-18deg);transform-origin:left;animation-delay:10s}
+.p4{right:34px;top:190px;width:34px;height:34px;border-radius:50%;border:5px solid var(--k);--t0:scale(0);--t1:none;animation-delay:15s}
+.p5{right:0;top:126px;width:84px;height:16px;background:var(--r);--t0:translateX(80px);--t1:none;animation-delay:20s}
+.p6{left:40px;top:118px;width:6px;height:70px;background:var(--y);--t0:scaleY(0);--t1:rotate(24deg);animation-delay:25s}
+.p7{left:252px;top:250px;width:20px;height:20px;background:var(--k);--t0:scale(0);--t1:rotate(45deg);animation-delay:30s}
+.comp-lbl{position:absolute;left:18px;top:4px;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.16em;z-index:4}
+.stats{padding:0 20px}
+.stats .s1{font-size:15px;font-weight:500;letter-spacing:.02em}
+.stats .s2{font-weight:900;font-size:66px;line-height:.82;letter-spacing:-.045em;color:var(--r)}
+.stats .s2 em{font-style:normal;color:var(--k)}
+.stats .s3{margin-top:6px;display:flex;align-items:baseline;gap:8px;font-size:15px;font-weight:500}
+.stats .s3 b{font-weight:900;font-size:34px;letter-spacing:-.03em;background:var(--y);padding:0 6px;line-height:1.05}
+.ask{margin:12px 20px 0;border:2.5px solid var(--k);display:flex;align-items:center;height:42px}
+.ask span{background:var(--k);color:var(--bg);height:100%;display:flex;align-items:center;padding:0 10px;font-weight:700;font-size:13px}
+.ask i{font-style:normal;color:var(--g);padding-left:10px;font-size:14px}
+.freelbl{margin:12px 20px 6px;font-family:'Space Mono',monospace;font-size:9.5px;letter-spacing:.14em}
+.frees{display:flex;gap:10px;padding:0 20px}
+.frees div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:500}
+.frees div i{width:44px;height:44px;border-radius:50%;background:var(--b);color:#fff;font-style:normal;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px}
+.gbtn{position:absolute;bottom:0;left:0;right:0;height:64px;display:grid;grid-template-columns:1fr 1fr}
+.gbtn .no{background:var(--k);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;letter-spacing:.02em}
+.gbtn .yes{position:relative;background:var(--bg);border-top:2.5px solid var(--k);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--k);overflow:hidden}
+.gbtn .yes::before{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:var(--r);animation:fillb 40s linear forwards}
+@keyframes fillb{to{width:100%}}
+.gbtn .yes span{position:relative;opacity:.45;animation:wh 0s 40s forwards}
+@keyframes wh{to{color:#fff;opacity:1}}
+
+/* ---------- FEED ---------- */
+.feed{padding:0 18px}
+.feed h2{font-weight:900;font-size:64px;letter-spacing:-.05em;line-height:.85;margin-top:8px}
+.feed h2 span{color:var(--r)}
+.feed .meta{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.08em;margin-top:6px}
+.stack{display:flex;height:46px;margin-top:10px;border:4px solid var(--k);gap:4px;background:var(--k)}
+.stack div{height:100%}
+.leg{margin-top:6px;display:grid;grid-template-columns:1fr 1fr;gap:3px 14px;font-size:12px;font-weight:500}
+.leg div{display:flex;align-items:center;gap:7px}
+.leg b{margin-left:auto;font-family:'Space Mono',monospace;font-size:10.5px}
+.leg i{width:10px;height:10px;display:block}
+.lbl{font-family:'Space Mono',monospace;font-size:9.5px;letter-spacing:.18em;margin:14px 0 6px;display:flex;justify-content:space-between}
+.hab{display:grid;grid-template-columns:96px repeat(7,1fr);row-gap:9px;align-items:center}
+.hab .n{font-weight:600;font-size:13px}
+.hab .d{font-family:'Space Mono',monospace;font-size:9px;text-align:center;color:var(--g)}
+.hab .o{width:18px;height:18px;margin:auto;border:2.5px solid var(--k)}
+.hab .o.on{background:var(--k)}
+.hab .o.c{border-radius:50%}
+.hab .o.c.on{background:var(--b);border-color:var(--b)}
+.hab .o.r.on{background:var(--r);border-color:var(--r)}
+.hab .o.today{outline:2px dashed var(--g);outline-offset:3px}
+.streak{display:flex;align-items:center;gap:12px;margin-top:12px}
+.streak .tri{position:relative;width:0;height:0;border-left:34px solid transparent;border-right:34px solid transparent;border-bottom:60px solid var(--y)}
+.streak .tri b{position:absolute;left:-20px;top:20px;width:40px;text-align:center;font-weight:900;font-size:24px}
+.streak p{font-size:13px;line-height:1.3;font-weight:500}
+.notes{display:grid;grid-template-columns:1.2fr 1fr;gap:6px}
+.notes div{padding:10px;font-size:14px;line-height:1.25;font-weight:500;min-height:104px;display:flex;flex-direction:column;justify-content:space-between}
+.notes small{font-family:'Space Mono',monospace;font-size:8.5px;opacity:.75}
+.notes .a{background:var(--y)}
+.notes .b2{background:var(--k);color:var(--bg)}
+.notes .add{grid-column:1/-1;min-height:0;border:2.5px solid var(--k);flex-direction:row;justify-content:center;font-weight:700;padding:7px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="title">
+    <div class="tag">K4CHER · CONCEPTO 02 · BAUHAUS / KANDINSKY</div>
+    <div class="c"></div><div class="q"></div><div class="t"></div>
+    <h1>CONS<br><span>TRUC</span>TO</h1>
+  </div>
+  <div>
+    <p class="idea">Cada app tiene una <b>forma</b> que dice cuánto pesa: círculo libre, triángulo con freno, cuadrado censurado. Cada vez que vuelves a lo que te engancha, el móvil <b>construye una composición</b> con tus aperturas y te obliga a mirarla.</p>
+    <ul>
+      <li><b>Cuadrado rojo = CENSURADA</b> (pesado, anclado al suelo). Espera de 5 → 10 → 20 → 40 → 60 s.</li>
+      <li><b>Triángulo amarillo = MEDIA</b> (alerta, herramienta). Siempre 3 s. Sale del cuestionario de Kandinsky en la Bauhaus (1923).</li>
+      <li><b>Círculo azul = LIBRE</b> (calma). Abre al instante.</li>
+      <li>La puerta es un póster vivo: el círculo azul respira (8 s por ciclo), un anillo negro marca la espera y cada pieza que cae es una apertura de hoy. La 7ª vez hay 7 piezas.</li>
+      <li>Viable en Views: un <span class="mono">View</span> propio con <span class="mono">Canvas.drawArc/drawRect/drawPath</span> y <span class="mono">ValueAnimator</span>; nada más.</li>
+    </ul>
+  </div>
+</header>
+
+<div class="row">
+
+<!-- ============ HOME ============ -->
+<figure>
+<div class="phone"><div class="screen">
+  <div class="status"><span style="color:#fff">21:47</span><span>▮▮▮ 78%</span></div>
+  <div class="h-circle"></div>
+  <div class="h-clock">21<span class="m">47</span></div>
+  <div class="h-date">Domingo · 20 dic</div>
+  <div class="h-bar"><div class="fill"></div><span>2 H 04 / 3 H DE PRESUPUESTO</span></div>
+  <div class="h-apps">
+    <div class="cat">ESTUDIO</div>
+    <div class="a"><i class="ci"></i>Notas</div>
+    <div class="a"><i class="tr"></i>Navegador <span class="x">3 s</span></div>
+    <div class="cat">TALLER</div>
+    <div class="a"><i class="ci"></i>Arduino</div>
+    <div class="cat">SOCIAL</div>
+    <div class="a"><i class="ci"></i>Mensajes</div>
+    <div class="a cens"><i class="sq"></i>Instagram <span class="x">60 s</span></div>
+  </div>
+  <div class="h-foot"><span>HOY <b>23</b> APERTURAS</span><span>↑ CATEGORÍAS</span></div>
+</div></div>
+<figcaption>01 · Inicio</figcaption>
+</figure>
+
+<!-- ============ DRAWER ============ -->
+<figure>
+<div class="phone"><div class="screen">
+  <div class="status"><span>21:48</span><span>▮▮▮ 78%</span></div>
+  <div class="mond">
+    <div style="background:var(--r);color:#fff;grid-row:1/3" class="on">SOCIAL<small>9 apps · 1 h 33 min</small></div>
+    <div style="background:var(--y)">ESTUDIO<small>7 apps</small></div>
+    <div>OCIO<small>5</small></div>
+    <div>TALLER<small>6 apps</small></div>
+    <div style="background:var(--b);color:#fff;grid-row:2/4;grid-column:3">ROBÓTICA<small>4</small></div>
+    <div style="grid-column:1/3;flex-direction:row;align-items:center">TODAS · 31<small>＋ nueva</small></div>
+  </div>
+  <div class="legend">
+    <span><i class="sq"></i>CENSURADA 5→60 s</span>
+    <span><i class="tr"></i>MEDIA 3 s</span>
+    <span><i class="ci"></i>LIBRE</span>
+  </div>
+  <div class="grid">
+    <div class="tile c"><span class="w">60 s</span>Instagram<small>7 HOY</small><div class="dots"><i class="k"></i><i class="k"></i></div></div>
+    <div class="tile c"><span class="w">20 s</span>TikTok<small>3 HOY</small><div class="dots"><i class="k"></i><i class="k"></i></div></div>
+    <div class="tile c"><span class="w">10 s</span>Discord<small>1 HOY</small><div class="dots"><i class="k"></i><i></i><i class="k"></i></div></div>
+    <div class="tile h"><span class="w">3 s</span>Navegador<small>&nbsp;</small><div class="dots"><i class="k"></i><i class="k"></i></div></div>
+    <div class="tile h"><span class="w">3 s</span>Correo<small>&nbsp;</small><div class="dots"><i class="k"></i><i class="k"></i></div></div>
+    <div class="tile f">Mensajes<small>&nbsp;</small><div class="dots"><i class="k"></i></div></div>
+    <div class="tile f">Teléfono<small>&nbsp;</small><div class="dots"><i class="k"></i></div></div>
+    <div class="tile f">Cámara<small>&nbsp;</small><div class="dots"><i class="k"></i><i></i><i class="k"></i></div></div>
+    <div class="tile f">Música<small>&nbsp;</small><div class="dots"><i class="k"></i><i class="k"></i></div></div>
+  </div>
+  <div class="hint">▪ cada cuadradito = una categoría de la app · mantén pulsado para cambiar forma</div>
+</div></div>
+<figcaption>02 · Categorías (Mondrian)</figcaption>
+</figure>
+
+<!-- ============ GATE ============ -->
+<figure>
+<div class="phone"><div class="screen">
+  <div class="status"><span>21:49</span><span>▮▮▮ 78%</span></div>
+  <div class="gate">
+    <div class="comp">
+      <div class="comp-lbl">COMPOSICIÓN Nº 7 · INSTAGRAM</div>
+      <div class="ring"></div>
+      <div class="breath"></div>
+      <div class="num"></div>
+      <div class="breath-lbl"></div>
+      <i class="pc p1"></i><i class="pc p2"></i><i class="pc p3"></i><i class="pc p4"></i><i class="pc p5"></i><i class="pc p6"></i><i class="pc p7"></i>
+    </div>
+    <div class="stats">
+      <div class="s1">La has abierto</div>
+      <div class="s2">7 <em>veces hoy</em></div>
+      <div class="s3">Llevas <b>1 h 12 min</b> aquí hoy</div>
+    </div>
+    <div class="ask"><span>¿A qué vienes?</span><i>escribe una cosa…</i></div>
+    <div class="freelbl">MIENTRAS, ESTAS SON LIBRES</div>
+    <div class="frees">
+      <div><i>N</i>Notas</div>
+      <div><i>A</i>Arduino</div>
+      <div><i>♪</i>Música</div>
+      <div><i>K</i>Kindle</div>
+      <div><i>◎</i>Cámara</div>
+    </div>
+    <div class="gbtn"><div class="no">Mejor no</div><div class="yes"><span>Abrir igualmente</span></div></div>
+  </div>
+</div></div>
+<figcaption>03 · Puerta (animada: 40 s reales)</figcaption>
+</figure>
+
+<!-- ============ FEED ============ -->
+<figure>
+<div class="phone"><div class="screen">
+  <div class="status"><span>21:52</span><span>▮▮▮ 77%</span></div>
+  <div class="feed">
+    <h2>Hoy<span>.</span></h2>
+    <div class="meta">2 H 04 MIN · 23 APERTURAS · −47 MIN VS AYER</div>
+    <div class="stack">
+      <div style="flex:72;background:var(--r)"></div>
+      <div style="flex:21;background:var(--r);opacity:.75"></div>
+      <div style="flex:16;background:var(--y)"></div>
+      <div style="flex:9;background:var(--b)"></div>
+      <div style="flex:6;background:var(--bg)"></div>
+    </div>
+    <div class="leg">
+      <div><i style="background:var(--r)"></i>Instagram<b>1:12</b></div>
+      <div><i style="background:var(--y)"></i>Navegador<b>0:16</b></div>
+      <div><i style="background:var(--r);opacity:.75"></i>TikTok<b>0:21</b></div>
+      <div><i style="background:var(--b)"></i>Mensajes<b>0:09</b></div>
+    </div>
+
+    <div class="lbl"><span>HÁBITOS</span><span>SEMANA 51</span></div>
+    <div class="hab">
+      <span></span><span class="d">L</span><span class="d">M</span><span class="d">X</span><span class="d">J</span><span class="d">V</span><span class="d">S</span><span class="d">D</span>
+      <span class="n">Leer 20 min</span><i class="o c on"></i><i class="o c on"></i><i class="o c on"></i><i class="o c on"></i><i class="o c on"></i><i class="o c on"></i><i class="o c today"></i>
+      <span class="n">Gimnasio</span><i class="o r on"></i><i class="o r"></i><i class="o r on"></i><i class="o r"></i><i class="o r on"></i><i class="o r"></i><i class="o r today"></i>
+      <span class="n">Agua 2 L</span><i class="o c on"></i><i class="o c"></i><i class="o c on"></i><i class="o c on"></i><i class="o c on"></i><i class="o c on"></i><i class="o c today"></i>
+      <span class="n">Sin móvil 22h</span><i class="o on"></i><i class="o on"></i><i class="o on"></i><i class="o"></i><i class="o on"></i><i class="o on"></i><i class="o today"></i>
+    </div>
+    <div class="streak"><div class="tri"><b>12</b></div><p>días seguidos leyendo.<br><span style="color:var(--g)">Tu mejor racha: 19.</span></p></div>
+
+    <div class="lbl"><span>NOTAS</span><span>＋</span></div>
+    <div class="notes">
+      <div class="a">Comprar servos MG90S para el brazo.<small>HOY 18:02</small></div>
+      <div class="b2">PID del rover: oscila con Kp &gt; 2.<small>AYER</small></div>
+      <div class="b2" style="background:var(--b)">Libro: Vehicles, Braitenberg, cap. 4.<small>SÁB</small></div>
+      <div style="border:2.5px solid var(--k)">Llamar a la abuela.<small>LUN</small></div>
+      <div class="add">＋ Nota rápida</div>
+    </div>
+  </div>
+</div></div>
+<figcaption>04 · Feed</figcaption>
+</figure>
+
+</div>
+</body>
+</html>
