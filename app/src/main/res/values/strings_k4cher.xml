@@ -48,4 +48,33 @@
     <string name="k4cher_campo_unpin">Remove from home</string>
     <string name="k4cher_campo_full">The home is full: remove an app first</string>
     <string name="k4cher_gate_free_separator" translatable="false">·</string>
+    <!-- CAMPO pages (k4cher/campo, milestone 2). -->
+    <string name="k4cher_campo_tasks_title">for today</string>
+    <string name="k4cher_campo_task_add_hint">+ add a task…</string>
+    <string name="k4cher_campo_tasks_empty">Nothing for today.</string>
+    <string name="k4cher_campo_tasks_hint">Hold a task to edit it</string>
+    <string name="k4cher_campo_task_mark_done">Mark as done</string>
+    <string name="k4cher_campo_task_mark_undone">Mark as not done</string>
+    <string name="k4cher_campo_task_edit">Edit task</string>
+    <string name="k4cher_campo_task_day">Day</string>
+    <string name="k4cher_campo_task_time">Time</string>
+    <string name="k4cher_campo_task_no_time">no time</string>
+    <string name="k4cher_campo_task_clear_time">Remove time</string>
+    <string name="k4cher_campo_task_delete">Delete</string>
+    <string name="k4cher_campo_task_save">save</string>
+    <string name="k4cher_campo_calendar_label">Calendar</string>
+    <string name="k4cher_campo_event_add">+ event</string>
+    <string name="k4cher_campo_next_days">Next days</string>
+    <string name="k4cher_campo_day_free">free</string>
+    <string name="k4cher_campo_calendar_permission">To see your day here, let k4cher read your calendar.</string>
+    <string name="k4cher_campo_calendar_allow">allow</string>
+    <string name="k4cher_campo_no_calendar_app">No calendar app to open</string>
+    <string name="k4cher_campo_readings_title">readings</string>
+    <string name="k4cher_campo_readings_soon">Your book, your papers and the poem of the day will live here.</string>
+    <string name="k4cher_campo_widgets_label">Widgets</string>
+    <string name="k4cher_campo_widgets_title">gadgets</string>
+    <string name="k4cher_campo_widget_add">+ add widget</string>
+    <string name="k4cher_campo_widget_remove">Remove</string>
+    <string name="k4cher_campo_glyph_clear" translatable="false">×</string>
+    <string name="k4cher_campo_day_named" translatable="false">%1$s, %2$s</string>
 </resources>

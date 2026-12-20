@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- k4cher CAMPO text, after diseno/conceptos/campo-pila.html: serif for
+     what is read, small spaced capitals for what labels it. -->
+<resources>
+    <style name="CampoLabel">
+        <item name="android:alpha">0.65</item>
+        <item name="android:letterSpacing">0.18</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">@color/campo_ink</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+
+    <style name="CampoTitle">
+        <item name="android:fontFamily">serif</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textColor">@color/campo_ink</item>
+        <item name="android:textSize">40sp</item>
+        <item name="android:textStyle">italic</item>
+    </style>
+
+    <style name="CampoLine">
+        <item name="android:fontFamily">serif</item>
+        <item name="android:textColor">@color/campo_ink</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <!-- A word to tap, underlined, in serif italics: "+ evento", "guardar". -->
+    <style name="CampoButtonLine" parent="CampoLine">
+        <item name="android:background">@drawable/campo_underline</item>
+        <item name="android:paddingBottom">2dp</item>
+        <item name="android:textStyle">italic</item>
+    </style>
+
+    <!-- The task sheet's day and time pickers, in CAMPO's dark and green. -->
+    <style name="ThemeOverlay.Campo.DatePicker" parent="ThemeOverlay.MaterialComponents.MaterialCalendar">
+        <item name="colorPrimary">@color/campo_page_tasks</item>
+        <item name="colorOnPrimary">@color/campo_ink</item>
+        <item name="colorSurface">@color/campo_bg</item>
+        <item name="colorOnSurface">@color/campo_ink</item>
+        <item name="colorAccent">@color/campo_ink</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Campo.PickerButton</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Campo.PickerButton</item>
+    </style>
+
+    <style name="Campo.PickerButton" parent="Widget.MaterialComponents.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/campo_ink</item>
+    </style>
+
+    <style name="ThemeOverlay.Campo.TimePicker" parent="ThemeOverlay.MaterialComponents.TimePicker">
+        <item name="colorPrimary">@color/campo_ink</item>
+        <item name="colorOnPrimary">@color/campo_bg</item>
+        <item name="colorSurface">@color/campo_bg</item>
+        <item name="colorOnSurface">@color/campo_ink</item>
+        <item name="colorAccent">@color/campo_ink</item>
+        <item name="android:textColorPrimary">@color/campo_ink</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Campo.PickerButton</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Campo.PickerButton</item>
+    </style>
+</resources>

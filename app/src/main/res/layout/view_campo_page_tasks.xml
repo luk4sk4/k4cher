@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- k4cher CAMPO: para hoy, left of INICIO. An inline field to add a task
+     for today, today's tasks (with undone ones left from earlier days),
+     tomorrow's under their own label. TasksPage fills the lists. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingStart="@dimen/campo_page_inset"
+    android:paddingTop="8dp"
+    android:paddingEnd="@dimen/campo_page_inset"
+    android:paddingBottom="@dimen/campo_dots_room">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/campoTasksScroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:id="@+id/campoTasksField"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/campo_field_pad">
+
+            <TextView
+                style="@style/CampoLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/k4cher_campo_tasks_title" />
+
+            <TextView
+                style="@style/CampoTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/k4cher_campo_tasks_title" />
+
+            <EditText
+                android:id="@+id/campoTaskAdd"
+                style="@style/CampoLine"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:background="@drawable/campo_underline"
+                android:hint="@string/k4cher_campo_task_add_hint"
+                android:imeOptions="actionDone"
+                android:importantForAutofill="no"
+                android:inputType="textCapSentences"
+                android:maxLines="1"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:textColorHint="@color/campo_ink_line"
+                android:textCursorDrawable="@drawable/campo_cursor" />
+
+            <LinearLayout
+                android:id="@+id/campoTasksToday"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/campoTasksEmpty"
+                style="@style/CampoLine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:alpha="0.55"
+                android:text="@string/k4cher_campo_tasks_empty"
+                android:textStyle="italic"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/campoTasksTomorrowLabel"
+                style="@style/CampoLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:text="@string/k4cher_campo_tomorrow"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/campoTasksTomorrow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/campoTasksHint"
+                style="@style/CampoLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:alpha="0.45"
+                android:text="@string/k4cher_campo_tasks_hint"
+                android:visibility="gone" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</FrameLayout>

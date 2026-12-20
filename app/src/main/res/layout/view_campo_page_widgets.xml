@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- k4cher CAMPO: widgets ("aparatos"), two pages right of INICIO. The
+     user's widgets one under another, each in a muted frame and drawn
+     desaturated so they don't shout, then a dashed field to add one.
+     WidgetsPage fills the list. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingStart="@dimen/campo_page_inset"
+    android:paddingTop="8dp"
+    android:paddingEnd="@dimen/campo_page_inset"
+    android:paddingBottom="@dimen/campo_dots_room">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:id="@+id/campoWidgetsField"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/campo_field_pad">
+
+            <TextView
+                style="@style/CampoLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/k4cher_campo_widgets_label" />
+
+            <TextView
+                style="@style/CampoTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="10dp"
+                android:text="@string/k4cher_campo_widgets_title" />
+
+            <LinearLayout
+                android:id="@+id/campoWidgetsList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/campoWidgetsAdd"
+                style="@style/CampoLine"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:alpha="0.6"
+                android:background="@drawable/campo_dashed"
+                android:gravity="center"
+                android:padding="16dp"
+                android:text="@string/k4cher_campo_widget_add" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</FrameLayout>

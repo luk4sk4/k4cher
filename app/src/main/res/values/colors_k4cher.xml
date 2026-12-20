@@ -12,4 +12,23 @@
     <color name="campo_gate_half">#5E6E78</color>
     <color name="campo_gate_core">#D96446</color>
     <color name="campo_gate_spent">#7D7A76</color>
+    <!-- The pages, in swipe order: their fields and their dots. -->
+    <color name="campo_page_calendar">#3E4A55</color>
+    <color name="campo_page_tasks">#5E6B57</color>
+    <color name="campo_page_home">#B85A3C</color>
+    <color name="campo_page_readings">#4F6B78</color>
+    <color name="campo_page_widgets">#5A4E57</color>
+    <!-- The calendar's next days, and its event bands in turn. -->
+    <color name="campo_next_days">#33404A</color>
+    <color name="campo_event_1">#5E6B57</color>
+    <color name="campo_event_2">#8A7D6B</color>
+    <color name="campo_event_3">#6B5A6E</color>
+    <color name="campo_event_4">#4F6B78</color>
+    <!-- Faint ink: a widget's frame, the dashed add field, a pressed row. -->
+    <color name="campo_ink_faint">#1AF4EFE8</color>
+    <color name="campo_ink_ghost">#0DF4EFE8</color>
+    <color name="campo_ink_dash">#40F4EFE8</color>
+    <!-- A task's box, empty and done. -->
+    <color name="campo_ink_box">#99F4EFE8</color>
+    <color name="campo_ink_box_done">#BFF4EFE8</color>
 </resources>

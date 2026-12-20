@@ -11,6 +11,8 @@ import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.drawable.Drawable
+import android.view.View
+import androidx.annotation.ColorRes
 
 // k4cher CAMPO: a field of colour with soft edges, the one shape the whole
 // look is made of. A solid colour or a top-to-bottom gradient, blurred at
@@ -91,7 +93,17 @@ class FieldDrawable(private val blurPx: Float, private val cornerPx: Float) : Dr
     @Deprecated("Deprecated in Java")
     override fun getOpacity(): Int = PixelFormat.TRANSLUCENT
 
-    private companion object {
-        const val DEFAULT_ANIMATION_MS = 600L
+    companion object {
+        private const val DEFAULT_ANIMATION_MS = 600L
+        private const val BLUR_DP = 6f
+        private const val CORNER_DP = 6f
+
+        // [view]'s background as a still field of one colour.
+        fun paint(view: View, @ColorRes color: Int, blurDp: Float = BLUR_DP, cornerDp: Float = CORNER_DP) {
+            val density = view.resources.displayMetrics.density
+            view.background = FieldDrawable(blurDp * density, cornerDp * density).apply {
+                setColors(intArrayOf(view.context.getColor(color)))
+            }
+        }
     }
 }

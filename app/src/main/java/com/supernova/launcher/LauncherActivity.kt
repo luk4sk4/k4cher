@@ -515,7 +515,14 @@ class LauncherActivity :
         override fun pickLevel(app: LaunchableApp) = gate.pickLevel(app.packageName, app.label)
         override fun openAppInfo(app: LaunchableApp) =
             viewModel.appCatalog().openAppInfo(app.packageName, app.className, app.userSerial)
+        override fun addWidget() =
+            widgets.showPickerForCard { widgets.bind(it, com.supernova.launcher.ui.WidgetController.Target.Campo) }
+        override fun widgetView(appWidgetId: Int): View? = widgets.cardWidgetView(appWidgetId)
+        override fun releaseWidget(appWidgetId: Int) = widgets.releaseWidgetId(appWidgetId)
     }
+    // k4cher CAMPO: a home press or back off a side page goes to INICIO; true
+    // when it had to.
+    private fun campoBackHome(animate: Boolean): Boolean = campo?.pages?.showHome(animate) == true
 
     private class PendingSwipeShortcut(val itemId: String, val down: Boolean, val onPicked: (String?) -> Unit)
     private var pendingSwipeShortcut: PendingSwipeShortcut? = null
@@ -762,7 +769,7 @@ class LauncherActivity :
                 // A query typed in the drawer goes first: the full list
                 // comes back, and the next Back closes the drawer.
                 ::drawer.isInitialized && drawer.isExpanded -> if (!drawer.clearQuery()) drawer.hide()
-                else -> Unit
+                else -> campoBackHome(animate = true)
             }
         }
 
@@ -1241,7 +1248,7 @@ class LauncherActivity :
         // pixels in; a downward one would fire the swipe-down on the lift.
         if (widgets.trackResizeDrag(ev)) return true
         if (::feed.isInitialized) {
-            when (feed.onTouch(ev)) {
+            when (feedTouch(ev)) {
                 // The feed owns the rest of this stream (edge-swipe drag).
                 FeedController.TouchResult.CONSUMED -> return true
                 // Takeover moment: cancel the views underneath so the pager
@@ -1257,7 +1264,8 @@ class LauncherActivity :
             }
             // An open feed pane handles its own touches; home gestures and
             // dock swipes stay out of it like they do for drawer/search.
-            if (feed.isOpen) return super.dispatchTouchEvent(ev)
+            // k4cher CAMPO: so does a stream begun off INICIO, its pages' own.
+            if (feed.isOpen || campo?.pages?.ownsStream(ev) == true) return super.dispatchTouchEvent(ev)
         }
         if (heldBySwipe(ev)) return true
         if (indicatorTaps.onTouch(ev)) return true
@@ -1293,6 +1301,11 @@ class LauncherActivity :
         if (gestureDetector.takeSwipedMidStream()) return takeStreamForSwipe(ev)
         return trackDockSwipe(ev) || super.dispatchTouchEvent(ev)
     }
+
+    // k4cher CAMPO: its pages take sideways swipes, so the feed's edge pull
+    // stays out of them; an open feed still closes with a swipe.
+    private fun feedTouch(ev: MotionEvent): FeedController.TouchResult =
+        if (campo != null && !feed.isOpen) FeedController.TouchResult.PASS else feed.onTouch(ev)
 
     // The drawer pull's stream, from the move that started it to the lift.
     private fun continueDrawerPull(ev: MotionEvent): Boolean {
@@ -1532,7 +1545,8 @@ class LauncherActivity :
     // first page, no wrap-around, above the dock, nothing else armed.
     private fun feedPullAllowed(x: Float, y: Float): Boolean {
         val prefs = viewModel.state.value.prefs
-        if (!prefs.feedEnabled) return false
+        // k4cher: CAMPO's pages, not the hidden workspace, are what a swipe turns.
+        if (!prefs.feedEnabled || campo != null) return false
         if (prefs.infiniteScroll && workspaceAdapter.realPageCount > 1) return false
         if (workspaceAdapter.realPage(binding.workspacePager.currentItem) != 0) return false
         if (drag.isArmed || drag.activeItemPopup != null) return false
@@ -2376,7 +2390,8 @@ class LauncherActivity :
     // page). Horizontal edge-swipe gestures fire only when it can't.
     private fun workspaceCanScroll(direction: Int): Boolean {
         val pages = workspaceAdapter.realPageCount
-        if (viewModel.state.value.prefs.infiniteScroll && pages > 1) return true
+        // k4cher: CAMPO's pages own sideways swipes, so none is a home gesture.
+        if (campo != null || (viewModel.state.value.prefs.infiniteScroll && pages > 1)) return true
         val page = workspaceAdapter.realPage(binding.workspacePager.currentItem)
         return if (direction > 0) page < pages - 1 else page > 0
     }
@@ -3193,7 +3208,8 @@ class LauncherActivity :
         // after the reset, whose own closes don't count twice.
         val closed = com.supernova.launcher.ui.OpenDialogs.dismissAll(this) or
             resetToHome(scroll, keepDrawerOpen, keepPage, animateFolder = !cameFromBackground) or
-            cardSwipeClose.takeFor(SystemClock.uptimeMillis()) or promptClosed
+            cardSwipeClose.takeFor(SystemClock.uptimeMillis()) or promptClosed or
+            campoBackHome(animate = !cameFromBackground)
         // A press on the home screen itself also slides the dock back to its
         // main page. One made in another app leaves it, unless onStop already
         // put it there (Remember position off).

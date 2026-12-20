@@ -44,4 +44,31 @@
     <string name="k4cher_campo_pin">Fijar en el inicio</string>
     <string name="k4cher_campo_unpin">Quitar del inicio</string>
     <string name="k4cher_campo_full">El inicio está lleno: quita una app antes</string>
+    <!-- CAMPO pages (k4cher/campo, milestone 2). -->
+    <string name="k4cher_campo_tasks_title">para hoy</string>
+    <string name="k4cher_campo_task_add_hint">+ añadir tarea…</string>
+    <string name="k4cher_campo_tasks_empty">Nada para hoy.</string>
+    <string name="k4cher_campo_tasks_hint">Mantén pulsada una tarea para editarla</string>
+    <string name="k4cher_campo_task_mark_done">Marcar como hecha</string>
+    <string name="k4cher_campo_task_mark_undone">Marcar como pendiente</string>
+    <string name="k4cher_campo_task_edit">Editar tarea</string>
+    <string name="k4cher_campo_task_day">Día</string>
+    <string name="k4cher_campo_task_time">Hora</string>
+    <string name="k4cher_campo_task_no_time">sin hora</string>
+    <string name="k4cher_campo_task_clear_time">Quitar hora</string>
+    <string name="k4cher_campo_task_delete">Borrar</string>
+    <string name="k4cher_campo_task_save">guardar</string>
+    <string name="k4cher_campo_calendar_label">Calendario</string>
+    <string name="k4cher_campo_event_add">+ evento</string>
+    <string name="k4cher_campo_next_days">Próximos días</string>
+    <string name="k4cher_campo_day_free">libre</string>
+    <string name="k4cher_campo_calendar_permission">Para ver tu día aquí, deja que k4cher lea tu calendario.</string>
+    <string name="k4cher_campo_calendar_allow">permitir</string>
+    <string name="k4cher_campo_no_calendar_app">No hay ninguna app de calendario para abrirlo</string>
+    <string name="k4cher_campo_readings_title">lecturas</string>
+    <string name="k4cher_campo_readings_soon">Aquí vivirán tu libro, tus papers y el poema del día.</string>
+    <string name="k4cher_campo_widgets_label">Widgets</string>
+    <string name="k4cher_campo_widgets_title">aparatos</string>
+    <string name="k4cher_campo_widget_add">+ añadir widget</string>
+    <string name="k4cher_campo_widget_remove">Quitar</string>
 </resources>

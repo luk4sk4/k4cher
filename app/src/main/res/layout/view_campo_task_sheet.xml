@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- k4cher CAMPO: the sheet a long press on a task slides up. Its title,
+     its day and its optional time; Borrar on the left, guardar on the
+     right. TaskSheet paints the field behind it. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/campoSheet"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="30dp"
+    android:paddingTop="14dp"
+    android:paddingEnd="30dp"
+    android:paddingBottom="28dp">
+
+    <View
+        android:layout_width="44dp"
+        android:layout_height="3dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="14dp"
+        android:background="@drawable/campo_handle" />
+
+    <TextView
+        style="@style/CampoLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/k4cher_campo_task_edit" />
+
+    <EditText
+        android:id="@+id/campoSheetTitle"
+        style="@style/CampoLine"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/campo_underline"
+        android:hint="@string/k4cher_campo_task_add_hint"
+        android:imeOptions="actionDone"
+        android:importantForAutofill="no"
+        android:inputType="textCapSentences|textMultiLine"
+        android:paddingBottom="6dp"
+        android:textColorHint="@color/campo_ink_line"
+        android:textCursorDrawable="@drawable/campo_cursor"
+        android:textSize="26sp" />
+
+    <LinearLayout
+        android:id="@+id/campoSheetDay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/campo_underline"
+        android:baselineAligned="true"
+        android:minHeight="48dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            style="@style/CampoLabel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/k4cher_campo_task_day" />
+
+        <TextView
+            android:id="@+id/campoSheetDayValue"
+            style="@style/CampoLine"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/campoSheetTime"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/campo_underline"
+        android:minHeight="48dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            style="@style/CampoLabel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/k4cher_campo_task_time" />
+
+        <TextView
+            android:id="@+id/campoSheetTimeValue"
+            style="@style/CampoLine"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:id="@+id/campoSheetTimeClear"
+            style="@style/CampoLine"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginEnd="-10dp"
+            android:alpha="0.6"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/k4cher_campo_task_clear_time"
+            android:gravity="center"
+            android:text="@string/k4cher_campo_glyph_clear" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="26dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/campoSheetDelete"
+            style="@style/CampoLabel"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:alpha="0.55"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:text="@string/k4cher_campo_task_delete" />
+
+        <TextView
+            android:id="@+id/campoSheetSave"
+            style="@style/CampoButtonLine"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/k4cher_campo_task_save"
+            android:textSize="22sp" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,9 +1,11 @@
 package com.supernova.launcher.k4cher.campo
 
+import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import android.view.ViewStub
 import android.widget.Toast
-import androidx.activity.ComponentActivity
+import androidx.fragment.app.FragmentActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.DefaultLifecycleObserver
@@ -16,18 +18,22 @@ import com.supernova.launcher.data.LaunchableApp
 import com.supernova.launcher.databinding.ActivityLauncherBinding
 import com.supernova.launcher.k4cher.FocusStore
 import com.supernova.launcher.k4cher.Gate
+import com.supernova.launcher.k4cher.campo.calendar.CalendarPage
+import com.supernova.launcher.k4cher.campo.tasks.TasksPage
 import com.supernova.launcher.ui.LauncherUiState
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
 // k4cher CAMPO: the home that stands in for Supernova's workspace and dock
-// while CAMPO is on. Supernova's views stay where they are, hidden under it
-// (coverChrome), so merging upstream stays cheap. Taps on an app go through
-// the launcher's own launch, so the gate still stands in front of them;
-// the launcher's touch routing still reads swipes over it (drawer, shade).
+// while CAMPO is on: five pages, calendario, para hoy, INICIO (the clock,
+// music and pinned apps), lecturas and widgets (CampoPages). Supernova's
+// views stay where they are, hidden under it (coverChrome), so merging
+// upstream stays cheap. Taps on an app go through the launcher's own
+// launch, so the gate still stands in front of them; on INICIO the
+// launcher's touch routing still reads swipes over it (drawer, shade).
 class CampoHome private constructor(
-    private val activity: ComponentActivity,
+    private val activity: FragmentActivity,
     val root: View,
     private val state: StateFlow<LauncherUiState>,
     host: Host
@@ -38,15 +44,29 @@ class CampoHome private constructor(
         fun censorRow(app: LaunchableApp): String
         fun pickLevel(app: LaunchableApp)
         fun openAppInfo(app: LaunchableApp)
+
+        // The widgets page's: the launcher hosts the widgets.
+        fun addWidget()
+        fun widgetView(appWidgetId: Int): View?
+        fun releaseWidget(appWidgetId: Int)
     }
 
     private val store = CampoStore.get(activity)
     private val focus = FocusStore.get(activity)
-    private val clock = CampoClock(activity, root)
-    private val music = CampoMusic(activity, root)
-    private val apps = CampoApps(activity, root, host) { togglePin(it) }
+    private val home = inflate(R.layout.view_campo_page_home)
+    private val clock = CampoClock(activity, home)
+    private val music = CampoMusic(activity, home)
+    private val apps = CampoApps(activity, home, host) { togglePin(it) }
+    private val calendar = CalendarPage(activity, inflate(R.layout.view_campo_page_calendar))
+    private val tasks = TasksPage(activity, inflate(R.layout.view_campo_page_tasks))
+    private val readings = inflate(R.layout.view_campo_page_readings)
+    private val widgets = WidgetsPage(activity, inflate(R.layout.view_campo_page_widgets), host)
+
+    // In swipe order; INICIO in the middle.
+    val pages = CampoPages(root, listOf(calendar.view, tasks.view, home, readings, widgets.view))
 
     init {
+        FieldDrawable.paint(readings.findViewById(R.id.campoReadingsField), R.color.campo_page_readings)
         applyInsets()
         activity.lifecycle.addObserver(object : DefaultLifecycleObserver {
             override fun onStart(owner: LifecycleOwner) {
@@ -71,11 +91,14 @@ class CampoHome private constructor(
         }
     }
 
+    private fun inflate(layout: Int): View =
+        LayoutInflater.from(activity).inflate(layout, root as ViewGroup, false)
+
+    // Every page sits clear of the system bars, the dots with them.
     private fun applyInsets() {
-        val content = root.findViewById<View>(R.id.campoContent)
-        val top = content.paddingTop
-        val bottom = content.paddingBottom
-        ViewCompat.setOnApplyWindowInsetsListener(content) { view, insets ->
+        val top = root.paddingTop
+        val bottom = root.paddingBottom
+        ViewCompat.setOnApplyWindowInsetsListener(root) { view, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
             view.setPadding(view.paddingLeft, top + bars.top, view.paddingRight, bottom + bars.bottom)
             insets
@@ -126,7 +149,7 @@ class CampoHome private constructor(
     companion object {
         // Null while CAMPO is off: Supernova's home is left as it is.
         fun attach(
-            activity: ComponentActivity,
+            activity: FragmentActivity,
             stub: ViewStub,
             state: StateFlow<LauncherUiState>,
             host: Host
