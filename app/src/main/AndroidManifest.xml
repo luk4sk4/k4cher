@@ -47,6 +47,15 @@
         android:name="android.permission.PACKAGE_USAGE_STATS"
         tools:ignore="ProtectedPermissions" />
 
+    <!-- k4cher CAMPO's panel: brightness and auto-rotate are system
+         settings, written only once the user allows it in Settings
+         (Modify system settings); do not disturb is switched once the
+         user grants its access. -->
+    <uses-permission
+        android:name="android.permission.WRITE_SETTINGS"
+        tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+
     <queries>
         <intent>
             <action android:name="android.intent.action.MAIN" />

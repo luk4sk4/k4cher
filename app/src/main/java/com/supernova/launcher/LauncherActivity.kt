@@ -222,7 +222,9 @@ class LauncherActivity :
             object : com.supernova.launcher.ui.ActionRunner.Host {
                 override val root: View get() = binding.root
                 override fun openDrawer() = this@LauncherActivity.openDrawer()
-                override fun expandNotificationShade() = this@LauncherActivity.expandNotificationShade()
+                // k4cher: CAMPO's own panel stands in for the shade while it is on.
+                override fun expandNotificationShade() =
+                    campo?.overlays?.openPanel() ?: this@LauncherActivity.expandNotificationShade()
                 override fun showPage(page: Int) = binding.workspacePager.setCurrentItem(
                     workspaceAdapter.centerPosition(page), Animations.scrollPages(viewModel.state.value.prefs)
                 )
@@ -523,6 +525,7 @@ class LauncherActivity :
             widgets.showPickerForCard { widgets.bind(it, com.supernova.launcher.ui.WidgetController.Target.Campo) }
         override fun widgetView(appWidgetId: Int): View? = widgets.cardWidgetView(appWidgetId)
         override fun releaseWidget(appWidgetId: Int) = widgets.releaseWidgetId(appWidgetId)
+        override fun expandSystemShade() = expandNotificationShade()
     }
     // k4cher CAMPO's drawer: the launcher's apps, groups and menus.
     private val campoDrawerHost = object : com.supernova.launcher.k4cher.campo.drawer.CampoDrawer.Host {
@@ -1240,14 +1243,14 @@ class LauncherActivity :
 
     // Whether something open over the home takes its own touches, out of
     // reach of the home gestures.
-    private fun overlayOwnsTouches(): Boolean =
+    private fun overlayOwnsTouches(ev: MotionEvent): Boolean =
         // isVisible, not isExpanded: the sheet leaves EXPANDED the moment a
         // closing swipe starts, and the still-observing gesture detector
         // would read that swipe as the home swipe-down binding.
         (::drawer.isInitialized && drawer.isVisible && !drawer.isClosing) ||
             (::search.isInitialized && search.isOpen) ||
             // k4cher: CAMPO's drawer and panel take their own touches.
-            campo?.overlays?.isOpen == true ||
+            campo?.overlays?.ownsStream(ev) == true ||
             // Edit mode: sheet drags and chip taps must not read as gestures.
             (::editMode.isInitialized && editMode.isOpen) ||
             // Desktop previews: its thumbnails take their own taps and
@@ -1275,7 +1278,7 @@ class LauncherActivity :
         // unless the press is on what edit mode puts over the page.
         val framedInEditMode = ::editMode.isInitialized && editMode.isOpen && !editMode.pressOnChrome(ev)
         if (framedInEditMode && widgets.trackResizeDrag(ev, keepOnPress = true)) return true
-        if (overlayOwnsTouches()) return super.dispatchTouchEvent(ev)
+        if (overlayOwnsTouches(ev)) return super.dispatchTouchEvent(ev)
         // A drag on a widget resize frame's edge is the frame's alone, as a
         // live drag is the drag layer's: nothing below may read it. On the
         // first page the feed would take a rightward one for its pull, and

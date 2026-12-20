@@ -9,6 +9,8 @@ import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.supernova.launcher.k4cher.campo.panel.Batching
+import java.time.LocalTime
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -28,8 +30,9 @@ private val Context.campoStore by preferencesDataStore(
 
 // Whether CAMPO stands in for Supernova's home (on unless turned off), the
 // apps pinned to it, the widgets on its widgets page (their host ids, in
-// order) and the apps whose time counts as reading (by package). One per
-// process.
+// order), the apps whose time counts as reading (by package), and whether
+// censored apps' notifications wait for the delivery times (off unless
+// turned on). One per process.
 class CampoStore private constructor(context: Context) {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -39,14 +42,16 @@ class CampoStore private constructor(context: Context) {
         val enabled: Boolean,
         val pins: List<String>?,
         val widgets: List<Int>,
-        val readingApps: Set<String>
+        val readingApps: Set<String>,
+        val holdCensored: Boolean = false,
+        val deliveries: List<LocalTime> = Batching.DEFAULT_TIMES
     )
 
     val snapshot: StateFlow<Snapshot?> = store.data
         .map {
             Snapshot(
                 it[ENABLED] ?: true, CampoPins.decode(it[PINS]), decodeWidgets(it[WIDGETS]),
-                it[READING_APPS].orEmpty()
+                it[READING_APPS].orEmpty(), it[HOLD_CENSORED] ?: false, Batching.decode(it[DELIVERIES])
             )
         }
         .stateIn(scope, SharingStarted.Eagerly, null)
@@ -90,6 +95,17 @@ class CampoStore private constructor(context: Context) {
         }
     }
 
+    // The panel's "retener notificaciones de apps censuradas". The times
+    // are written with it the first time, so they are there to change.
+    fun setHoldCensored(hold: Boolean) {
+        scope.launch {
+            store.edit {
+                it[HOLD_CENSORED] = hold
+                if (it[DELIVERIES] == null) it[DELIVERIES] = Batching.encode(Batching.DEFAULT_TIMES)
+            }
+        }
+    }
+
     private fun editWidgets(change: (List<Int>) -> List<Int>) {
         scope.launch {
             store.edit { it[WIDGETS] = change(decodeWidgets(it[WIDGETS])).joinToString(",") }
@@ -101,6 +117,8 @@ class CampoStore private constructor(context: Context) {
         private val ENABLED: Preferences.Key<Boolean> = booleanPreferencesKey("enabled")
         private val PINS: Preferences.Key<String> = stringPreferencesKey("pins")
         private val READING_APPS: Preferences.Key<Set<String>> = stringSetPreferencesKey("readingApps")
+        private val HOLD_CENSORED: Preferences.Key<Boolean> = booleanPreferencesKey("holdCensored")
+        private val DELIVERIES: Preferences.Key<String> = stringPreferencesKey("deliveries")
 
         // Holds the application context only, which lives as long as the process.
         @android.annotation.SuppressLint("StaticFieldLeak")

@@ -151,4 +151,30 @@
     <string name="k4cher_drawer_kind_pdf">pdf</string>
     <string name="k4cher_drawer_kind_epub">epub</string>
     <string name="k4cher_drawer_kind_post">substack</string>
+    <!-- CAMPO's panel -->
+    <string name="k4cher_panel_date_battery">%1$s · %2$s %%</string>
+    <string name="k4cher_panel_torch">torch</string>
+    <string name="k4cher_panel_dnd">do not disturb</string>
+    <string name="k4cher_panel_rotation">rotation</string>
+    <string name="k4cher_panel_wifi">wifi ↗</string>
+    <string name="k4cher_panel_bluetooth">bluetooth ↗</string>
+    <string name="k4cher_panel_data">data ↗</string>
+    <string name="k4cher_panel_external_hint">↗ opens Android\'s panel: it does not let apps switch them</string>
+    <string name="k4cher_panel_brightness">Brightness</string>
+    <string name="k4cher_panel_brightness_hint">drag the field: the lighter, the brighter</string>
+    <string name="k4cher_panel_brightness_ask">brightness is a system setting: k4cher needs your leave to change it</string>
+    <string name="k4cher_panel_allow">allow</string>
+    <string name="k4cher_panel_media">Media volume</string>
+    <string name="k4cher_panel_ring">Ring volume</string>
+    <string name="k4cher_panel_alarm">Alarm volume</string>
+    <string name="k4cher_panel_volume_dnd">do not disturb is holding the ring volume</string>
+    <string name="k4cher_panel_notifications">notifications · free, as they come</string>
+    <string name="k4cher_panel_no_notifications">nothing new</string>
+    <string name="k4cher_panel_no_access">to show notifications here, k4cher needs notification access</string>
+    <string name="k4cher_panel_note_app">%1$s · %2$s</string>
+    <string name="k4cher_panel_held">held: %1$s · next delivery %2$s</string>
+    <string name="k4cher_panel_hold">hold censored apps\' notifications · %1$s</string>
+    <string name="k4cher_panel_hold_on">on</string>
+    <string name="k4cher_panel_hold_off">off</string>
+    <string name="k4cher_panel_system">Android\'s panel ↗</string>
 </resources>

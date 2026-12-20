@@ -118,7 +118,8 @@ class SourceRulesTest {
             "editWidgetSheet" to "activity_launcher.xml",
             "feedPane" to "view_feed_pane.xml",
             "searchOverlay" to "view_search_overlay.xml",
-            "campoDrawer" to "view_campo_drawer.xml"
+            "campoDrawer" to "view_campo_drawer.xml",
+            "campoPanel" to "view_campo_panel.xml"
         )
         overlays.forEach { (id, layout) ->
             assertEquals("$id in $layout must be clickable", "true", viewWithId(layout, id).androidAttr("clickable"))

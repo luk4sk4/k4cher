@@ -143,4 +143,30 @@
     <string name="k4cher_drawer_kind_pdf">pdf</string>
     <string name="k4cher_drawer_kind_epub">epub</string>
     <string name="k4cher_drawer_kind_post">substack</string>
+    <!-- El panel de CAMPO -->
+    <string name="k4cher_panel_date_battery">%1$s · %2$s %%</string>
+    <string name="k4cher_panel_torch">linterna</string>
+    <string name="k4cher_panel_dnd">no molestar</string>
+    <string name="k4cher_panel_rotation">rotación</string>
+    <string name="k4cher_panel_wifi">wifi ↗</string>
+    <string name="k4cher_panel_bluetooth">bluetooth ↗</string>
+    <string name="k4cher_panel_data">datos ↗</string>
+    <string name="k4cher_panel_external_hint">↗ abre el panel de Android: no deja activarlos desde fuera</string>
+    <string name="k4cher_panel_brightness">Brillo</string>
+    <string name="k4cher_panel_brightness_hint">arrastra el campo: cuanto más claro, más brillo</string>
+    <string name="k4cher_panel_brightness_ask">el brillo es un ajuste del sistema: k4cher necesita tu permiso para cambiarlo</string>
+    <string name="k4cher_panel_allow">permitir</string>
+    <string name="k4cher_panel_media">Volumen multimedia</string>
+    <string name="k4cher_panel_ring">Volumen del timbre</string>
+    <string name="k4cher_panel_alarm">Volumen de la alarma</string>
+    <string name="k4cher_panel_volume_dnd">no molestar retiene el volumen del timbre</string>
+    <string name="k4cher_panel_notifications">notificaciones · libres, al momento</string>
+    <string name="k4cher_panel_no_notifications">nada nuevo</string>
+    <string name="k4cher_panel_no_access">para ver aquí las notificaciones, k4cher necesita el acceso a notificaciones</string>
+    <string name="k4cher_panel_note_app">%1$s · %2$s</string>
+    <string name="k4cher_panel_held">retenidas: %1$s · próxima entrega %2$s</string>
+    <string name="k4cher_panel_hold">retener notificaciones de apps censuradas · %1$s</string>
+    <string name="k4cher_panel_hold_on">sí</string>
+    <string name="k4cher_panel_hold_off">no</string>
+    <string name="k4cher_panel_system">panel de Android ↗</string>
 </resources>
