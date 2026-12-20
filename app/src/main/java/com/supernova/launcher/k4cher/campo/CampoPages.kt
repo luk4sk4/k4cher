@@ -53,6 +53,9 @@ class CampoPages internal constructor(root: View, pages: List<View>) {
 
     val isHome: Boolean get() = pager.currentItem == HOME && pager.scrollState == ViewPager2.SCROLL_STATE_IDLE
 
+    // A page by its place, e.g. "para hoy" for a task found in the drawer.
+    fun show(page: Int, animate: Boolean) = pager.setCurrentItem(page, animate)
+
     // Back to INICIO; false when already there, so the caller's own home
     // press or back runs as before.
     fun showHome(animate: Boolean): Boolean {
@@ -98,6 +101,7 @@ class CampoPages internal constructor(root: View, pages: List<View>) {
 
     companion object {
         // INICIO's place among the five, in the middle.
+        const val TASKS = 1
         const val HOME = 2
         const val READINGS = 3
 

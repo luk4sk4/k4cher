@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- k4cher CAMPO drawer: the letter over the apps that start with it. -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:alpha="0.55"
+    android:fontFamily="serif"
+    android:paddingTop="10dp"
+    android:paddingBottom="2dp"
+    android:textColor="@color/campo_ink"
+    android:textSize="15sp"
+    android:textStyle="bold" />

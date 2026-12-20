@@ -52,6 +52,11 @@ sealed class SearchResult {
     // A custom card matched by name; rendered as the full card.
     data class Card(val card: com.supernova.launcher.feed.FeedCard) : SearchResult()
 
+    // k4cher: a result of a fork's own provider (CAMPO's tasks and
+    // readings), keyed by [section]; only the surface that asked for those
+    // providers renders it, with [payload] as what a tap opens.
+    data class Extra(val section: String, val id: String, val title: String, val payload: Any? = null) : SearchResult()
+
     data class Web(val query: String, val provider: WebEngine) : SearchResult()
     data class ProviderChips(val query: String) : SearchResult()
 

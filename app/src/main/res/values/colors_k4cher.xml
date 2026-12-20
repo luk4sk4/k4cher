@@ -39,4 +39,11 @@
          secondary text on it. -->
     <color name="campo_dialog">#36322F</color>
     <color name="campo_ink_secondary">#B3F4EFE8</color>
+    <!-- The drawer's categories, a field of colour each, in turn. -->
+    <color name="campo_category_1">#4D5A64</color>
+    <color name="campo_category_2">#A34A32</color>
+    <color name="campo_category_3">#5E6B57</color>
+    <color name="campo_category_4">#6B5A6E</color>
+    <color name="campo_category_5">#8A7D6B</color>
+    <color name="campo_category_6">#4F6B78</color>
 </resources>

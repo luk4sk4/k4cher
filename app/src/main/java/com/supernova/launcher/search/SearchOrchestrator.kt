@@ -84,7 +84,9 @@ class SearchOrchestrator(
         is SearchResult.App -> 1
         is SearchResult.Card -> 2
         is SearchResult.Folder -> 3
-        is SearchResult.Shortcut -> 4
+        // k4cher: CAMPO's tasks and readings, only in CAMPO's drawer, which
+        // files them under their own labels anyway.
+        is SearchResult.Shortcut, is SearchResult.Extra -> 4
         is SearchResult.Contact -> 5
         is SearchResult.Web -> 6
         is SearchResult.ProviderChips -> 7

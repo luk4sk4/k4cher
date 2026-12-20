@@ -500,7 +500,7 @@ class LauncherActivity :
 
     private fun attachCampo() {
         campo = com.supernova.launcher.k4cher.campo.CampoHome
-            .attach(this, binding.campoStub, viewModel.state, campoHost)
+            .attach(this, binding.campoStub, viewModel.state, campoHost, campoDrawerHost)
         campo?.coverChrome(binding)
     }
 
@@ -524,9 +524,35 @@ class LauncherActivity :
         override fun widgetView(appWidgetId: Int): View? = widgets.cardWidgetView(appWidgetId)
         override fun releaseWidget(appWidgetId: Int) = widgets.releaseWidgetId(appWidgetId)
     }
-    // k4cher CAMPO: a home press or back off a side page goes to INICIO; true
-    // when it had to.
-    private fun campoBackHome(animate: Boolean): Boolean = campo?.pages?.showHome(animate) == true
+    // k4cher CAMPO's drawer: the launcher's apps, groups and menus.
+    private val campoDrawerHost = object : com.supernova.launcher.k4cher.campo.drawer.CampoDrawer.Host {
+        override fun launch(app: LaunchableApp, anchor: View) = launchApp(app, anchor)
+        override fun appMenu(anchor: View, app: LaunchableApp) {
+            drag.activeItemPopup = showDrawerItemMenu(anchor, app)
+        }
+        override fun newCategory() =
+            com.supernova.launcher.ui.settings.groups.NewGroupSheet.show(
+                this@LauncherActivity, viewModel, com.supernova.launcher.data.DrawerGroupType.TAB
+            ) { showDrawerGroupChecklist(it) }
+        override fun visibleApps(): List<LaunchableApp> = viewModel.visibleApps()
+        override fun searchableApps(): List<LaunchableApp> = viewModel.searchableApps()
+        override fun groups(): List<DrawerGroup> = viewModel.drawerGroups()
+        override fun appsIn(group: DrawerGroup): List<LaunchableApp> = viewModel.appsInGroup(group)
+        override fun launchCounts(): Map<String, Int> = viewModel.launchCounts()
+        override fun openWeb(url: String): Boolean = openUri(url)
+    }
+
+    // k4cher CAMPO: a home press or back closes its drawer or panel, or
+    // goes from a side page to INICIO; true when it had to.
+    private fun campoBackHome(animate: Boolean): Boolean {
+        val home = campo ?: return false
+        return home.overlays.closeAll(animate) or home.pages.showHome(animate)
+    }
+
+    private fun campoBack() {
+        val home = campo ?: return
+        if (home.overlays.isOpen) home.overlays.back() else home.pages.showHome(animate = true)
+    }
 
     private class PendingSwipeShortcut(val itemId: String, val down: Boolean, val onPicked: (String?) -> Unit)
     private var pendingSwipeShortcut: PendingSwipeShortcut? = null
@@ -773,7 +799,8 @@ class LauncherActivity :
                 // A query typed in the drawer goes first: the full list
                 // comes back, and the next Back closes the drawer.
                 ::drawer.isInitialized && drawer.isExpanded -> if (!drawer.clearQuery()) drawer.hide()
-                else -> campoBackHome(animate = true)
+                // k4cher: CAMPO's drawer or panel a step back, else INICIO.
+                else -> campoBack()
             }
         }
 
@@ -1211,6 +1238,23 @@ class LauncherActivity :
         if (::drawer.isInitialized) drawer.onPress()
     }
 
+    // Whether something open over the home takes its own touches, out of
+    // reach of the home gestures.
+    private fun overlayOwnsTouches(): Boolean =
+        // isVisible, not isExpanded: the sheet leaves EXPANDED the moment a
+        // closing swipe starts, and the still-observing gesture detector
+        // would read that swipe as the home swipe-down binding.
+        (::drawer.isInitialized && drawer.isVisible && !drawer.isClosing) ||
+            (::search.isInitialized && search.isOpen) ||
+            // k4cher: CAMPO's drawer and panel take their own touches.
+            campo?.overlays?.isOpen == true ||
+            // Edit mode: sheet drags and chip taps must not read as gestures.
+            (::editMode.isInitialized && editMode.isOpen) ||
+            // Desktop previews: its thumbnails take their own taps and
+            // drags; a swipe there pulled the shade or opened the drawer
+            // behind them, and a double tap ran the double-tap action.
+            desktopPreviews.isShowing
+
     override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
         // Ahead of every route below: it has to see each stream's lift.
         if (::binding.isInitialized) pageSwipeGuard.onTouch(ev)
@@ -1231,20 +1275,7 @@ class LauncherActivity :
         // unless the press is on what edit mode puts over the page.
         val framedInEditMode = ::editMode.isInitialized && editMode.isOpen && !editMode.pressOnChrome(ev)
         if (framedInEditMode && widgets.trackResizeDrag(ev, keepOnPress = true)) return true
-        // isVisible, not isExpanded: the sheet leaves EXPANDED the moment a
-        // closing swipe starts, and the still-observing gesture detector
-        // would read that swipe as the home swipe-down binding.
-        if ((::drawer.isInitialized && drawer.isVisible && !drawer.isClosing) ||
-            (::search.isInitialized && search.isOpen) ||
-            // Edit mode: sheet drags and chip taps must not read as gestures.
-            (::editMode.isInitialized && editMode.isOpen) ||
-            // Desktop previews: its thumbnails take their own taps and
-            // drags; a swipe there pulled the shade or opened the drawer
-            // behind them, and a double tap ran the double-tap action.
-            desktopPreviews.isShowing
-        ) {
-            return super.dispatchTouchEvent(ev)
-        }
+        if (overlayOwnsTouches()) return super.dispatchTouchEvent(ev)
         // A drag on a widget resize frame's edge is the frame's alone, as a
         // live drag is the drag layer's: nothing below may read it. On the
         // first page the feed would take a rightward one for its pull, and
@@ -1405,7 +1436,8 @@ class LauncherActivity :
     private fun trackDrawerPull(ev: MotionEvent): Boolean {
         when (ev.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
-                drawerPullArmed = drawerPullAllowed(ev)
+                // k4cher: CAMPO's drawer opens on the swipe instead (openDrawer).
+                drawerPullArmed = campo == null && drawerPullAllowed(ev)
                 if (drawerPullArmed) {
                     drawerPullDownX = ev.x
                     drawerPullDownY = ev.y
@@ -3016,6 +3048,11 @@ class LauncherActivity :
     }
 
     private fun openDrawer(forSearch: Boolean = false) {
+        // k4cher: CAMPO's own drawer stands in for this one while it is on.
+        campo?.let {
+            it.overlays.openDrawer(forSearch)
+            return
+        }
         animateWallpaperZoom(1f)
         drawer.open(forSearch)
     }

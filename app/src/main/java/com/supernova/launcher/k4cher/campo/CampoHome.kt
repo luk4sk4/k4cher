@@ -19,8 +19,10 @@ import com.supernova.launcher.databinding.ActivityLauncherBinding
 import com.supernova.launcher.k4cher.FocusStore
 import com.supernova.launcher.k4cher.Gate
 import com.supernova.launcher.k4cher.campo.calendar.CalendarPage
+import com.supernova.launcher.k4cher.campo.drawer.CampoDrawer
 import com.supernova.launcher.k4cher.campo.reading.HomeReadingLine
 import com.supernova.launcher.k4cher.campo.reading.ReadingsPage
+import com.supernova.launcher.k4cher.campo.tasks.Task
 import com.supernova.launcher.k4cher.campo.tasks.TasksPage
 import com.supernova.launcher.ui.LauncherUiState
 import kotlinx.coroutines.flow.StateFlow
@@ -38,7 +40,8 @@ class CampoHome private constructor(
     private val activity: FragmentActivity,
     val root: View,
     private val state: StateFlow<LauncherUiState>,
-    host: Host
+    host: Host,
+    drawerHost: CampoDrawer.Host
 ) {
     // What CAMPO asks of the launcher.
     interface Host {
@@ -67,6 +70,12 @@ class CampoHome private constructor(
     // In swipe order; INICIO in the middle.
     val pages = CampoPages(root, listOf(calendar.view, tasks.view, home, readings.view, widgets.view))
 
+    // The drawer (and the pull-down panel) over the pages, in the
+    // launcher's root so they cover its overlays too.
+    val overlays = CampoOverlays(
+        CampoDrawer(activity, root.parent as ViewGroup, state, drawerHost, ::openTask)
+    )
+
     init {
         HomeReadingLine(activity, home)
         pages.onSelected = { if (it == CampoPages.READINGS) readings.onShown() }
@@ -93,6 +102,11 @@ class CampoHome private constructor(
                     .collect { (ui, pins) -> renderApps(ui, pins) }
             }
         }
+    }
+
+    private fun openTask(task: Task) {
+        pages.show(CampoPages.TASKS, animate = false)
+        tasks.edit(task)
     }
 
     private fun inflate(layout: Int): View =
@@ -156,10 +170,11 @@ class CampoHome private constructor(
             activity: FragmentActivity,
             stub: ViewStub,
             state: StateFlow<LauncherUiState>,
-            host: Host
+            host: Host,
+            drawerHost: CampoDrawer.Host
         ): CampoHome? {
             if (!CampoStore.get(activity).enabled()) return null
-            return CampoHome(activity, stub.inflate(), state, host)
+            return CampoHome(activity, stub.inflate(), state, host, drawerHost)
         }
     }
 }

@@ -170,6 +170,7 @@ class SearchResultsAdapter(
             is SearchResult.App -> "app/${result.app.userSerial}/${result.app.packageName}/${result.app.className}"
             is SearchResult.Web -> "web"
             is SearchResult.ProviderChips -> "chips"
+            is SearchResult.Extra -> "extra/${result.section}/${result.id}"
         }
     }
 
@@ -324,7 +325,8 @@ class SearchResultsAdapter(
                 is SearchResult.Folder -> (holder as RowHolder).bindFolder(result)
                 is SearchResult.Card -> (holder as CardHolder).bind(result)
                 is SearchResult.Web -> (holder as RowHolder).bindWeb(result)
-                is SearchResult.App, is SearchResult.ProviderChips -> Unit
+                // k4cher: Extra comes only from providers this list never runs.
+                is SearchResult.App, is SearchResult.ProviderChips, is SearchResult.Extra -> Unit
             }
         }
     }

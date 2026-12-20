@@ -60,6 +60,9 @@ internal class TasksPage(private val activity: FragmentActivity, val view: View)
         }
     }
 
+    // A task's edit sheet, for one found in the drawer.
+    fun edit(task: Task) = sheet.open(task)
+
     // The keyboard stays up for the next one; an empty field puts it away.
     private fun addTyped() {
         val title = add.text.toString()

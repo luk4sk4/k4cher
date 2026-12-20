@@ -6,4 +6,6 @@
     <!-- How far a page's content sits in from the screen's sides. -->
     <dimen name="campo_page_inset">12dp</dimen>
     <dimen name="campo_field_pad">22dp</dimen>
+    <!-- How far the drawer's and the panel's content sit in from the sides. -->
+    <dimen name="campo_sheet_inset">26dp</dimen>
 </resources>

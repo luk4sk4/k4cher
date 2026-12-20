@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- k4cher CAMPO: every app, in place of Supernova's drawer while CAMPO is
+     on (campo/drawer/CampoDrawer). A search field that finds apps, tasks,
+     readings and contacts; without a query the categories as fields and
+     every app a to z. Clickable, so a tap on bare background never reaches
+     the home under it; a swipe down from the top of the list closes it. -->
+<com.supernova.launcher.k4cher.campo.CampoSheetFrame xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/campoDrawer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/campo_bg"
+    android:clickable="true"
+    android:focusable="true"
+    android:visibility="gone">
+
+    <LinearLayout
+        android:id="@+id/campoDrawerContent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/campo_sheet_inset"
+        android:paddingEnd="@dimen/campo_sheet_inset">
+
+        <View
+            android:layout_width="44dp"
+            android:layout_height="3dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/campo_handle" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/campo_underline_strong"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingBottom="6dp">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:alpha="0.5"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_campo_search"
+                app:tint="@color/campo_ink" />
+
+            <EditText
+                android:id="@+id/campoDrawerSearch"
+                style="@style/CampoLine"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:background="@null"
+                android:hint="@string/k4cher_drawer_hint"
+                android:imeOptions="actionGo|flagNoExtractUi"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:maxLines="1"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp"
+                android:textColorHint="@color/campo_ink_line"
+                android:textCursorDrawable="@drawable/campo_cursor"
+                android:textSize="24sp" />
+
+            <ImageView
+                android:id="@+id/campoDrawerClear"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:alpha="0.7"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/k4cher_drawer_clear"
+                android:padding="10dp"
+                android:src="@drawable/ic_campo_close"
+                app:tint="@color/campo_ink"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/campoDrawerList"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:overScrollMode="never"
+            android:paddingBottom="24dp" />
+    </LinearLayout>
+</com.supernova.launcher.k4cher.campo.CampoSheetFrame>

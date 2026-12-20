@@ -122,4 +122,25 @@
     <string name="k4cher_gate_read_continue">Sigue con %1$s</string>
     <string name="k4cher_gate_read_page">p. %1$s</string>
     <string name="k4cher_gate_read_poem">o lee un poema (1 min)</string>
+    <!-- El cajón de CAMPO -->
+    <string name="k4cher_drawer_hint">busca en todo…</string>
+    <string name="k4cher_drawer_clear">Borrar la búsqueda</string>
+    <string name="k4cher_drawer_categories">categorías</string>
+    <string name="k4cher_drawer_all">%1$s · a–z</string>
+    <string name="k4cher_drawer_all_name">todas</string>
+    <string name="k4cher_drawer_new_category">+ nueva categoría</string>
+    <string name="k4cher_drawer_category_desc">%1$s, %2$s apps</string>
+    <string name="k4cher_drawer_legend">blanco = libre · tenue = %1$s s · casi invisible = censurada</string>
+    <string name="k4cher_drawer_apps">apps</string>
+    <string name="k4cher_drawer_tasks">tareas</string>
+    <string name="k4cher_drawer_readings">lecturas</string>
+    <string name="k4cher_drawer_contacts">contactos</string>
+    <string name="k4cher_drawer_web">buscar «%1$s» en la web</string>
+    <string name="k4cher_drawer_level_free">libre</string>
+    <string name="k4cher_drawer_level_half">%1$s s</string>
+    <string name="k4cher_drawer_level_censored">censurada</string>
+    <string name="k4cher_drawer_task_done">hecha</string>
+    <string name="k4cher_drawer_kind_pdf">pdf</string>
+    <string name="k4cher_drawer_kind_epub">epub</string>
+    <string name="k4cher_drawer_kind_post">substack</string>
 </resources>
