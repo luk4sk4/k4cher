@@ -116,6 +116,14 @@ class WidgetController(
         widgetHostViews.remove(id)
     }
 
+    // k4cher CAMPO: a widget taken off its widgets page. Its id goes, with
+    // the view cached for it.
+    fun releaseWidgetId(appWidgetId: Int) {
+        appWidgetHost.deleteAppWidgetId(appWidgetId)
+        lastReportedSizes.remove(appWidgetId)
+        cardWidgetViews.remove(appWidgetId)
+    }
+
     // One host view per card widget, reused on every bind. The feed rebinds
     // its cards as it opens and on every media, calendar or contacts change,
     // and a fresh view each time blanked and reloaded the widget, scrolling
@@ -163,6 +171,8 @@ class WidgetController(
         data class Restored(val itemId: String) : Target
         // Replace: the widget stands in for the desktop search bar.
         data object SearchBar : Target
+        // k4cher: CAMPO's widgets page, which keeps its ids in CampoStore.
+        data object Campo : Target
     }
 
     // Kept in the view model: a dark-mode, font-size or language change
@@ -294,7 +304,8 @@ class WidgetController(
     fun adoptRestoredIdsAndSweep() {
         activity.lifecycleScope.launch {
             adoptHostRestoredIds()
-            val referenced = viewModel.persistedWidgetIds() ?: return@launch
+            val referenced = (viewModel.persistedWidgetIds() ?: return@launch) +
+                com.supernova.launcher.k4cher.campo.CampoStore.get(activity).widgetIds()
             appWidgetHost.appWidgetIds
                 .filter {
                     it !in referenced && it != pendingWidget?.widgetId && it !in reboundIds &&
@@ -1049,6 +1060,7 @@ class WidgetController(
                     pending.widgetId, info.provider?.flattenToString().orEmpty()
                 )
             }
+            Target.Campo -> com.supernova.launcher.k4cher.campo.CampoStore.get(activity).addWidget(pending.widgetId)
         }
         reboundIds += pending.widgetId
         pendingWidget = null

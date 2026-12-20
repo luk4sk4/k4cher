@@ -25,17 +25,18 @@ private val Context.campoStore by preferencesDataStore(
     corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() }
 )
 
-// Whether CAMPO stands in for Supernova's home (on unless turned off), and
-// the apps pinned to it. One per process.
+// Whether CAMPO stands in for Supernova's home (on unless turned off), the
+// apps pinned to it, and the widgets on its widgets page (their host ids, in
+// order). One per process.
 class CampoStore private constructor(context: Context) {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val store = context.applicationContext.campoStore
 
-    class Snapshot(val enabled: Boolean, val pins: List<String>?)
+    class Snapshot(val enabled: Boolean, val pins: List<String>?, val widgets: List<Int>)
 
     val snapshot: StateFlow<Snapshot?> = store.data
-        .map { Snapshot(it[ENABLED] ?: true, CampoPins.decode(it[PINS])) }
+        .map { Snapshot(it[ENABLED] ?: true, CampoPins.decode(it[PINS]), decodeWidgets(it[WIDGETS])) }
         .stateIn(scope, SharingStarted.Eagerly, null)
 
     // Read once at the launcher's start, before its first frame: a small
@@ -57,7 +58,21 @@ class CampoStore private constructor(context: Context) {
         return applied
     }
 
+    // As stored, for the launcher's sweep of unused widget ids.
+    suspend fun widgetIds(): List<Int> = decodeWidgets(store.data.first()[WIDGETS])
+
+    fun addWidget(appWidgetId: Int) = editWidgets { (it - appWidgetId) + appWidgetId }
+
+    fun removeWidget(appWidgetId: Int) = editWidgets { it - appWidgetId }
+
+    private fun editWidgets(change: (List<Int>) -> List<Int>) {
+        scope.launch {
+            store.edit { it[WIDGETS] = change(decodeWidgets(it[WIDGETS])).joinToString(",") }
+        }
+    }
+
     companion object {
+        private val WIDGETS: Preferences.Key<String> = stringPreferencesKey("widgets")
         private val ENABLED: Preferences.Key<Boolean> = booleanPreferencesKey("enabled")
         private val PINS: Preferences.Key<String> = stringPreferencesKey("pins")
 
@@ -65,6 +80,9 @@ class CampoStore private constructor(context: Context) {
         @android.annotation.SuppressLint("StaticFieldLeak")
         @Volatile
         private var instance: CampoStore? = null
+
+        private fun decodeWidgets(raw: String?): List<Int> =
+            raw?.split(',')?.mapNotNull { it.trim().toIntOrNull() }.orEmpty()
 
         fun get(context: Context): CampoStore =
             instance ?: synchronized(this) { instance ?: CampoStore(context).also { instance = it } }
