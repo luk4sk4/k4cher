@@ -35,4 +35,8 @@
          progress line. -->
     <color name="campo_poem_field">#2F3B44</color>
     <color name="campo_ink_track">#2EF4EFE8</color>
+    <!-- Dialogs on CAMPO: their plate, a shade above the ground, and the
+         secondary text on it. -->
+    <color name="campo_dialog">#36322F</color>
+    <color name="campo_ink_secondary">#B3F4EFE8</color>
 </resources>

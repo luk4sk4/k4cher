@@ -10,8 +10,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.net.toUri
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.lifecycleScope
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.supernova.launcher.R
+import com.supernova.launcher.k4cher.campo.CampoDialogs
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -42,7 +42,7 @@ internal class ReadingActions(private val activity: FragmentActivity) {
         if (drafts.isEmpty()) return
         val kinds = listOf(ReadingKind.BOOK, ReadingKind.PAPER)
         var chosen = kinds.indexOf(Library.defaultKind(drafts.first().mime))
-        MaterialAlertDialogBuilder(activity)
+        CampoDialogs.builder(activity)
             .setTitle(R.string.k4cher_reading_kind_title)
             .setSingleChoiceItems(
                 arrayOf(
@@ -134,7 +134,7 @@ internal class ReadingActions(private val activity: FragmentActivity) {
 
     private fun rename(item: ReadingItem) {
         val field = ReadingViews.field(activity, item.title, null)
-        MaterialAlertDialogBuilder(activity)
+        CampoDialogs.builder(activity)
             .setTitle(R.string.k4cher_reading_rename)
             .setView(ReadingViews.framed(field))
             .setPositiveButton(R.string.k4cher_reading_save) { _, _ ->
@@ -149,7 +149,7 @@ internal class ReadingActions(private val activity: FragmentActivity) {
     fun followFeed() {
         val hint = activity.getString(R.string.k4cher_reading_feed_hint)
         val field = ReadingViews.field(activity, "", hint, address = true)
-        MaterialAlertDialogBuilder(activity)
+        CampoDialogs.builder(activity)
             .setTitle(R.string.k4cher_reading_feed_title)
             .setView(ReadingViews.framed(field))
             .setPositiveButton(R.string.k4cher_reading_feed_follow) { _, _ -> follow(field.text.toString()) }
