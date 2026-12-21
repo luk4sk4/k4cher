@@ -57,9 +57,13 @@ class CampoPanel internal constructor(
             systemPanel()
         }
         val content = root.findViewById<View>(R.id.campoPanelContent)
+        val scroll = root.findViewById<View>(R.id.campoPanelScroll)
+        // The status bar's height on the scroller, which clips to it: what
+        // scrolls up goes under the bar's edge, not behind its icons.
         ViewCompat.setOnApplyWindowInsetsListener(root) { _, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
-            content.setPadding(content.paddingLeft, bars.top, content.paddingRight, bars.bottom)
+            scroll.setPadding(0, bars.top, 0, 0)
+            content.setPadding(content.paddingLeft, 0, content.paddingRight, bars.bottom)
             insets
         }
         activity.lifecycleScope.launch {
