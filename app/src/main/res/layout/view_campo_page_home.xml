@@ -68,7 +68,7 @@
             android:background="?attr/selectableItemBackground"
             android:ellipsize="end"
             android:fontFamily="serif"
-            android:maxLines="1"
+            android:maxLines="2"
             android:textColor="@color/campo_ink"
             android:textSize="16sp"
             android:visibility="gone"
