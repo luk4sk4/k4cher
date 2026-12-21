@@ -45,6 +45,7 @@ class GuardService(private val service: AccessibilityService) {
     init {
         // A grey left on by a process that died is given back first.
         gray.release()
+        GuardSetup.returnAfterSwitchOn(service)
     }
 
     fun onEvent(event: AccessibilityEvent) {
