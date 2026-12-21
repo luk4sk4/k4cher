@@ -225,6 +225,8 @@
     <string name="k4cher_lock_hint">swipe up to unlock</string>
     <string name="k4cher_lock_entry_on">CAMPO lock screen · on</string>
     <string name="k4cher_lock_entry_off">CAMPO lock screen · off</string>
+    <string name="k4cher_lock_entry_no_access">CAMPO lock screen · on, without notifications: tap to allow them</string>
+    <string name="k4cher_lock_notification_access">The CAMPO lock screen shows the apps with notifications waiting, as icons only. For that, k4cher needs notification access.</string>
     <!-- The system-wide guard (k4cher/guard): sessions, rests, focus, schedules -->
     <string name="k4cher_duration_h">%1$d h</string>
     <string name="k4cher_guard_session_label">this time</string>

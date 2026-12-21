@@ -10,7 +10,7 @@ import com.supernova.launcher.k4cher.GateActivity
 // the device.
 object CampoPins {
 
-    const val MAX = 10
+    const val MAX = 12
 
     fun encode(keys: List<String>): String = keys.joinToString(SEPARATOR)
 

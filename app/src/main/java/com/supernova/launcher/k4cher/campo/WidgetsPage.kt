@@ -47,21 +47,37 @@ internal class WidgetsPage(
         )
     }
 
+    // Whether the lock screen is switched on, as last read.
+    private var lockOn = false
+
     init {
         FieldDrawable.paint(view.findViewById(R.id.campoWidgetsField), R.color.campo_page_widgets)
         view.findViewById<View>(R.id.campoWidgetsAdd).setOnClickListener { host.addWidget() }
         val centralita = view.findViewById<TextView>(R.id.campoWidgetsCentralita)
         centralita.setOnClickListener { CentralitaActivity.open(activity) }
         val guard = view.findViewById<TextView>(R.id.campoWidgetsGuard)
+        val lock = view.findViewById<TextView>(R.id.campoWidgetsLock)
         guard.setOnClickListener { com.supernova.launcher.k4cher.guard.FocusActivity.open(activity) }
         // Switched on or off in the system's settings: read on every return.
         activity.lifecycle.addObserver(
             androidx.lifecycle.LifecycleEventObserver { _, event ->
-                if (event == Lifecycle.Event.ON_RESUME) guard.setText(guardEntry())
+                if (event == Lifecycle.Event.ON_RESUME) {
+                    guard.setText(guardEntry())
+                    lock.setText(lockEntry())
+                }
             }
         )
-        val lock = view.findViewById<TextView>(R.id.campoWidgetsLock)
-        lock.setOnClickListener { store.setLockScreen(store.snapshot.value?.lockScreen != true) }
+        lock.setOnClickListener {
+            val on = store.snapshot.value?.lockScreen != true
+            store.setLockScreen(on)
+            // Its notification marks need notification access: ask while
+            // switching it on, not silently show none.
+            if (on) {
+                com.supernova.launcher.ui.PermissionPrompts.explainNotificationAccess(
+                    activity, R.string.k4cher_lock_notification_access
+                )
+            }
+        }
         activity.lifecycleScope.launch {
             activity.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {
@@ -70,12 +86,21 @@ internal class WidgetsPage(
                 }
                 launch {
                     store.snapshot.filterNotNull().map { it.lockScreen }.distinctUntilChanged().collect {
-                        lock.setText(if (it) R.string.k4cher_lock_entry_on else R.string.k4cher_lock_entry_off)
+                        lockOn = it
+                        lock.setText(lockEntry())
                     }
                 }
                 store.snapshot.filterNotNull().map { it.widgets }.distinctUntilChanged().collect(::render)
             }
         }
+    }
+
+    // On but without notification access: say so, the marks stay empty.
+    private fun lockEntry(): Int = when {
+        !lockOn -> R.string.k4cher_lock_entry_off
+        com.supernova.launcher.notification.SupernovaNotificationListener.isEnabled(activity) ->
+            R.string.k4cher_lock_entry_on
+        else -> R.string.k4cher_lock_entry_no_access
     }
 
     private fun guardEntry(): Int = when {

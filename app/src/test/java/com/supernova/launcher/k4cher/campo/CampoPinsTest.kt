@@ -30,8 +30,8 @@ class CampoPinsTest {
     }
 
     @Test
-    fun `defaults stop at ten and drop repeats`() {
-        val items = (0 until 12).map { app("p$it", x = it) } + dock("p0", rank = 0)
+    fun `defaults stop at the limit and drop repeats`() {
+        val items = (0 until CampoPins.MAX + 2).map { app("p$it", x = it) } + dock("p0", rank = 0)
         val pins = CampoPins.defaults(items)
         assertEquals(CampoPins.MAX, pins.size)
         assertEquals(pins.distinct(), pins)
@@ -39,13 +39,13 @@ class CampoPinsTest {
 
     @Test
     fun `pin adds at the end until full`() {
-        val nine = (0 until 9).map { "k$it" }
-        val ten = CampoPins.pin(nine, "new")
-        assertEquals("new", ten?.last())
-        assertNull(CampoPins.pin(ten.orEmpty(), "more"))
+        val almost = (0 until CampoPins.MAX - 1).map { "k$it" }
+        val full = CampoPins.pin(almost, "new")
+        assertEquals("new", full?.last())
+        assertNull(CampoPins.pin(full.orEmpty(), "more"))
         // Pinning one already there changes nothing, even when full.
-        assertEquals(ten, CampoPins.pin(ten.orEmpty(), "k0"))
-        assertEquals(nine, CampoPins.unpin(ten.orEmpty(), "new"))
+        assertEquals(full, CampoPins.pin(full.orEmpty(), "k0"))
+        assertEquals(almost, CampoPins.unpin(full.orEmpty(), "new"))
     }
 
     @Test
