@@ -19,6 +19,13 @@ k4cher is a fork of [Supernova Launcher](https://github.com/tanujnotes/Supernova
     <td align="center"><img src="docs/screenshots/bloqueo.png" width="200" alt="Lock screen"><br><sub>lock screen</sub></td>
     <td align="center"><img src="docs/screenshots/lector.png" width="200" alt="Reader"><br><sub>reader</sub></td>
   </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/foco.png" width="200" alt="Focus settings"><br><sub>foco</sub></td>
+    <td align="center"><img src="docs/screenshots/foco-tarjeta.png" width="200" alt="An app outside the focus"><br><sub>an app outside the focus</sub></td>
+    <td align="center"><img src="docs/screenshots/fin-de-sesion.png" width="200" alt="End of a session"><br><sub>end of a session</sub></td>
+    <td align="center"><img src="docs/screenshots/uso.png" width="200" alt="Phone use"><br><sub>uso</sub></td>
+    <td align="center"><img src="docs/screenshots/entregas.png" width="200" alt="Notification deliveries"><br><sub>deliveries</sub></td>
+  </tr>
 </table>
 
 ### Why
@@ -40,11 +47,12 @@ Censored apps look dimmed on the home screen and in the drawer. Opening one show
 With k4cher's accessibility service on, the wait screen stands in front of a censored or half app **however it is opened**: from a notification, from recents, from a link in another app. The service only reads which app comes to the front (the window-change event's package, as [Defang](https://github.com/Scandiking/Defang) does); it never reads the screen.
 
 * **Sessions**: passing the wait screen asks how long this time (5, 15 or 30 min). A small timer sits in a corner while you are in the app; switching away and back inside the session doesn't ask again.
-* **End card**: when the time is up, *se acabó* with how long you have spent there today. *Salir* goes home; *alargar* adds 5 minutes once a day per app, after a 30-second wait and a written reason.
+* **End card**: when the time is up, *se acabó* with how long you have spent there today and the rest that follows. *alargar 5 min* sits under those lines and works once a day per app, after a written reason and a 30-second wait; below, your reading or a poem is offered instead, and *Salir* goes home.
 * **Rest**: after a session the app rests for a while (10 min by default); the wait screen shows the minutes left instead of a countdown.
-* **Focus** (after BlockIt): pick how long and the *maleta*, the apps you take along (your free apps to start with). Everything else shows a calm card until the focus ends. A *paracaídas* ends it early; you get a few a day (2 by default).
+* **Focus** (after BlockIt): pick how long and the *maleta*, the apps you take along. Any other app shows a calm card instead: until when (*16:25 · fin del foco*), why (*YouTube no va en la maleta*), *usar un paracaídas* to end the focus early (a few a day, 2 by default), your reading in its place, and *Salir*.
 * **Schedules**: blocks that come back on their own, such as *noche 23:00–07:00* on the days you tick. They let only the free apps through, and a paracaídas lifts tonight's.
 * **Never trapped**: the phone, the emergency dialer, the default SMS app, Settings and k4cher itself always open, in focus too.
+* **Never silently off**: a failure inside the guard is logged and the service keeps running. If Android still stops the service (it can, when the app's process dies, and then it stays off until switched off and on), INICIO says *bloqueo parado · reactivar* and foco explains how to turn it back on.
 
 **Turning it on**: widgets page › *bloqueo en todo el móvil* (or INICIO › *foco*, or long-press k4cher › *Foco*) › *activar en accesibilidad* › k4cher › on. On Android 13+, if the switch is greyed out ("restricted setting"): Settings › Apps › k4cher › ⋮ › *Allow restricted settings*, then turn it on again. Then tap *no optimizar k4cher* so the phone doesn't stop the service.
 
@@ -52,7 +60,7 @@ With k4cher's accessibility service on, the wait screen stands in front of a cen
 
 All three are set up from the widgets page, each in its own sheet, and all three are off until you turn them on.
 
-* **Notification deliveries**: notifications from censored apps wait and arrive together at fixed times (12:00 and 18:00 to start with; add, change or remove times in the sheet). Calls, alarms, reminders, events, navigation, ongoing notifications, k4cher's own and the system's always come through at once. The sheet shows how many are held, the next delivery and which apps they come from, never their content; INICIO shows *N retenidas · 18:00* only while something is held. Turning it on: widgets › *entregas de notificaciones* › *retener · sí*. It needs notification access (the sheet takes you there if it is missing).
+* **Notification deliveries**: notifications from censored apps wait and arrive together at fixed times (12:00 and 18:00 to start with; add, change or remove times in the sheet). Calls, alarms, reminders, events, navigation, ongoing notifications, k4cher's own and the system's always come through at once. The sheet shows how many are held, the next delivery and which apps they come from, never their content; INICIO shows *N retenidas · 18:00* only while something is held. Turning it on: widgets › *entregas de notificaciones* › *retenerlas · sí*; turning it off lets everything held through at once. It needs notification access (the sheet takes you there if it is missing).
 * **Grey per app**: while a censored app is in front the screen turns black and white, and your colour settings come back exactly as they were when you leave it (also after a crash or a restart). *también en apps de nivel medio* extends it to half apps. It needs the accessibility service and one permission that can only be given from a computer, once:
 
   ```
@@ -72,7 +80,7 @@ All three are set up from the widgets page, each in its own sheet, and all three
 * **lecturas**: your current PDF with its page and progress, Substack posts, a queue of papers, and a poem for the day.
 * **widgets**: Android widgets, plus the Centralita pairing, the lock-screen switch and the way to focus and system-wide blocking.
 * **Drawer**: swipe up. It has categories you build yourself and an A-Z list. The search box looks through everything at once: apps, the *uso* screen, tasks, notes, readings and the web.
-* **Lock screen** (optional, off by default): a CAMPO face shown over the system lock screen. It has the clock, the date and the notifications as **icons only**, with no text. It also gives quick access to your reading or a poem. Swipe up to unlock. Every action goes through the system unlock first, and an app tapped here still passes through the wait screen.
+* **Lock screen** (optional, off by default): a CAMPO face shown over the system lock screen. The clock field sits on top as on INICIO, with the date and the notifications as **icons only**, no text; low down, in reach of the thumb, your reading or a poem. Swipe up to unlock. Every action goes through the system unlock first, and an app tapped here still passes through the wait screen.
 * **Reader**: a built-in PDF reader that remembers your page.
 
 ### Centralita
@@ -110,6 +118,7 @@ k4cher is built on **Supernova Launcher**, an infinitely customizable Android ho
 ### License
 * AGPL-3.0, like Supernova.
 * See [LICENSE](LICENSE).
+* Parts of the system-wide guard (`k4cher/guard/`) and of the notification deliveries (`k4cher/notify/`) follow [Defang](https://github.com/Scandiking/Defang) by Scandiking, licensed GPL-3.0, which can be combined with AGPL-3.0 code: reading the app in front from the window-change event alone, skipping the system bars, keyboards and recents, the settle before a check, going home with `CATEGORY_HOME`, the accessibility settings opened on k4cher's row, the battery-optimisation request, the end-of-session card with its timer and rest, grey per app and notifications held for set times. BlockIt, one sec and ScreenZen are closed apps: only their ideas were taken.
 
 ### Supernova developer
 * X/Twitter [@tanujnotes](https://x.com/tanujnotes)
