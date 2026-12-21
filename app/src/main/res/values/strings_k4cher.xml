@@ -257,6 +257,10 @@
     <string name="k4cher_guard_entry_off">blocking across the phone · off</string>
     <string name="k4cher_guard_setup_entry">blocking across the phone · off → turn on</string>
     <string name="k4cher_guard_setup_why">For the pause to stand in front of an app however it is opened (a notification, recents, a link), for sessions to be timed and for focus mode to hold, k4cher needs its accessibility service. It only learns which app comes to the front; it doesn\'t read the screen.</string>
+    <string name="k4cher_guard_entry_stopped">blocking across the phone · stopped</string>
+    <string name="k4cher_guard_stopped_entry">blocking across the phone · stopped → turn back on</string>
+    <string name="k4cher_guard_setup_stopped">Android stopped k4cher\'s accessibility service (it happens when the app closes abruptly) and won\'t start it again by itself. Switch it off and on again in accessibility.</string>
+    <string name="k4cher_focus_entry_stopped">blocking stopped · turn back on</string>
     <string name="k4cher_guard_setup_open">turn on in accessibility</string>
     <string name="k4cher_guard_setup_restricted">If Android says it\'s a restricted setting: open the app\'s info, tap ⋮ at the top right, choose “Allow restricted settings”, then come back and turn it on.</string>
     <string name="k4cher_guard_setup_app_info">app info</string>

@@ -18,8 +18,9 @@ import java.time.ZonedDateTime
 
 // k4cher CAMPO: INICIO's focus line, in the clock field under the reading
 // one. "en foco hasta las 18:30" (or a schedule's "noche · hasta las 07:00")
-// while a block runs, else a faint "foco · empezar uno". Either way a tap
-// goes to ajustes · foco.
+// while a block runs, else a faint "foco · empezar uno". If the guard is
+// switched on but Android stopped it (GuardHealth), it says so instead,
+// since no block holds then. Either way a tap goes to ajustes · foco.
 class HomeFocusLine(private val activity: ComponentActivity, root: View) {
 
     private val line: TextView = root.findViewById(R.id.campoFocus)
@@ -39,6 +40,11 @@ class HomeFocusLine(private val activity: ComponentActivity, root: View) {
     }
 
     private fun render(state: GuardState) {
+        if (GuardHealth.stopped(activity)) {
+            line.setText(R.string.k4cher_focus_entry_stopped)
+            line.alpha = 1f
+            return
+        }
         val block = GuardPolicy.activeBlocks(state, ZonedDateTime.now()).firstOrNull()
         if (block == null) {
             line.setText(R.string.k4cher_focus_entry_off)

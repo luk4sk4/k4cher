@@ -78,12 +78,11 @@ internal class WidgetsPage(
         }
     }
 
-    private fun guardEntry(): Int =
-        if (com.supernova.launcher.SupernovaAccessibilityService.isEnabled(activity)) {
-            R.string.k4cher_guard_entry_on
-        } else {
-            R.string.k4cher_guard_setup_entry
-        }
+    private fun guardEntry(): Int = when {
+        com.supernova.launcher.k4cher.guard.GuardHealth.stopped(activity) -> R.string.k4cher_guard_stopped_entry
+        com.supernova.launcher.SupernovaAccessibilityService.isEnabled(activity) -> R.string.k4cher_guard_entry_on
+        else -> R.string.k4cher_guard_setup_entry
+    }
 
     private fun entryText(status: CentralitaStore.Status): Int = when (status) {
         CentralitaStore.Status.PAIRED -> R.string.k4cher_centralita_entry_paired

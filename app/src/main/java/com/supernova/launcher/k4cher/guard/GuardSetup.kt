@@ -40,10 +40,20 @@ class GuardSetup(private val context: Context, private val binding: ActivityK4ch
 
     // On every return to the screen: the user may have just switched it on.
     fun render() {
-        val on = SupernovaAccessibilityService.isEnabled(context)
-        val restricted = !on && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+        val stopped = GuardHealth.stopped(context)
+        val on = SupernovaAccessibilityService.isEnabled(context) && !stopped
+        val restricted = !on && !stopped && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
         val battery = !ignoringBattery()
-        binding.focusSetupState.setText(if (on) R.string.k4cher_guard_entry_on else R.string.k4cher_guard_entry_off)
+        binding.focusSetupState.setText(
+            when {
+                stopped -> R.string.k4cher_guard_entry_stopped
+                on -> R.string.k4cher_guard_entry_on
+                else -> R.string.k4cher_guard_entry_off
+            }
+        )
+        binding.focusSetupWhy.setText(
+            if (stopped) R.string.k4cher_guard_setup_stopped else R.string.k4cher_guard_setup_why
+        )
         listOf(binding.focusSetupWhy, binding.focusSetupOpen).forEach { it.visibility = visible(!on) }
         listOf(binding.focusSetupRestricted, binding.focusSetupAppInfo).forEach { it.visibility = visible(restricted) }
         listOf(binding.focusSetupBattery, binding.focusSetupBatteryOpen).forEach { it.visibility = visible(battery) }

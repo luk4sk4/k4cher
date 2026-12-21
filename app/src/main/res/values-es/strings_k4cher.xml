@@ -251,6 +251,10 @@
     <string name="k4cher_guard_entry_off">bloqueo en todo el móvil · desactivado</string>
     <string name="k4cher_guard_setup_entry">bloqueo en todo el móvil · desactivado → activar</string>
     <string name="k4cher_guard_setup_why">Para que la pausa salte también al abrir una app desde una notificación, desde recientes o desde un enlace, para cronometrar las sesiones y para sostener el modo foco, k4cher necesita su servicio de accesibilidad. Solo sabe qué app pasa al frente; no lee la pantalla.</string>
+    <string name="k4cher_guard_entry_stopped">bloqueo en todo el móvil · parado</string>
+    <string name="k4cher_guard_stopped_entry">bloqueo en todo el móvil · parado → reactivar</string>
+    <string name="k4cher_guard_setup_stopped">Android ha parado el servicio de accesibilidad de k4cher (pasa si la app se cierra de golpe) y no lo vuelve a encender solo. Apágalo y vuelve a encenderlo en accesibilidad.</string>
+    <string name="k4cher_focus_entry_stopped">bloqueo parado · reactivar</string>
     <string name="k4cher_guard_setup_open">activar en accesibilidad</string>
     <string name="k4cher_guard_setup_restricted">Si Android dice que es un ajuste restringido: abre la información de la app, toca ⋮ arriba a la derecha, elige «Permitir ajustes restringidos» y vuelve a activarlo.</string>
     <string name="k4cher_guard_setup_app_info">información de la app</string>
