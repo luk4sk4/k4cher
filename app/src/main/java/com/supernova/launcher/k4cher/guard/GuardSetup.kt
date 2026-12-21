@@ -1,0 +1,80 @@
+package com.supernova.launcher.k4cher.guard
+
+import android.annotation.SuppressLint
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.os.PowerManager
+import android.provider.Settings
+import android.view.View
+import com.supernova.launcher.R
+import com.supernova.launcher.SupernovaAccessibilityService
+import com.supernova.launcher.databinding.ActivityK4cherFocusBinding
+
+// k4cher: turning the guard on, after Defang's AccessibilityServiceHelper.
+// The state in one line; while it's off, why it's needed and the way to
+// the accessibility settings, scrolled to k4cher's row where the phone
+// honours it. On Android 13 and later a sideloaded app's service starts
+// greyed out ("restricted setting"): the steps to allow it are shown with
+// a way to the app's info. Last, the battery: some phones stop background
+// services, so k4cher asks once to be left out of battery optimisation.
+class GuardSetup(private val context: Context, private val binding: ActivityK4cherFocusBinding) {
+
+    init {
+        binding.focusSetupOpen.setOnClickListener { openAccessibility(context) }
+        binding.focusSetupAppInfo.setOnClickListener { openAppInfo() }
+        binding.focusSetupBatteryOpen.setOnClickListener { askBattery() }
+    }
+
+    // On every return to the screen: the user may have just switched it on.
+    fun render() {
+        val on = SupernovaAccessibilityService.isEnabled(context)
+        val restricted = !on && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+        val battery = !ignoringBattery()
+        binding.focusSetupState.setText(if (on) R.string.k4cher_guard_entry_on else R.string.k4cher_guard_entry_off)
+        listOf(binding.focusSetupWhy, binding.focusSetupOpen).forEach { it.visibility = visible(!on) }
+        listOf(binding.focusSetupRestricted, binding.focusSetupAppInfo).forEach { it.visibility = visible(restricted) }
+        listOf(binding.focusSetupBattery, binding.focusSetupBatteryOpen).forEach { it.visibility = visible(battery) }
+    }
+
+    private fun visible(shown: Boolean) = if (shown) View.VISIBLE else View.GONE
+
+    private fun ignoringBattery(): Boolean =
+        context.getSystemService(PowerManager::class.java)?.isIgnoringBatteryOptimizations(context.packageName) != false
+
+    private fun openAppInfo() {
+        start(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, ownPackage()))
+    }
+
+    private fun ownPackage(): Uri = Uri.fromParts("package", context.packageName, null)
+
+    // The system's own dialog, asked once and explained above it; Defang
+    // asks the same, as a service that must keep running.
+    @SuppressLint("BatteryLife")
+    private fun askBattery() {
+        val ask = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, ownPackage())
+        if (!start(ask)) start(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
+    }
+
+    private fun start(intent: Intent): Boolean =
+        runCatching { context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess
+
+    companion object {
+        private const val ARGS_KEY = ":settings:fragment_args_key"
+
+        // The accessibility settings, scrolled to and lighting up k4cher's
+        // row: undocumented extras AOSP and most skins honour, ignored
+        // elsewhere.
+        fun openAccessibility(context: Context) {
+            val flat = ComponentName(context, SupernovaAccessibilityService::class.java).flattenToString()
+            val intent = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                .putExtra(ARGS_KEY, flat)
+                .putExtra(":settings:show_fragment_args", Bundle().apply { putString(ARGS_KEY, flat) })
+            runCatching { context.startActivity(intent) }
+        }
+    }
+}

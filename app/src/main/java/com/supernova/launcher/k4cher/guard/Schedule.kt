@@ -57,13 +57,14 @@ data class Schedule(
         ).joinToString("|")
 
         fun decode(raw: String): Schedule? {
-            val parts = raw.split("|").takeIf { it.size == FIELDS && it[0].isNotEmpty() }
-            val start = parts?.get(2)?.toIntOrNull()?.takeIf { it in 0 until MINUTES_PER_DAY }
-            val end = parts?.get(3)?.toIntOrNull()?.takeIf { it in 0 until MINUTES_PER_DAY }
+            val parts = raw.split("|").takeIf { it.size == FIELDS && it.first().isNotEmpty() }
+            val times = parts?.drop(2)?.take(2)?.map { t -> t.toIntOrNull()?.takeIf { it in 0 until MINUTES_PER_DAY } }
+            val start = times?.first()
+            val end = times?.last()
             if (parts == null || start == null || end == null) return null
-            val days = parts[4].split(",").mapNotNull { n -> n.toIntOrNull()?.takeIf { it in 1..DAYS } }
+            val days = parts[parts.size - 2].split(",").mapNotNull { n -> n.toIntOrNull()?.takeIf { it in 1..DAYS } }
                 .mapTo(mutableSetOf()) { DayOfWeek.of(it) }
-            return Schedule(parts[0], parts[1], start, end, days, parts[5] == "1")
+            return Schedule(parts.first(), parts[1], start, end, days, parts.last() == "1")
         }
 
         private const val FIELDS = 6

@@ -6,19 +6,28 @@ import android.view.accessibility.AccessibilityEvent
 // Optional service: the only way for a third-party launcher to lock the
 // screen on API 28+ without Device Admin. Nothing else depends on it, and
 // gestures bound to lock fall back to prompting the user to enable it.
+// k4cher: it also carries the system-wide guard (k4cher/guard), told of
+// each window-state change.
 class SupernovaAccessibilityService : AccessibilityService() {
+
+    private var guard: com.supernova.launcher.k4cher.guard.GuardService? = null
 
     override fun onServiceConnected() {
         super.onServiceConnected()
         instance = this
+        guard = com.supernova.launcher.k4cher.guard.GuardService(this)
     }
 
     override fun onDestroy() {
         if (instance === this) instance = null
+        guard?.stop()
+        guard = null
         super.onDestroy()
     }
 
-    override fun onAccessibilityEvent(event: AccessibilityEvent?) = Unit
+    override fun onAccessibilityEvent(event: AccessibilityEvent?) {
+        if (event != null) guard?.onEvent(event)
+    }
 
     override fun onInterrupt() = Unit
 
@@ -37,6 +46,9 @@ class SupernovaAccessibilityService : AccessibilityService() {
                 android.content.ComponentName.unflattenFromString(it)?.packageName == context.packageName
             }
         }
+
+        // k4cher: connected right now, not only switched on.
+        fun isRunning(): Boolean = instance != null
 
         fun lockScreen(): Boolean = perform(GLOBAL_ACTION_LOCK_SCREEN)
 

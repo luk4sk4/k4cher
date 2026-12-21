@@ -133,8 +133,43 @@
         android:maxLines="1"
         android:textColor="@color/campo_ink"
         android:textColorHint="@color/campo_ink_line"
+        android:textCursorDrawable="@drawable/campo_cursor"
         android:textSize="18sp"
         android:textStyle="italic" />
+
+    <!-- With the guard on (k4cher/guard): how long this time, as words to
+         pick; GateSession fills and shows it. -->
+    <LinearLayout
+        android:id="@+id/gateSession"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="22dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="22dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <TextView
+            style="@style/CampoLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="4dp"
+            android:text="@string/k4cher_guard_session_label" />
+
+        <HorizontalScrollView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/gateSessionChoices"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+    </LinearLayout>
 
     <Space
         android:layout_width="0dp"

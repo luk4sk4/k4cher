@@ -1,13 +1,18 @@
 package com.supernova.launcher.k4cher
 
 import android.content.Context
-import android.content.Intent
 import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.supernova.launcher.R
 import com.supernova.launcher.data.LabelOrder
 import com.supernova.launcher.data.LaunchableApp
+import com.supernova.launcher.k4cher.guard.Essentials
+import com.supernova.launcher.k4cher.guard.GateIntents
+import com.supernova.launcher.k4cher.guard.GuardPolicy
+import com.supernova.launcher.k4cher.guard.GuardStore
+import com.supernova.launcher.k4cher.guard.Verdict
+import java.time.ZonedDateTime
 
 // k4cher's hook into the launcher: every app and shortcut launch asks
 // intercept() first. A FREE app goes straight through; any other shows the
@@ -43,10 +48,10 @@ class Gate(
         val chosen = res.data?.getStringExtra(GateActivity.EXTRA_CHOSEN)
         if (chosen == null) {
             // A launcher recreated while the gate was up (a rotation, a theme
-            // switch) lost the held launch: open the app itself instead.
+            // switch) lost the held launch: open the app itself instead. The
+            // gate counted the open (GateSession.pass).
             val pkg = pending?.packageName ?: res.data?.getStringExtra(GateActivity.EXTRA_PACKAGE)
                 ?: return@registerForActivityResult
-            store.recordOpen(pkg)
             pending?.launch?.invoke() ?: apps().firstOrNull { it.packageName == pkg }?.let(launchFree)
         } else {
             apps().firstOrNull { keyOf(it) == chosen }?.let(launchFree)
@@ -56,10 +61,23 @@ class Gate(
     fun levelOf(packageName: String): CensorLevel = store.levelOf(packageName)
 
     // True when the gate took the launch over; the caller then does nothing.
+    // The guard's verdict first (k4cher/guard): an app inside its session
+    // opens, one resting meets the gate without a way in, and a focus or a
+    // schedule shows its card instead.
     fun intercept(packageName: String, label: String, launch: () -> Unit): Boolean {
-        val level = store.levelOf(packageName)
-        if (level == CensorLevel.FREE) return false
-        val opens = store.opensToday(packageName)
+        val verdict = GuardPolicy.decide(
+            packageName, store.levelOf(packageName), Essentials.get(activity).isEssential(packageName),
+            GuardStore.get(activity).current(), ZonedDateTime.now()
+        )
+        when (verdict) {
+            Verdict.Allow -> Unit
+            is Verdict.Blocked -> activity.startActivity(GateIntents.card(activity, packageName, end = false))
+            else -> showGate(packageName, label, (verdict as? Verdict.Cooldown)?.untilMs, launch)
+        }
+        return verdict != Verdict.Allow
+    }
+
+    private fun showGate(packageName: String, label: String, restUntilMs: Long?, launch: () -> Unit) {
         val target = apps().firstOrNull { it.packageName == packageName }
         val free = LabelOrder.sorted(
             // k4cher's own entries (Settings) are never gated, but no way out either.
@@ -71,17 +89,11 @@ class Gate(
         ) { it.label }
         held = Held(packageName, launch)
         result.launch(
-            Intent(activity, GateActivity::class.java)
-                .putExtra(GateActivity.EXTRA_PACKAGE, packageName)
-                .putExtra(GateActivity.EXTRA_TARGET, target?.let(::keyOf))
-                .putExtra(GateActivity.EXTRA_LABEL, target?.label ?: label)
-                .putExtra(GateActivity.EXTRA_LEVEL, level.name)
-                .putExtra(GateActivity.EXTRA_WAIT, GatePolicy.waitSeconds(level, opens))
-                .putExtra(GateActivity.EXTRA_OPENS_TODAY, opens)
-                .putStringArrayListExtra(GateActivity.EXTRA_FREE_KEYS, ArrayList(free.map(::keyOf)))
-                .putStringArrayListExtra(GateActivity.EXTRA_FREE_LABELS, ArrayList(free.map { it.label }))
+            GateIntents.gate(
+                activity, packageName, target?.label ?: label,
+                free.map { GateIntents.FreeApp(keyOf(it), it.label) }, restUntilMs
+            )
         )
-        return true
     }
 
     // "Censorship: Censored" in an app's menu; the dialog picks the level.

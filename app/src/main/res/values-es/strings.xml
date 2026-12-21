@@ -163,7 +163,7 @@
         <item quantity="other">%d accesos directos</item>
     </plurals>
     <string name="gestures">Gestos</string>
-    <string name="accessibility_description">Permite que Supernova bloquee la pantalla y abra las aplicaciones recientes y los ajustes rápidos con tus gestos. No lee la pantalla ni recopila datos. Es opcional.</string>
+    <string name="accessibility_description">Permite que k4cher ponga su pausa delante de las apps que vigilas se abran desde donde se abran (una notificación, recientes, un enlace), cronometre sus sesiones y mantenga el modo foco. Solo sabe qué app pasa al frente: no lee la pantalla ni recopila datos. También deja que tus gestos bloqueen la pantalla y abran recientes y los ajustes rápidos.</string>
     <string name="hidden_apps">Apps ocultas</string>
     <string name="drawer_groups">Grupos del cajón</string>
     <string name="drawer_style">Estilo del cajón</string>

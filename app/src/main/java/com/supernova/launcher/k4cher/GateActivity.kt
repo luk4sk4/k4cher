@@ -1,6 +1,5 @@
 package com.supernova.launcher.k4cher
 
-import android.content.Intent
 import android.graphics.Paint
 import android.graphics.Typeface
 import android.os.Bundle
@@ -37,6 +36,7 @@ class GateActivity : ComponentActivity() {
     private var breathingIn = true
     private var wait = 0
     private lateinit var fields: com.supernova.launcher.k4cher.campo.GateFields
+    private lateinit var session: com.supernova.launcher.k4cher.guard.GateSession
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -51,7 +51,9 @@ class GateActivity : ComponentActivity() {
         val opens = intent.getIntExtra(EXTRA_OPENS_TODAY, 0)
         level = CensorLevel.entries.firstOrNull { it.name == intent.getStringExtra(EXTRA_LEVEL) }
             ?: CensorLevel.CENSORED
-        remaining = savedInstanceState?.getInt(STATE_REMAINING) ?: wait
+        session = com.supernova.launcher.k4cher.guard.GateSession(this, binding)
+        // Resting after a session: no countdown and no way in, only the rest left.
+        remaining = if (session.resting) 0 else savedInstanceState?.getInt(STATE_REMAINING) ?: wait
 
         binding.gateTitle.text = label
         binding.gateField.contentDescription = getString(R.string.k4cher_gate_title, label)
@@ -67,7 +69,7 @@ class GateActivity : ComponentActivity() {
         binding.gateReason.doAfterTextChanged { renderButton() }
 
         binding.gateOpen.setOnClickListener { openTarget() }
-        binding.gateNotNow.setOnClickListener { finish() }
+        binding.gateNotNow.setOnClickListener { session.refuse() }
 
         // Reading first, above the free apps; it closes the gate on its own.
         com.supernova.launcher.k4cher.campo.reading.GateReading(this, binding.root)
@@ -143,6 +145,11 @@ class GateActivity : ComponentActivity() {
         level != CensorLevel.CENSORED || binding.gateReason.text.toString().trim().length >= MIN_REASON
 
     private fun renderButton() {
+        if (session.resting) {
+            session.showRest()
+            fields.showWait(0, 0)
+            return
+        }
         binding.gateCount.text = com.supernova.launcher.AppFormat.number(this, remaining)
         binding.gateCount.visibility = if (remaining > 0) View.VISIBLE else View.INVISIBLE
         binding.gateOpen.text = if (remaining > 0) {
@@ -169,8 +176,7 @@ class GateActivity : ComponentActivity() {
             Toast.makeText(this, R.string.k4cher_gate_reason_needed, Toast.LENGTH_SHORT).show()
             return
         }
-        setResult(RESULT_OK, Intent().putExtra(EXTRA_PACKAGE, intent.getStringExtra(EXTRA_PACKAGE)))
-        finish()
+        session.pass()
     }
 
     // Four seconds in, four out, for as long as the screen is up: the core
@@ -210,10 +216,7 @@ class GateActivity : ComponentActivity() {
             binding.gateFreeApps.addView(
                 freeText(labels.getOrNull(i).orEmpty()).apply {
                     setBackgroundResource(R.drawable.campo_row_press)
-                    setOnClickListener {
-                        setResult(RESULT_OK, Intent().putExtra(EXTRA_CHOSEN, key))
-                        finish()
-                    }
+                    setOnClickListener { session.choose(key) }
                 }
             )
         }
@@ -221,7 +224,6 @@ class GateActivity : ComponentActivity() {
 
     companion object {
         const val EXTRA_PACKAGE = "k4cher.package"
-        const val EXTRA_TARGET = "k4cher.target"
         const val EXTRA_LABEL = "k4cher.label"
         const val EXTRA_LEVEL = "k4cher.level"
         const val EXTRA_WAIT = "k4cher.wait"

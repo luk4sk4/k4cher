@@ -39,6 +39,10 @@
          posts one notification from Supernova itself; asked for from that
          row. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- k4cher: asks, once and explained (ajustes · foco), to be left out
+         of battery optimisation so the guard's service isn't stopped, as
+         Defang does. -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
     <!-- Feed page (Phase 7). Runtime-gated and requested contextually (feed
          settings rows, in-card grant buttons) - never at startup.
          READ_CALENDAR backs the upcoming-events card. -->
@@ -198,13 +202,32 @@
         </activity>
 
         <!-- k4cher: the pause in front of a censored app. Out of recents, so
-             it can't be parked there and come back to later. -->
+             it can't be parked there and come back to later. Put up over an
+             app by the guard (k4cher/guard), it starts a task of its own,
+             shared with the guard's cards, so finishing it shows the app. -->
         <activity
             android:name=".k4cher.GateActivity"
             android:excludeFromRecents="true"
             android:exported="false"
+            android:taskAffinity="${applicationId}.guard"
             android:theme="@style/Theme.Supernova"
             android:windowSoftInputMode="adjustResize" />
+        <!-- k4cher: the guard's card over an app (a focus, a schedule, the
+             end of a session), in the gate's task. -->
+        <activity
+            android:name=".k4cher.guard.GuardActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity="${applicationId}.guard"
+            android:theme="@style/Theme.Supernova"
+            android:windowSoftInputMode="adjustResize" />
+        <!-- k4cher: ajustes · foco. Its own task, as the Centralita's. -->
+        <activity
+            android:name=".k4cher.guard.FocusActivity"
+            android:exported="false"
+            android:label="@string/k4cher_focus_shortcut"
+            android:taskAffinity="${applicationId}.focus"
+            android:theme="@style/Theme.Supernova" />
 
         <!-- k4cher CAMPO lecturas: the PDF reader, a post, the poem of the
              day. A task of their own, so home leaves them where they were

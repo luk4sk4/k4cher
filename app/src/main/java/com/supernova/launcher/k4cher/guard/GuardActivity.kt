@@ -1,0 +1,158 @@
+package com.supernova.launcher.k4cher.guard
+
+import android.os.Bundle
+import android.view.View
+import androidx.activity.ComponentActivity
+import androidx.activity.OnBackPressedCallback
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import com.supernova.launcher.AppFormat
+import com.supernova.launcher.R
+import com.supernova.launcher.databinding.ActivityK4cherGuardBinding
+import com.supernova.launcher.k4cher.FocusStore
+import com.supernova.launcher.k4cher.campo.CampoDialogs
+import com.supernova.launcher.k4cher.campo.FieldDrawable
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import java.time.ZonedDateTime
+
+// k4cher: the guard's card over an app the accessibility service caught.
+// During a focus or a schedule (BlockIt's lockout): until when, and a
+// paracaídas to get out early, from the day's stock. At a session's end
+// (Defang's end card): how long today, "salir", and "alargar" once a day.
+// Leaving, by the word or by back, always goes home; the app stays under.
+class GuardActivity : ComponentActivity() {
+
+    private lateinit var binding: ActivityK4cherGuardBinding
+    private val store by lazy { GuardStore.get(this) }
+    private val appPackage by lazy { intent.getStringExtra(EXTRA_PACKAGE).orEmpty() }
+    private val label by lazy { GateIntents.label(this, appPackage) }
+    private val end by lazy { intent.getBooleanExtra(EXTRA_END, false) }
+    private var extension: GuardExtension? = null
+    private var painted = 0
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        window.setBackgroundDrawableResource(R.color.campo_bg)
+        binding = ActivityK4cherGuardBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        applyInsets()
+        if (end) FieldDrawable.paint(binding.guardField, R.color.campo_gate_censored)
+        binding.guardLeave.setOnClickListener { leave() }
+        onBackPressedDispatcher.addCallback(
+            this,
+            object : OnBackPressedCallback(true) {
+                override fun handleOnBackPressed() = leave()
+            }
+        )
+        if (end) extension = GuardExtension(this, binding, appPackage, label) { finish() }
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch { store.state.collect { render() } }
+                // A focus or stretch also ends by the clock, with nothing stored changing.
+                while (true) {
+                    delay(RECHECK_MS)
+                    render()
+                }
+            }
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        GuardCover.showing = true
+    }
+
+    override fun onStop() {
+        GuardCover.showing = false
+        super.onStop()
+    }
+
+    private fun render() {
+        if (end) {
+            extension?.render()
+            return
+        }
+        val block = blockNow()
+        if (block == null) {
+            // The focus or stretch is over (or a paracaídas was used): the app is free again.
+            finish()
+        } else {
+            renderBlock(block)
+        }
+    }
+
+    private fun blockNow(): Block? {
+        val verdict = GuardPolicy.decide(
+            appPackage, FocusStore.get(this).levelOf(appPackage), false, store.current(), ZonedDateTime.now()
+        )
+        return (verdict as? Verdict.Blocked)?.block
+    }
+
+    private fun renderBlock(block: Block) {
+        // A focus on para hoy's green, a schedule on the calendar's blue.
+        val field = if (block.isFocus) R.color.campo_page_tasks else R.color.campo_page_calendar
+        if (field != painted) FieldDrawable.paint(binding.guardField, field)
+        painted = field
+        val until = AppFormat.time(this, block.untilMs)
+        binding.guardKind.text = if (block.isFocus) getString(R.string.k4cher_guard_focus_kind) else block.name
+        binding.guardUntil.text = until
+        binding.guardHeadline.text = if (block.isFocus) {
+            getString(R.string.k4cher_guard_focus_until, until)
+        } else {
+            getString(R.string.k4cher_guard_schedule_until, until)
+        }
+        binding.guardDetail.text = getString(
+            if (block.isFocus) R.string.k4cher_guard_not_packed else R.string.k4cher_guard_schedule_free, label
+        )
+        val left = store.current().parachutesLeft(GuardStore.today())
+        binding.guardOn.text = if (left > 0) {
+            resources.getQuantityString(R.plurals.k4cher_guard_parachute, left, left)
+        } else {
+            getString(R.string.k4cher_guard_parachute_none)
+        }
+        binding.guardOn.isEnabled = left > 0
+        binding.guardOn.alpha = if (left > 0) 1f else DIMMED
+        binding.guardOn.setOnClickListener { confirmParachute(block, left) }
+    }
+
+    private fun confirmParachute(block: Block, left: Int) {
+        CampoDialogs.builder(this)
+            .setTitle(R.string.k4cher_guard_parachute_title)
+            .setMessage(getString(if (block.isFocus) PARACHUTE_FOCUS else PARACHUTE_SCHEDULE, left - 1))
+            .setPositiveButton(R.string.k4cher_guard_parachute_use) { _, _ ->
+                store.update { GuardPolicy.useParachute(it, block, GuardStore.today()) }
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
+    private fun leave() {
+        if (end) store.update { GuardPolicy.endSession(it, appPackage, System.currentTimeMillis()) }
+        GateIntents.home(this)
+        finish()
+    }
+
+    private fun applyInsets() {
+        val content = binding.guardContent
+        val top = content.paddingTop
+        val bottom = content.paddingBottom
+        ViewCompat.setOnApplyWindowInsetsListener(content) { view: View, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime())
+            view.setPadding(view.paddingLeft, top + bars.top, view.paddingRight, bottom + bars.bottom)
+            insets
+        }
+    }
+
+    companion object {
+        const val EXTRA_PACKAGE = "k4cher.guard.package"
+        const val EXTRA_END = "k4cher.guard.end"
+        private const val DIMMED = 0.45f
+        private val PARACHUTE_FOCUS = R.string.k4cher_guard_parachute_focus
+        private val PARACHUTE_SCHEDULE = R.string.k4cher_guard_parachute_schedule
+        private const val RECHECK_MS = 15_000L
+    }
+}

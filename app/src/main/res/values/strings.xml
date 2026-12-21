@@ -169,7 +169,7 @@
         <item quantity="other">%d shortcuts</item>
     </plurals>
     <string name="gestures">Gestures</string>
-    <string name="accessibility_description">Lets Supernova lock the screen, open Recent apps and open Quick settings from your gestures. It does not read the screen or collect any data. Optional.</string>
+    <string name="accessibility_description">Lets k4cher put its pause in front of the apps you keep in check wherever they are opened from (a notification, recents, a link), time their sessions and hold focus mode. It only learns which app comes to the front: it does not read the screen or collect any data. It also lets gestures lock the screen and open Recent apps and Quick settings.</string>
     <string name="hidden_apps">Hidden apps</string>
     <string name="drawer_groups">Drawer groups</string>
     <string name="drawer_style">Drawer style</string>

@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- k4cher: ajustes · foco. First, whether the guard runs over the whole
+     phone and how to turn it on; then a focus (BlockIt's: how long, the
+     maleta, the paracaídas), the sessions' length and rest, and the
+     schedules. FocusActivity and its parts fill it in; the fields are
+     FieldDrawables set from there. -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/focusScroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/campo_page_inset"
+        android:paddingTop="8dp"
+        android:paddingEnd="@dimen/campo_page_inset"
+        android:paddingBottom="24dp">
+
+        <TextView
+            style="@style/CampoLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/campo_field_pad"
+            android:layout_marginTop="14dp"
+            android:text="@string/k4cher_focus_label" />
+
+        <TextView
+            style="@style/CampoTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/campo_field_pad"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="14dp"
+            android:text="@string/k4cher_focus_title" />
+
+        <!-- Turning the guard on: the state, why, and the way there. -->
+        <LinearLayout
+            android:id="@+id/focusSetup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/campo_field_pad">
+
+            <TextView
+                android:id="@+id/focusSetupState"
+                style="@style/CampoLine"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="21sp"
+                tools:text="bloqueo en todo el móvil · desactivado" />
+
+            <TextView
+                android:id="@+id/focusSetupWhy"
+                style="@style/CampoLine"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:alpha="0.8"
+                android:text="@string/k4cher_guard_setup_why"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/focusSetupOpen"
+                style="@style/CampoButtonLine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:minHeight="40dp"
+                android:gravity="center_vertical"
+                android:text="@string/k4cher_guard_setup_open" />
+
+            <TextView
+                android:id="@+id/focusSetupRestricted"
+                style="@style/CampoLine"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:alpha="0.8"
+                android:text="@string/k4cher_guard_setup_restricted"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/focusSetupAppInfo"
+                style="@style/CampoButtonLine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:minHeight="40dp"
+                android:gravity="center_vertical"
+                android:text="@string/k4cher_guard_setup_app_info" />
+
+            <TextView
+                android:id="@+id/focusSetupBattery"
+                style="@style/CampoLine"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:alpha="0.8"
+                android:text="@string/k4cher_guard_setup_battery_why"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/focusSetupBatteryOpen"
+                style="@style/CampoButtonLine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:minHeight="40dp"
+                android:gravity="center_vertical"
+                android:text="@string/k4cher_guard_setup_battery" />
+        </LinearLayout>
+
+        <!-- A focus: running, or how to start one. -->
+        <LinearLayout
+            android:id="@+id/focusField"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:orientation="vertical"
+            android:padding="@dimen/campo_field_pad">
+
+            <TextView
+                style="@style/CampoLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/k4cher_guard_focus_kind" />
+
+            <TextView
+                android:id="@+id/focusState"
+                style="@style/CampoLine"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textSize="26sp"
+                tools:text="en foco hasta las 18:30" />
+
+            <LinearLayout
+                android:id="@+id/focusStartRows"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/CampoLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="@string/k4cher_focus_length" />
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="-10dp"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:id="@+id/focusLengths"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal" />
+                </HorizontalScrollView>
+
+                <TextView
+                    style="@style/CampoLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/k4cher_focus_maleta" />
+
+                <TextView
+                    android:id="@+id/focusMaleta"
+                    style="@style/CampoLine"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/campo_row_press"
+                    android:minHeight="44dp"
+                    android:gravity="center_vertical"
+                    android:textSize="16sp"
+                    android:textStyle="italic"
+                    tools:text="Maps · Notas · Spotify — elegir" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/focusParachutes"
+                style="@style/CampoLine"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:alpha="0.8"
+                android:textSize="15sp"
+                tools:text="paracaídas hoy: quedan 2" />
+
+            <TextView
+                android:id="@+id/focusAction"
+                style="@style/CampoButtonLine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:layout_marginTop="16dp"
+                android:minHeight="44dp"
+                android:gravity="center_vertical"
+                android:textSize="24sp"
+                tools:text="empezar" />
+        </LinearLayout>
+
+        <!-- The sessions the gate gives, the rest after, and the paracaídas. -->
+        <LinearLayout
+            android:id="@+id/focusSettings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:orientation="vertical"
+            android:padding="@dimen/campo_field_pad">
+
+            <TextView
+                style="@style/CampoLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/k4cher_focus_session_default" />
+
+            <LinearLayout
+                android:id="@+id/focusSessionLengths"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="-10dp"
+                android:orientation="horizontal" />
+
+            <TextView
+                style="@style/CampoLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/k4cher_focus_rest" />
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="-10dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/focusRests"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+
+            <TextView
+                style="@style/CampoLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/k4cher_focus_parachutes_day" />
+
+            <LinearLayout
+                android:id="@+id/focusParachuteCounts"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="-10dp"
+                android:orientation="horizontal" />
+        </LinearLayout>
+
+        <!-- Schedules: one line each, then "+ horario". -->
+        <LinearLayout
+            android:id="@+id/focusSchedules"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:orientation="vertical"
+            android:padding="@dimen/campo_field_pad">
+
+            <TextView
+                style="@style/CampoLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/k4cher_schedule_label" />
+
+            <TextView
+                style="@style/CampoLine"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:alpha="0.8"
+                android:text="@string/k4cher_schedule_why"
+                android:textSize="15sp" />
+
+            <LinearLayout
+                android:id="@+id/focusScheduleList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/focusScheduleAdd"
+                style="@style/CampoLine"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:alpha="0.6"
+                android:background="@drawable/campo_dashed"
+                android:gravity="center"
+                android:padding="14dp"
+                android:text="@string/k4cher_schedule_add" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Global actions only (lock, recents, quick settings): no events, no
-     window content, no gestures. -->
+<!-- Global actions (lock, recents, quick settings), and for k4cher's guard
+     the window-state changes only: which app came to the front, read from
+     the event's package. No window content, no gestures, no key events. -->
 <accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    android:accessibilityEventTypes="typeWindowStateChanged"
     android:accessibilityFeedbackType="feedbackGeneric"
     android:canPerformGestures="false"
     android:canRetrieveWindowContent="false"
     android:isAccessibilityTool="false"
+    android:notificationTimeout="100"
     android:description="@string/accessibility_description"
     tools:ignore="UnusedAttribute" />

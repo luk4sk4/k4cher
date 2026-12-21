@@ -9,8 +9,13 @@ object Foreground {
 
     enum class Kind { IGNORE, NONE, APP }
 
-    // Windows of the system UI that come and go over the app in front.
-    val TRANSIENT = setOf("com.android.systemui", "android")
+    // Windows of the system that come and go over the app in front: the
+    // shade, the resolver, and the permission dialogs an app asks for as it
+    // starts (they would otherwise stand in for the app itself).
+    val TRANSIENT = setOf(
+        "com.android.systemui", "android", "com.android.permissioncontroller",
+        "com.google.android.permissioncontroller"
+    )
 
     fun classify(
         packageName: String,
