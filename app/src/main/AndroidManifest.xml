@@ -227,6 +227,19 @@
             android:label="@string/k4cher_reading_task"
             android:taskAffinity="${applicationId}.reading"
             android:theme="@style/Theme.Supernova" />
+        <!-- k4cher CAMPO: the lock screen, over the system's keyguard
+             (campo/lock). Put up as the screen goes off; one of it, out of
+             recents, in a task of its own so finishing it shows whatever
+             was in front. -->
+        <activity
+            android:name=".k4cher.campo.lock.LockActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleInstance"
+            android:showWhenLocked="true"
+            android:taskAffinity="${applicationId}.lock"
+            android:theme="@style/Theme.Campo.Lock"
+            android:turnScreenOn="false" />
         <!-- k4cher CAMPO: ajustes · centralita, pairing and sync with the
              user's Centralita. Its own task, as the readers have. -->
         <activity

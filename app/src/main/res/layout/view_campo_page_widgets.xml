@@ -2,7 +2,7 @@
 <!-- k4cher CAMPO: widgets ("aparatos"), two pages right of INICIO. The
      user's widgets one under another, each in a muted frame and drawn
      desaturated so they don't shout, then a dashed field to add one, and
-     the way to the Centralita's screen.
+     the way to the Centralita's screen and the lock screen's switch.
      WidgetsPage fills the list. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -70,6 +70,22 @@
                 android:paddingTop="8dp"
                 android:paddingBottom="8dp"
                 android:text="@string/k4cher_centralita_entry_unpaired"
+                android:textSize="16sp"
+                android:textStyle="italic" />
+
+            <!-- CAMPO's lock screen, on or off (campo/lock). -->
+            <TextView
+                android:id="@+id/campoWidgetsLock"
+                style="@style/CampoLine"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:alpha="0.8"
+                android:background="@drawable/campo_row_press"
+                android:gravity="center_vertical"
+                android:minHeight="48dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:text="@string/k4cher_lock_entry_off"
                 android:textSize="16sp"
                 android:textStyle="italic" />
         </LinearLayout>

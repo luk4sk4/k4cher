@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- k4cher CAMPO: the lock screen (campo/lock/LockActivity). The clock
+     field, warm as INICIO's, with the marks of the apps that have
+     notifications under the date; low down the reading field, "sigue con"
+     and the poem; last the hint to swipe up. Clickable so no tap goes
+     through it. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/lockContent"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clickable="true"
+    android:focusable="false"
+    android:orientation="vertical"
+    android:paddingStart="12dp"
+    android:paddingTop="20dp"
+    android:paddingEnd="12dp"
+    android:paddingBottom="16dp">
+
+    <LinearLayout
+        android:id="@+id/lockClockField"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="bottom"
+        android:orientation="vertical"
+        android:paddingStart="26dp"
+        android:paddingTop="24dp"
+        android:paddingEnd="26dp"
+        android:paddingBottom="30dp">
+
+        <TextClock
+            android:id="@+id/lockClock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="serif"
+            android:format12Hour="h:mm"
+            android:format24Hour="HH:mm"
+            android:includeFontPadding="false"
+            android:textColor="@color/campo_ink"
+            android:textSize="104sp" />
+
+        <TextClock
+            android:id="@+id/lockDate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:alpha="0.75"
+            android:letterSpacing="0.18"
+            android:textAllCaps="true"
+            android:textColor="@color/campo_ink"
+            android:textSize="11sp" />
+
+        <!-- LockMarks fills it: one glyph per app, no text. -->
+        <LinearLayout
+            android:id="@+id/lockMarks"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="-8dp"
+            android:layout_marginTop="22dp"
+            android:orientation="horizontal"
+            android:visibility="gone"
+            tools:visibility="visible" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/lockRead"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:orientation="vertical"
+        android:paddingStart="26dp"
+        android:paddingTop="20dp"
+        android:paddingEnd="26dp"
+        android:paddingBottom="18dp"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <TextView
+            style="@style/CampoLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            android:text="@string/k4cher_lock_read_label" />
+
+        <TextView
+            android:id="@+id/lockReadContinue"
+            style="@style/CampoLine"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/campo_row_press"
+            android:ellipsize="end"
+            android:gravity="center_vertical"
+            android:maxLines="2"
+            android:minHeight="48dp"
+            android:textSize="20sp"
+            android:visibility="gone"
+            tools:text="sigue con Ficciones · p. 34"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/lockReadPoem"
+            style="@style/CampoLine"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:alpha="0.8"
+            android:background="@drawable/campo_row_press"
+            android:gravity="center_vertical"
+            android:minHeight="48dp"
+            android:text="@string/k4cher_lock_poem"
+            android:textSize="17sp"
+            android:textStyle="italic"
+            android:visibility="gone"
+            tools:visibility="visible" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/lockHint"
+        style="@style/CampoLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="22dp"
+        android:alpha="0.45"
+        android:gravity="center"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:text="@string/k4cher_lock_hint" />
+</LinearLayout>

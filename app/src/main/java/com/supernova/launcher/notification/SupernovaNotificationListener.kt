@@ -90,6 +90,7 @@ class SupernovaNotificationListener : NotificationListenerService() {
         live = null
         handler.removeCallbacks(refreshRunnable)
         state.value = BadgeState()
+        postedState.value = emptyList()
         seen = emptyList()
         previews = emptyMap()
         super.onListenerDisconnected()
@@ -138,6 +139,8 @@ class SupernovaNotificationListener : NotificationListenerService() {
             )
         }
         refreshedAt = android.os.SystemClock.elapsedRealtime()
+        // k4cher CAMPO: the lock screen's app marks (campo/lock/LockNotices).
+        postedState.value = active.toList()
         // Counts and faces land together, so one redraw sees both.
         state.value = BadgeState(
             counts = BadgeCounting.counts(candidates),
@@ -280,6 +283,12 @@ class SupernovaNotificationListener : NotificationListenerService() {
 
         private val state = MutableStateFlow(BadgeState())
         val badgeState: StateFlow<BadgeState> = state
+
+        // Every active notification as the latest refresh read it; empty
+        // without access. k4cher CAMPO's lock screen reads its own marks
+        // from it.
+        private val postedState = MutableStateFlow<List<StatusBarNotification>>(emptyList())
+        val posted: StateFlow<List<StatusBarNotification>> = postedState
 
         @Volatile
         private var previews: Map<String, List<NotificationPreview>> = emptyMap()

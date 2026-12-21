@@ -502,6 +502,15 @@ class LauncherActivity :
         campo = com.supernova.launcher.k4cher.campo.CampoHome
             .attach(this, binding.campoStub, viewModel.state, campoHost, campoDrawerHost)
         campo?.coverChrome(binding)
+        // An app asked for from CAMPO's lock screen, after its unlock,
+        // opened as a tap here would (its gate included).
+        addOnNewIntentListener { intent ->
+            val (pkg, serial) = com.supernova.launcher.k4cher.campo.lock.LockScreen.takeOpen(intent)
+                ?: return@addOnNewIntentListener
+            viewModel.state.value.apps
+                .firstOrNull { it.packageName == pkg && it.userSerial == serial && !it.privateSpace }
+                ?.let { launchApp(it) }
+        }
     }
 
     private fun addCampoPinRow(menu: SupernovaPopupMenu, app: LaunchableApp) {

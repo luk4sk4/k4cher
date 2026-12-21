@@ -29,8 +29,8 @@ private val Context.campoStore by preferencesDataStore(
 // Whether CAMPO stands in for Supernova's home (on unless turned off), the
 // apps pinned to it, the widgets on its widgets page (their host ids, in
 // order), the apps whose time counts as reading (by package), and whether
-// censored apps' notifications wait for the delivery times (off unless
-// turned on). One per process.
+// CAMPO's lock screen shows when the screen turns on (off unless turned
+// on). One per process.
 class CampoStore private constructor(context: Context) {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -40,14 +40,15 @@ class CampoStore private constructor(context: Context) {
         val enabled: Boolean,
         val pins: List<String>?,
         val widgets: List<Int>,
-        val readingApps: Set<String>
+        val readingApps: Set<String>,
+        val lockScreen: Boolean
     )
 
     val snapshot: StateFlow<Snapshot?> = store.data
         .map {
             Snapshot(
                 it[ENABLED] ?: true, CampoPins.decode(it[PINS]), decodeWidgets(it[WIDGETS]),
-                it[READING_APPS].orEmpty()
+                it[READING_APPS].orEmpty(), it[LOCK_SCREEN] ?: false
             )
         }
         .stateIn(scope, SharingStarted.Eagerly, null)
@@ -91,6 +92,10 @@ class CampoStore private constructor(context: Context) {
         }
     }
 
+    fun setLockScreen(on: Boolean) {
+        scope.launch { store.edit { it[LOCK_SCREEN] = on } }
+    }
+
     private fun editWidgets(change: (List<Int>) -> List<Int>) {
         scope.launch {
             store.edit { it[WIDGETS] = change(decodeWidgets(it[WIDGETS])).joinToString(",") }
@@ -102,6 +107,7 @@ class CampoStore private constructor(context: Context) {
         private val ENABLED: Preferences.Key<Boolean> = booleanPreferencesKey("enabled")
         private val PINS: Preferences.Key<String> = stringPreferencesKey("pins")
         private val READING_APPS: Preferences.Key<Set<String>> = stringSetPreferencesKey("readingApps")
+        private val LOCK_SCREEN: Preferences.Key<Boolean> = booleanPreferencesKey("lockScreen")
 
         // Holds the application context only, which lives as long as the process.
         @android.annotation.SuppressLint("StaticFieldLeak")

@@ -210,4 +210,12 @@
     <string name="k4cher_centralita_grade_hard">difícil</string>
     <string name="k4cher_centralita_grade_good">bien</string>
     <string name="k4cher_centralita_grade_easy">fácil</string>
+
+    <!-- La pantalla de bloqueo de CAMPO (campo/lock) -->
+    <string name="k4cher_lock_read_label">para leer</string>
+    <string name="k4cher_lock_continue">sigue con %1$s</string>
+    <string name="k4cher_lock_poem">o lee un poema</string>
+    <string name="k4cher_lock_hint">desliza hacia arriba para desbloquear</string>
+    <string name="k4cher_lock_entry_on">pantalla de bloqueo CAMPO · activada</string>
+    <string name="k4cher_lock_entry_off">pantalla de bloqueo CAMPO · desactivada</string>
 </resources>

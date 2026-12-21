@@ -17,6 +17,7 @@ import com.supernova.launcher.R
 import com.supernova.launcher.feed.CalendarCardSource
 import com.supernova.launcher.k4cher.FocusStore
 import com.supernova.launcher.k4cher.UsageReader
+import com.supernova.launcher.k4cher.campo.lock.LockScreen
 import com.supernova.launcher.k4cher.campo.reading.ReadingStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -95,6 +96,7 @@ internal class CampoClock(private val activity: ComponentActivity, root: View) {
                     CampoWarmth.fraction(CampoWarmth.censoredMillis(it, focus::levelOf), reading)
                 } ?: 0f
             }
+            LockScreen.warmth = fraction
             field.animateTo(CampoWarmth.gradient(fraction), CampoWarmth.STOPS)
         }
     }

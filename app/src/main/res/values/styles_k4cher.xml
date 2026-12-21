@@ -190,4 +190,13 @@
     <style name="Campo.PopupMenuText" parent="@android:style/TextAppearance.Material.Widget.PopupMenu.Large">
         <item name="android:textColor">@color/campo_ink</item>
     </style>
+
+    <!-- The lock screen (campo/lock/LockActivity): CAMPO's ground from the
+         first frame, light bar icons, and no animation in or out. -->
+    <style name="Theme.Campo.Lock" parent="Theme.Supernova">
+        <item name="android:windowBackground">@color/campo_bg</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
 </resources>

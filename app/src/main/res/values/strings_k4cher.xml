@@ -217,4 +217,12 @@
     <string name="k4cher_centralita_grade_hard">hard</string>
     <string name="k4cher_centralita_grade_good">good</string>
     <string name="k4cher_centralita_grade_easy">easy</string>
+
+    <!-- CAMPO's lock screen (campo/lock) -->
+    <string name="k4cher_lock_read_label">to read</string>
+    <string name="k4cher_lock_continue">continue with %1$s</string>
+    <string name="k4cher_lock_poem">or read a poem</string>
+    <string name="k4cher_lock_hint">swipe up to unlock</string>
+    <string name="k4cher_lock_entry_on">CAMPO lock screen · on</string>
+    <string name="k4cher_lock_entry_off">CAMPO lock screen · off</string>
 </resources>
