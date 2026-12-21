@@ -39,12 +39,24 @@ Un fork de **Supernova** (estético, tipo Nova) con encima lo mejor de **Defang*
 - **Hábitos:** lista corta con un check diario y racha en forma de "torre"; el día sin pasarte del límite de móvil cuenta como un hábito automático.
 - **Notas rápidas:** escribir sin salir del inicio, más una lista de notas.
 
-### Fase 4: bloqueo en todo el sistema (accesibilidad y overlay)
+### Fase 4: bloqueo en todo el sistema (accesibilidad y overlay) · hecha
 - La puerta de intención también salta al abrir la app desde notificaciones o recientes.
 - **Temporizador de sesión:** un overlay con la cuenta atrás y una tarjeta final. Para ampliar hay que esperar 30 s y escribir el motivo, una vez al día.
 - **Enfriamiento:** durante X minutos no se puede volver a abrir la app.
 - **Modo foco a lo BlockIt:** una duración, una maleta de apps permitidas y un número de paracaídas para salir antes.
 - **Horarios:** por ejemplo, bloqueo nocturno.
+
+**Cómo quedó (`k4cher/guard/`):**
+- El servicio de accesibilidad de Supernova delega en `GuardService`. Escucha solo `TYPE_WINDOW_STATE_CHANGED` y lee el paquete del evento, sin contenido de ventana. De Defang se toma: ignorar la barra del sistema, los teclados (`InputMethodManager`) y recientes; un pequeño margen para que las ráfagas de eventos no cuenten; ir a inicio con `CATEGORY_HOME`; abrir los ajustes de accesibilidad resaltando la fila (`:settings:fragment_args_key`); y pedir quitar la optimización de batería.
+- Todas las decisiones están en Kotlin puro (`GuardPolicy`, `Schedule`), con tests. El launcher y el servicio preguntan lo mismo, y las aperturas se cuentan en un solo sitio: al pasar la puerta.
+- La puerta y las tarjetas son actividades (`GateActivity`, `GuardActivity`) en una tarea propia. El temporizador va en un `TYPE_ACCESSIBILITY_OVERLAY`, así que no hace falta el permiso de dibujar encima.
+- Nunca se bloquean el teléfono, el marcador de emergencia, la app de SMS por defecto, Ajustes, los diálogos de permisos ni k4cher. Solo se vigilan las apps que tienen icono en la lista de apps.
+
+**Diferencias con el plan:**
+- Los paracaídas son una reserva diaria, como en BlockIt (2 al día por defecto, se cambia en ajustes · foco). Cada uno termina el foco o levanta el tramo actual de un horario.
+- Los horarios dejan pasar las apps libres: su maleta fija son las libres.
+- La sesión corre por reloj aunque salgas de la app. El descanso se cuenta desde el final de la sesión.
+- Pantalla dividida y PiP: no se distingue la ventana; la puerta sale a pantalla completa sobre la app enfocada.
 
 ### Fase 5: extras
 - Gris por app (requiere un permiso dado una vez por adb).

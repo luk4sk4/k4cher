@@ -35,13 +35,26 @@ Long-press any app (or a whole drawer category) to set its level:
 
 Censored apps look dimmed on the home screen and in the drawer. Opening one shows the **wait screen**. It has a breathing countdown, the time you have already spent there today, and the question *¿a qué vienes?* ("what are you here for?"). It also offers **something better to do instead**: pick up your current reading where you left it, read a short poem, or open one of your free apps. *Mejor no* ("better not") takes you back home. *Abrir* ("open") only unlocks when the countdown ends.
 
+### System-wide blocking & focus
+
+With k4cher's accessibility service on, the wait screen stands in front of a censored or half app **however it is opened**: from a notification, from recents, from a link in another app. The service only reads which app comes to the front (the window-change event's package, as [Defang](https://github.com/Scandiking/Defang) does); it never reads the screen.
+
+* **Sessions**: passing the wait screen asks how long this time (5, 15 or 30 min). A small timer sits in a corner while you are in the app; switching away and back inside the session doesn't ask again.
+* **End card**: when the time is up, *se acabó* with how long you have spent there today. *Salir* goes home; *alargar* adds 5 minutes once a day per app, after a 30-second wait and a written reason.
+* **Rest**: after a session the app rests for a while (10 min by default); the wait screen shows the minutes left instead of a countdown.
+* **Focus** (after BlockIt): pick how long and the *maleta*, the apps you take along (your free apps to start with). Everything else shows a calm card until the focus ends. A *paracaídas* ends it early; you get a few a day (2 by default).
+* **Schedules**: blocks that come back on their own, such as *noche 23:00–07:00* on the days you tick. They let only the free apps through, and a paracaídas lifts tonight's.
+* **Never trapped**: the phone, the emergency dialer, the default SMS app, Settings and k4cher itself always open, in focus too.
+
+**Turning it on**: widgets page › *bloqueo en todo el móvil* (or INICIO › *foco*, or long-press k4cher › *Foco*) › *activar en accesibilidad* › k4cher › on. On Android 13+, if the switch is greyed out ("restricted setting"): Settings › Apps › k4cher › ⋮ › *Allow restricted settings*, then turn it on again. Then tap *no optimizar k4cher* so the phone doesn't stop the service.
+
 ### CAMPO, page by page
 
-* **INICIO**: a big clock whose colour warms through the day, your next event, the reading you are on, and your pinned apps.
+* **INICIO**: a big clock whose colour warms through the day, your next event, the reading you are on, the focus line, and your pinned apps.
 * **para hoy**: today's tasks, a small time plan and a flash card to review.
 * **calendario**: the week, today's hours and the next few days.
 * **lecturas**: your current PDF with its page and progress, Substack posts, a queue of papers, and a poem for the day.
-* **widgets**: Android widgets, plus the Centralita pairing and the lock-screen switch.
+* **widgets**: Android widgets, plus the Centralita pairing, the lock-screen switch and the way to focus and system-wide blocking.
 * **Drawer**: swipe up. It has categories you build yourself and an A-Z list. The search box looks through everything at once: apps, tasks, readings and the web.
 * **Lock screen** (optional, off by default): a CAMPO face shown over the system lock screen. It has the clock, the date and the notifications as **icons only**, with no text. It also gives quick access to your reading or a poem. Swipe up to unlock. Every action goes through the system unlock first, and an app tapped here still passes through the wait screen.
 * **Reader**: a built-in PDF reader that remembers your page.
