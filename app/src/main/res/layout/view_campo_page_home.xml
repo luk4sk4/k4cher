@@ -170,6 +170,18 @@
             tools:text="Clair de lune · Debussy" />
 
         <TextView
+            android:id="@+id/campoMusicPrev"
+            android:layout_width="40dp"
+            android:layout_height="match_parent"
+            android:alpha="0.85"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/k4cher_campo_previous_track"
+            android:gravity="center"
+            android:text="@string/k4cher_campo_glyph_previous"
+            android:textColor="@color/campo_ink"
+            android:textSize="12sp" />
+
+        <TextView
             android:id="@+id/campoMusicPlay"
             android:layout_width="40dp"
             android:layout_height="match_parent"

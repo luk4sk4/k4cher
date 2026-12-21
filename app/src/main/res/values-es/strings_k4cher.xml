@@ -42,6 +42,7 @@
     <string name="k4cher_campo_play">Reproducir</string>
     <string name="k4cher_campo_pause">Pausa</string>
     <string name="k4cher_campo_next_track">Siguiente</string>
+    <string name="k4cher_campo_previous_track">Anterior</string>
     <string name="k4cher_campo_pin">Fijar en el inicio</string>
     <string name="k4cher_campo_unpin">Quitar del inicio</string>
     <string name="k4cher_campo_full">El inicio está lleno: quita una app antes</string>

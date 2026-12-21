@@ -42,6 +42,8 @@
     <string name="k4cher_campo_play">Play</string>
     <string name="k4cher_campo_pause">Pause</string>
     <string name="k4cher_campo_next_track">Next track</string>
+    <string name="k4cher_campo_previous_track">Previous track</string>
+    <string name="k4cher_campo_glyph_previous" translatable="false">❚◀</string>
     <string name="k4cher_campo_glyph_play" translatable="false">▶</string>
     <string name="k4cher_campo_glyph_pause" translatable="false">❚❚</string>
     <string name="k4cher_campo_glyph_next" translatable="false">▶❚</string>

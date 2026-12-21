@@ -7,7 +7,7 @@ import com.supernova.launcher.R
 import com.supernova.launcher.feed.MediaCardSource
 
 // k4cher CAMPO: one line of music under the clock, "title · artist" with
-// pause or play and next. Gone when nothing is playing.
+// previous, pause or play, and next. Gone when nothing is playing.
 internal class CampoMusic(private val activity: ComponentActivity, root: View) {
 
     private val strip: View = root.findViewById(R.id.campoMusic)
@@ -28,6 +28,9 @@ internal class CampoMusic(private val activity: ComponentActivity, root: View) {
                 if (state.isPlaying) state.controller.transportControls.pause()
                 else state.controller.transportControls.play()
             }
+        }
+        root.findViewById<View>(R.id.campoMusicPrev).setOnClickListener {
+            current?.let { runCatching { it.controller.transportControls.skipToPrevious() } }
         }
         root.findViewById<View>(R.id.campoMusicNext).setOnClickListener {
             current?.let { runCatching { it.controller.transportControls.skipToNext() } }
