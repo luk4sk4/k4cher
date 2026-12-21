@@ -122,4 +122,72 @@
         <item name="buttonTint">@color/campo_ink</item>
         <item name="android:textColor">@color/campo_ink</item>
     </style>
+    <!-- Supernova's own sheets and dialogs opened from CAMPO (a new
+         category, then its apps):
+         the night colours (CampoDialogs.sheetContext) on CAMPO's plate, with
+         ink for the accent so nothing turns Supernova blue. -->
+    <style name="ThemeOverlay.Campo.Sheets" parent="">
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.Campo.BottomSheet</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Campo.Dialog</item>
+        <item name="alertDialogTheme">@style/ThemeOverlay.Campo.Dialog</item>
+        <item name="colorAccent">@color/campo_ink</item>
+        <item name="colorPrimary">@color/campo_ink</item>
+        <item name="colorOnPrimary">@color/campo_bg</item>
+        <item name="colorSecondary">@color/campo_ink</item>
+        <item name="colorOnSecondary">@color/campo_bg</item>
+        <item name="colorAccentOnRaised">@color/campo_ink</item>
+        <item name="colorControlActivated">@color/campo_ink</item>
+        <item name="colorControlHighlight">@color/campo_ink_faint</item>
+    </style>
+
+    <style name="ThemeOverlay.Campo.Sheets.DrawnDim">
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.Campo.BottomSheet.DrawnDim</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Campo.Dialog.DrawnDim</item>
+        <item name="alertDialogTheme">@style/ThemeOverlay.Campo.Dialog.DrawnDim</item>
+    </style>
+
+    <style name="ThemeOverlay.Campo.BottomSheet" parent="ThemeOverlay.Supernova.BottomSheet">
+        <item name="bottomSheetStyle">@style/Widget.Campo.BottomSheet</item>
+        <item name="colorSurface">@color/campo_dialog</item>
+        <item name="colorOnSurface">@color/campo_ink</item>
+        <item name="colorPrimary">@color/campo_ink</item>
+        <item name="colorOnPrimary">@color/campo_bg</item>
+        <item name="colorSecondary">@color/campo_ink</item>
+        <item name="colorAccent">@color/campo_ink</item>
+        <item name="colorControlActivated">@color/campo_ink</item>
+        <item name="colorControlNormal">@color/campo_ink_secondary</item>
+        <item name="android:textColorPrimary">@color/campo_ink</item>
+        <item name="android:textColorSecondary">@color/campo_ink_secondary</item>
+        <item name="android:textColorHint">@color/campo_ink_line</item>
+        <item name="android:navigationBarColor">@color/campo_dialog</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
+    <style name="ThemeOverlay.Campo.BottomSheet.DrawnDim">
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="drawnDialogDim">true</item>
+    </style>
+
+    <style name="Widget.Campo.BottomSheet" parent="Widget.Supernova.BottomSheet">
+        <item name="backgroundTint">@color/campo_dialog</item>
+    </style>
+
+    <!-- CAMPO's own short menus (CampoDialogs.popupMenu): the dialogs'
+         plate and ink instead of Android's light popup. -->
+    <style name="ThemeOverlay.Campo.PopupMenu" parent="">
+        <item name="android:popupMenuStyle">@style/Campo.PopupMenu</item>
+        <item name="android:textColorPrimary">@color/campo_ink</item>
+        <item name="android:textAppearanceLargePopupMenu">@style/Campo.PopupMenuText</item>
+        <item name="android:textAppearanceSmallPopupMenu">@style/Campo.PopupMenuText</item>
+        <item name="android:colorControlHighlight">@color/campo_ink_faint</item>
+    </style>
+
+    <style name="Campo.PopupMenu" parent="@android:style/Widget.Material.PopupMenu">
+        <item name="android:popupBackground">@drawable/campo_popup</item>
+        <item name="android:popupElevation">8dp</item>
+    </style>
+
+    <style name="Campo.PopupMenuText" parent="@android:style/TextAppearance.Material.Widget.PopupMenu.Large">
+        <item name="android:textColor">@color/campo_ink</item>
+    </style>
 </resources>

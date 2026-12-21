@@ -508,7 +508,8 @@ class LauncherActivity :
 
     private fun addCampoPinRow(menu: SupernovaPopupMenu, app: LaunchableApp) {
         val home = campo ?: return
-        menu.addRow(home.pinRowLabel(app), R.drawable.ic_menu_add) { home.togglePin(app) }
+        val pinIcon = if (home.isPinned(app)) R.drawable.ic_menu_remove else R.drawable.ic_menu_add
+        menu.addRow(home.pinRowLabel(app), pinIcon) { home.togglePin(app) }
         val reading = com.supernova.launcher.k4cher.campo.reading.ReadingApps
         menu.addRow(reading.rowLabel(this, app.packageName), R.drawable.ic_menu_reading) {
             reading.toggle(this, app.packageName)
@@ -533,10 +534,13 @@ class LauncherActivity :
         override fun appMenu(anchor: View, app: LaunchableApp) {
             drag.activeItemPopup = showDrawerItemMenu(anchor, app)
         }
-        override fun newCategory() =
+        // On CAMPO's plate, as the apps checklist that follows it.
+        override fun newCategory() {
+            val sheets = com.supernova.launcher.k4cher.campo.CampoDialogs.sheetContext(this@LauncherActivity)
             com.supernova.launcher.ui.settings.groups.NewGroupSheet.show(
-                this@LauncherActivity, viewModel, com.supernova.launcher.data.DrawerGroupType.TAB
-            ) { showDrawerGroupChecklist(it) }
+                sheets, viewModel, com.supernova.launcher.data.DrawerGroupType.TAB
+            ) { showDrawerGroupChecklist(it, context = sheets) }
+        }
         override fun visibleApps(): List<LaunchableApp> = viewModel.visibleApps()
         override fun searchableApps(): List<LaunchableApp> = viewModel.searchableApps()
         override fun groups(): List<DrawerGroup> = viewModel.drawerGroups()
@@ -3622,9 +3626,11 @@ class LauncherActivity :
     }
 
     // The resolved POPUP surface styles every SupernovaPopupMenu.
+    // k4cher: CAMPO's menus come on its own dark plate.
     private fun popupSurface(): com.supernova.launcher.ui.theme.ResolvedSurface =
-        com.supernova.launcher.ui.theme.Styles.resolve(this, viewModel.state.value.prefs)
-            .of(com.supernova.launcher.ui.theme.SurfaceId.POPUP)
+        campo?.let { com.supernova.launcher.k4cher.campo.CampoDialogs.popupSurface(this) }
+            ?: com.supernova.launcher.ui.theme.Styles.resolve(this, viewModel.state.value.prefs)
+                .of(com.supernova.launcher.ui.theme.SurfaceId.POPUP)
 
     // forItem: an app's, folder's or widget's own menu, whose actions can be
     // a row of icons (popupActionIcons); the smaller menus keep their labels.
@@ -5189,12 +5195,12 @@ class LauncherActivity :
         }
     }
 
-    private fun showDrawerGroupChecklist(group: DrawerGroup, name: String? = null) {
+    private fun showDrawerGroupChecklist(group: DrawerGroup, name: String? = null, context: android.content.Context = this) {
         // A folder on the personal list offers no work apps while they have
         // their own tab.
         val personalOnly = group.type == com.supernova.launcher.data.DrawerGroupType.FOLDER && viewModel.workTabActive()
         val apps = if (personalOnly) viewModel.personalApps() else viewModel.visibleApps()
-        com.supernova.launcher.ui.GroupChecklist(this, viewModel, itemIcons).show(group, apps, name)
+        com.supernova.launcher.ui.GroupChecklist(context, viewModel, itemIcons).show(group, apps, name)
     }
 
     private fun shortcutsFor(packageName: String, userSerial: Long): List<ShortcutInfo> {

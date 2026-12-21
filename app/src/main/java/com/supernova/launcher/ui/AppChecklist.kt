@@ -16,6 +16,7 @@ import android.widget.LinearLayout
 import android.widget.ListView
 import androidx.appcompat.app.AlertDialog
 import androidx.core.widget.doAfterTextChanged
+import com.google.android.material.color.MaterialColors
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.supernova.launcher.R
 import com.supernova.launcher.search.AppMatcher
@@ -122,6 +123,9 @@ class AppChecklist<T>(
     private fun titleField(themed: Context, title: CharSequence): EditText {
         val field = EditText(themed).apply {
             setTextAppearance(R.style.TextAppearance_Supernova_DialogTitle)
+            // The dialog theme's text colour, so a themed dialog (k4cher
+            // CAMPO's dark one) keeps its title readable.
+            setTextColor(MaterialColors.getColor(themed, android.R.attr.textColorPrimary, currentTextColor))
             setText(title)
             hint = themed.getString(R.string.group_name)
             isSingleLine = true

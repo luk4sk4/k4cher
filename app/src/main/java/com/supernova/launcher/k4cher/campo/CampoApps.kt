@@ -6,7 +6,6 @@ import android.view.Gravity
 import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
-import android.widget.PopupMenu
 import android.widget.TextView
 import androidx.activity.ComponentActivity
 import androidx.lifecycle.lifecycleScope
@@ -94,7 +93,7 @@ internal class CampoApps(
     }
 
     private fun showMenu(anchor: View, app: LaunchableApp) {
-        PopupMenu(activity, anchor).apply {
+        CampoDialogs.popupMenu(activity, anchor).apply {
             menu.add(R.string.k4cher_campo_unpin).setOnMenuItemClickListener { unpin(app); true }
             menu.add(host.censorRow(app)).setOnMenuItemClickListener { host.pickLevel(app); true }
             menu.add(ReadingApps.rowLabel(activity, app.packageName)).setOnMenuItemClickListener {

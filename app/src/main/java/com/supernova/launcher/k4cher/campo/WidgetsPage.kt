@@ -8,7 +8,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.LinearLayout
-import android.widget.PopupMenu
 import android.widget.TextView
 import androidx.activity.ComponentActivity
 import androidx.lifecycle.Lifecycle
@@ -101,7 +100,7 @@ internal class WidgetsPage(
     }
 
     private fun showMenu(anchor: View, appWidgetId: Int) {
-        PopupMenu(activity, anchor).apply {
+        CampoDialogs.popupMenu(activity, anchor).apply {
             menu.add(R.string.k4cher_campo_widget_remove).setOnMenuItemClickListener {
                 store.removeWidget(appWidgetId)
                 host.releaseWidget(appWidgetId)

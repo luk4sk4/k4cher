@@ -4,7 +4,6 @@ import android.content.Intent
 import android.net.Uri
 import android.provider.OpenableColumns
 import android.view.View
-import android.widget.PopupMenu
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.net.toUri
@@ -104,7 +103,7 @@ internal class ReadingActions(private val activity: FragmentActivity) {
 
     // A long press on a document: open, rename, book or paper, finished or not, remove.
     fun itemMenu(anchor: View, item: ReadingItem) {
-        PopupMenu(activity, anchor).apply {
+        CampoDialogs.popupMenu(activity, anchor).apply {
             menu.add(R.string.k4cher_reading_open).setOnMenuItemClickListener {
                 ReadingOpener.open(activity, item)
                 true
@@ -178,7 +177,7 @@ internal class ReadingActions(private val activity: FragmentActivity) {
 
     // A long press on a post: mark it read, or stop following its publication.
     fun postMenu(anchor: View, post: Post, feed: Feed?) {
-        PopupMenu(activity, anchor).apply {
+        CampoDialogs.popupMenu(activity, anchor).apply {
             menu.add(R.string.k4cher_reading_post_read).setOnMenuItemClickListener {
                 store.editPosts { Posts.markRead(it, post.feedUrl, post.id) }
                 true
