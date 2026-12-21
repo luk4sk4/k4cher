@@ -37,6 +37,7 @@
     <string name="k4cher_campo_empty">Fija aquí apps desde su menú en el cajón.</string>
     <string name="k4cher_campo_next">próximo: %1$s</string>
     <string name="k4cher_campo_today">hoy</string>
+    <string name="k4cher_campo_yesterday">ayer</string>
     <string name="k4cher_campo_tomorrow">mañana</string>
     <string name="k4cher_campo_play">Reproducir</string>
     <string name="k4cher_campo_pause">Pausa</string>
@@ -191,7 +192,7 @@
     <string name="k4cher_centralita_rejected">La Centralita ha rechazado este móvil. Su clave se ha borrado.</string>
     <string name="k4cher_centralita_expired">Nadie lo confirmó en diez minutos. Su clave se ha borrado.</string>
     <string name="k4cher_centralita_retry">volver a intentar</string>
-    <string name="k4cher_centralita_paired_title">conectado</string>
+    <string name="k4cher_centralita_paired_title">emparejado</string>
     <string name="k4cher_centralita_paired_meta">última sincronización %1$s · huella %2$s</string>
     <string name="k4cher_centralita_never_synced">aún sin sincronizar · huella %1$s</string>
     <string name="k4cher_centralita_shares_label">qué comparte</string>
@@ -218,7 +219,7 @@
     <string name="k4cher_centralita_error_path">solo la dirección, sin ruta detrás</string>
     <string name="k4cher_centralita_error_mismatch">la huella que vio la centralita no es la de esta clave: vuelve a intentarlo</string>
     <string name="k4cher_centralita_error_key">este móvil no ha podido crear la clave</string>
-    <string name="k4cher_centralita_entry_paired">centralita · conectada</string>
+    <string name="k4cher_centralita_entry_paired">centralita · emparejada</string>
     <string name="k4cher_centralita_entry_unpaired">centralita · emparejar este móvil</string>
     <string name="k4cher_centralita_entry_pending">centralita · esperando confirmación</string>
     <string name="k4cher_centralita_tasks_label">centralita · %1$s</string>

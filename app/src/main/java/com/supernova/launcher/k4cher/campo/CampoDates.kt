@@ -21,6 +21,10 @@ internal object CampoDates {
     fun short(context: Context, day: LocalDate): String =
         AppFormat.date(context, millis(day), AppFormat.MONTH_DAY).trimEnd('.')
 
+    // A day gone by: "ayer", else "13 dic".
+    fun past(context: Context, day: LocalDate, today: LocalDate): String =
+        if (day == today.minusDays(1)) context.getString(R.string.k4cher_campo_yesterday) else short(context, day)
+
     // "lun 21".
     fun weekdayDay(context: Context, day: LocalDate): String =
         AppFormat.date(context, millis(day), WEEKDAY_DAY).replace(".", "").replace(",", "")

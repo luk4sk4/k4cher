@@ -121,7 +121,7 @@ internal class TasksPage(private val activity: FragmentActivity, val view: View)
         )
         val due = row.findViewById<TextView>(R.id.campoTaskDue)
         val dueText = when {
-            TaskList.isOverdue(task, day) -> CampoDates.short(activity, task.date)
+            TaskList.isOverdue(task, day) -> CampoDates.past(activity, task.date, day)
             else -> task.time?.let { CampoDates.time(activity, it) }
         }
         due.text = dueText

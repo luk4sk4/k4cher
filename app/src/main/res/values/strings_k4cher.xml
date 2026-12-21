@@ -37,6 +37,7 @@
     <string name="k4cher_campo_empty">Pin apps here from their menu in the drawer.</string>
     <string name="k4cher_campo_next">next: %1$s</string>
     <string name="k4cher_campo_today">today</string>
+    <string name="k4cher_campo_yesterday">yesterday</string>
     <string name="k4cher_campo_tomorrow">tomorrow</string>
     <string name="k4cher_campo_play">Play</string>
     <string name="k4cher_campo_pause">Pause</string>
@@ -199,7 +200,7 @@
     <string name="k4cher_centralita_rejected">The Centralita turned this phone down. Its key was deleted.</string>
     <string name="k4cher_centralita_expired">Nobody confirmed it within ten minutes. Its key was deleted.</string>
     <string name="k4cher_centralita_retry">try again</string>
-    <string name="k4cher_centralita_paired_title">connected</string>
+    <string name="k4cher_centralita_paired_title">paired</string>
     <string name="k4cher_centralita_paired_meta">last sync %1$s · fingerprint %2$s</string>
     <string name="k4cher_centralita_never_synced">not synced yet · fingerprint %1$s</string>
     <string name="k4cher_centralita_shares_label">what it shares</string>
@@ -226,7 +227,7 @@
     <string name="k4cher_centralita_error_path">only the address, with no path after it</string>
     <string name="k4cher_centralita_error_mismatch">the fingerprint the centralita saw is not this key\'s: try again</string>
     <string name="k4cher_centralita_error_key">this phone couldn\'t make the key</string>
-    <string name="k4cher_centralita_entry_paired">centralita · connected</string>
+    <string name="k4cher_centralita_entry_paired">centralita · paired</string>
     <string name="k4cher_centralita_entry_unpaired">centralita · pair this phone</string>
     <string name="k4cher_centralita_entry_pending">centralita · waiting for confirmation</string>
     <string name="k4cher_centralita_tasks_label">centralita · %1$s</string>
