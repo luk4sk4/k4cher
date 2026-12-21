@@ -13,7 +13,9 @@ import java.time.LocalTime
 // k4cher CAMPO: one task of "para hoy". Shaped for a later sync with the
 // Centralita and Obsidian: a stable uuid, a last-change time to settle
 // which side wins, and deletions kept as tombstones (deleted = true) so a
-// removal can travel too. Dates and times are ISO strings on disk.
+// removal can travel too. Dates and times are ISO strings on disk. With the
+// Centralita (TaskSync): remoteId is the task's id in the vault once it has
+// one, and dirty marks a local change the Centralita has not taken yet.
 @Serializable
 data class Task(
     val id: String,
@@ -22,7 +24,9 @@ data class Task(
     @Serializable(with = LocalTimeIso::class) val time: LocalTime? = null,
     val done: Boolean = false,
     val updatedAt: Long,
-    val deleted: Boolean = false
+    val deleted: Boolean = false,
+    val remoteId: String? = null,
+    val dirty: Boolean = false
 )
 
 internal object LocalDateIso : KSerializer<LocalDate> {

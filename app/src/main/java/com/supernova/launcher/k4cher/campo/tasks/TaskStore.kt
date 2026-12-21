@@ -10,8 +10,11 @@ import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -37,13 +40,36 @@ class TaskStore private constructor(context: Context) {
         .map { decode(it[TASKS]) }
         .stateIn(scope, SharingStarted.Eagerly, null)
 
+    // Told after each local change, so the Centralita hears of it soon.
+    private val edited = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+    val edits: SharedFlow<Unit> = edited
+
+    // A change made here: what it touches waits to go to the Centralita.
     fun update(change: (List<Task>) -> List<Task>?) {
         scope.launch {
+            var changed = false
             store.edit { prefs ->
-                change(decode(prefs[TASKS]))?.let { prefs[TASKS] = encode(it) }
+                val before = decode(prefs[TASKS])
+                change(before)?.let {
+                    prefs[TASKS] = encode(TaskSync.markDirty(before, it))
+                    changed = true
+                }
             }
+            if (changed) edited.tryEmit(Unit)
         }
     }
+
+    // A change the sync makes, from what the Centralita answered: nothing
+    // is marked to send back.
+    suspend fun applySync(change: (List<Task>) -> List<Task>) {
+        store.edit { prefs ->
+            val before = decode(prefs[TASKS])
+            val after = change(before)
+            if (after != before) prefs[TASKS] = encode(after)
+        }
+    }
+
+    suspend fun read(): List<Task> = decode(store.data.first()[TASKS])
 
     companion object {
         private val TASKS: Preferences.Key<String> = stringPreferencesKey("tasks")
