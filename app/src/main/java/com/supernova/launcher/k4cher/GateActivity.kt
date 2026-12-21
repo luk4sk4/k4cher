@@ -209,7 +209,7 @@ class GateActivity : ComponentActivity() {
             if (i > 0) binding.gateFreeApps.addView(freeText(getString(R.string.k4cher_gate_free_separator)))
             binding.gateFreeApps.addView(
                 freeText(labels.getOrNull(i).orEmpty()).apply {
-                    setBackgroundResource(android.R.drawable.list_selector_background)
+                    setBackgroundResource(R.drawable.campo_row_press)
                     setOnClickListener {
                         setResult(RESULT_OK, Intent().putExtra(EXTRA_CHOSEN, key))
                         finish()
