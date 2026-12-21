@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- k4cher CAMPO: the lock screen (campo/lock/LockActivity). The clock
-     field, warm as INICIO's, with the marks of the apps that have
-     notifications under the date; low down the reading field, "sigue con"
-     and the poem; last the hint to swipe up. Clickable so no tap goes
-     through it. -->
+     field on top, warm as INICIO's and composed as it is (the clock high
+     in it, the date, then the marks of the apps that have notifications);
+     low down, in reach of the thumb, the reading field, "sigue con" and
+     the poem; last the hint to swipe up. Clickable so no tap goes through
+     it. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/lockContent"
@@ -13,21 +14,20 @@
     android:focusable="false"
     android:orientation="vertical"
     android:paddingStart="12dp"
-    android:paddingTop="20dp"
+    android:paddingTop="8dp"
     android:paddingEnd="12dp"
     android:paddingBottom="16dp">
 
     <LinearLayout
         android:id="@+id/lockClockField"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:gravity="bottom"
+        android:layout_height="wrap_content"
+        android:minHeight="320dp"
         android:orientation="vertical"
         android:paddingStart="26dp"
-        android:paddingTop="24dp"
+        android:paddingTop="26dp"
         android:paddingEnd="26dp"
-        android:paddingBottom="30dp">
+        android:paddingBottom="28dp">
 
         <TextClock
             android:id="@+id/lockClock"
@@ -63,6 +63,11 @@
             tools:visibility="visible" />
     </LinearLayout>
 
+    <Space
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
     <LinearLayout
         android:id="@+id/lockRead"
         android:layout_width="match_parent"
@@ -70,7 +75,7 @@
         android:layout_marginTop="12dp"
         android:orientation="vertical"
         android:paddingStart="26dp"
-        android:paddingTop="20dp"
+        android:paddingTop="8dp"
         android:paddingEnd="26dp"
         android:paddingBottom="18dp"
         android:visibility="gone"
@@ -85,6 +90,7 @@
 
         <TextView
             android:id="@+id/lockReadContinue"
+            android:focusable="false"
             style="@style/CampoLine"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -100,6 +106,7 @@
 
         <TextView
             android:id="@+id/lockReadPoem"
+            android:focusable="false"
             style="@style/CampoLine"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
