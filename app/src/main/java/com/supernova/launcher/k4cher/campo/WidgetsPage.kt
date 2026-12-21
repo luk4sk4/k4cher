@@ -9,11 +9,14 @@ import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.PopupMenu
+import android.widget.TextView
 import androidx.activity.ComponentActivity
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.supernova.launcher.R
+import com.supernova.launcher.k4cher.campo.centralita.CentralitaActivity
+import com.supernova.launcher.k4cher.campo.centralita.CentralitaStore
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.map
@@ -24,7 +27,7 @@ import kotlinx.coroutines.launch
 // drawn at a third of its colour so it doesn't shout. The launcher hosts
 // them (WidgetController, as for the feed's widget cards); "+ añadir
 // widget" runs its picker and a long press offers Quitar, which gives the
-// widget's id back.
+// widget's id back. Last, the way to the Centralita's screen.
 internal class WidgetsPage(
     private val activity: ComponentActivity,
     val view: View,
@@ -46,11 +49,23 @@ internal class WidgetsPage(
     init {
         FieldDrawable.paint(view.findViewById(R.id.campoWidgetsField), R.color.campo_page_widgets)
         view.findViewById<View>(R.id.campoWidgetsAdd).setOnClickListener { host.addWidget() }
+        val centralita = view.findViewById<TextView>(R.id.campoWidgetsCentralita)
+        centralita.setOnClickListener { CentralitaActivity.open(activity) }
         activity.lifecycleScope.launch {
             activity.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch {
+                    CentralitaStore.get(activity).state.filterNotNull().map { it.status }.distinctUntilChanged()
+                        .collect { centralita.setText(entryText(it)) }
+                }
                 store.snapshot.filterNotNull().map { it.widgets }.distinctUntilChanged().collect(::render)
             }
         }
+    }
+
+    private fun entryText(status: CentralitaStore.Status): Int = when (status) {
+        CentralitaStore.Status.PAIRED -> R.string.k4cher_centralita_entry_paired
+        CentralitaStore.Status.PENDING -> R.string.k4cher_centralita_entry_pending
+        else -> R.string.k4cher_centralita_entry_unpaired
     }
 
     private fun render(ids: List<Int>) {

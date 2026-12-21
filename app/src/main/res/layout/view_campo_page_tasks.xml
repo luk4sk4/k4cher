@@ -24,6 +24,7 @@
             android:padding="@dimen/campo_field_pad">
 
             <TextView
+                android:id="@+id/campoTasksLabel"
                 style="@style/CampoLabel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -96,6 +97,103 @@
                 android:alpha="0.45"
                 android:text="@string/k4cher_campo_tasks_hint"
                 android:visibility="gone" />
+
+            <!-- The Centralita's plan for today, dotted, and a review card;
+                 CentralitaToday fills them once paired. -->
+            <TextView
+                android:id="@+id/campoTasksPlanLabel"
+                style="@style/CampoLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:text="@string/k4cher_centralita_plan"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/campoTasksPlan"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="vertical" />
+
+            <LinearLayout
+                android:id="@+id/campoTasksCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:background="@drawable/campo_card"
+                android:orientation="vertical"
+                android:paddingStart="14dp"
+                android:paddingTop="12dp"
+                android:paddingEnd="14dp"
+                android:paddingBottom="12dp"
+                android:visibility="gone">
+
+                <TextView
+                    style="@style/CampoLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/k4cher_centralita_card" />
+
+                <TextView
+                    android:id="@+id/campoTasksCardFront"
+                    style="@style/CampoLine"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:lineSpacingMultiplier="1.1"
+                    android:textSize="19sp" />
+
+                <TextView
+                    android:id="@+id/campoTasksCardBack"
+                    style="@style/CampoLine"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:alpha="0.85"
+                    android:lineSpacingMultiplier="1.1"
+                    android:textSize="17sp"
+                    android:textStyle="italic"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/campoTasksCardHint"
+                    style="@style/CampoLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:alpha="0.5"
+                    android:text="@string/k4cher_centralita_card_hint" />
+
+                <LinearLayout
+                    android:id="@+id/campoTasksCardGrades"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/campoTasksGradeAgain"
+                        style="@style/CampoTaskGrade"
+                        android:text="@string/k4cher_centralita_grade_again" />
+
+                    <TextView
+                        android:id="@+id/campoTasksGradeHard"
+                        style="@style/CampoTaskGrade"
+                        android:text="@string/k4cher_centralita_grade_hard" />
+
+                    <TextView
+                        android:id="@+id/campoTasksGradeGood"
+                        style="@style/CampoTaskGrade"
+                        android:text="@string/k4cher_centralita_grade_good" />
+
+                    <TextView
+                        android:id="@+id/campoTasksGradeEasy"
+                        style="@style/CampoTaskGrade"
+                        android:text="@string/k4cher_centralita_grade_easy" />
+                </LinearLayout>
+            </LinearLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </FrameLayout>

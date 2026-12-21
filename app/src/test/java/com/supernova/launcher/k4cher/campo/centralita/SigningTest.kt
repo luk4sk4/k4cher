@@ -32,6 +32,14 @@ class SigningTest {
     }
 
     @Test
+    fun `the fingerprint sets on two lines, or shortens to its ends`() {
+        val fingerprint = "2A22 \u00B7 A91F \u00B7 D74A \u00B7 C9B9"
+        assertEquals("2A22 \u00B7 A91F\nD74A \u00B7 C9B9", Signing.fingerprintLines(fingerprint))
+        assertEquals("2A22\u2026C9B9", Signing.fingerprintShort(fingerprint))
+        assertEquals("odd", Signing.fingerprintShort("odd"))
+    }
+
+    @Test
     fun `the canonical text is five lines with the body's hash`() {
         val text = Signing.canonical("post", "/api/k4cher/card/abc/answer?x=1", 1_766_300_000_000L, NONCE, body)
         assertEquals("POST\n/api/k4cher/card/abc/answer?x=1\n1766300000000\n$NONCE\n$bodyHash", text)

@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- k4cher CAMPO: ajustes · centralita (diseno/conceptos/campo-sistema.html,
+     row 3). One field with four states, CentralitaActivity shows one: the
+     form to pair, the fingerprint while Telegram is asked, the end of a
+     refused or lapsed pairing, and the connected phone. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/centralitaScroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    android:paddingStart="18dp"
+    android:paddingTop="12dp"
+    android:paddingEnd="18dp"
+    android:paddingBottom="12dp">
+
+    <LinearLayout
+        android:id="@+id/centralitaField"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingTop="20dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="28dp">
+
+        <TextView
+            android:id="@+id/centralitaCrumb"
+            style="@style/CampoLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/k4cher_centralita_crumb" />
+
+        <TextView
+            android:id="@+id/centralitaTitle"
+            style="@style/CampoTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="@string/k4cher_centralita_pair_title" />
+
+        <!-- 1 · the form -->
+        <LinearLayout
+            android:id="@+id/centralitaForm"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="26dp"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/CampoLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/k4cher_centralita_address" />
+
+            <EditText
+                android:id="@+id/centralitaUrl"
+                style="@style/CampoLine"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/campo_underline"
+                android:hint="@string/k4cher_centralita_address_hint"
+                android:imeOptions="actionNext"
+                android:importantForAutofill="no"
+                android:inputType="textUri"
+                android:maxLines="1"
+                android:minHeight="48dp"
+                android:textColorHint="@color/campo_ink_line"
+                android:textCursorDrawable="@drawable/campo_cursor" />
+
+            <TextView
+                style="@style/CampoLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:labelFor="@+id/centralitaName"
+                android:text="@string/k4cher_centralita_name" />
+
+            <EditText
+                android:id="@+id/centralitaName"
+                style="@style/CampoLine"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/campo_underline"
+                android:imeOptions="actionDone"
+                android:importantForAutofill="no"
+                android:inputType="textCapSentences"
+                android:maxLength="60"
+                android:maxLines="1"
+                android:minHeight="48dp"
+                android:textCursorDrawable="@drawable/campo_cursor" />
+
+            <TextView
+                style="@style/CampoLine"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="30dp"
+                android:lineSpacingMultiplier="1.15"
+                android:text="@string/k4cher_centralita_key_note"
+                android:textSize="19sp" />
+
+            <TextView
+                android:id="@+id/centralitaPair"
+                style="@style/CampoLine"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="30dp"
+                android:background="@drawable/campo_big_button"
+                android:gravity="center"
+                android:minHeight="52dp"
+                android:padding="14dp"
+                android:text="@string/k4cher_centralita_pair_button"
+                android:textColor="@color/campo_bg"
+                android:textSize="20sp" />
+
+            <TextView
+                style="@style/CampoLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:alpha="0.5"
+                android:lineSpacingMultiplier="1.3"
+                android:text="@string/k4cher_centralita_private_note" />
+        </LinearLayout>
+
+        <!-- 2 · the fingerprint, while Telegram is asked -->
+        <LinearLayout
+            android:id="@+id/centralitaWaiting"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/centralitaFingerprint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="44dp"
+                android:fontFamily="serif"
+                android:gravity="center"
+                android:letterSpacing="0.04"
+                android:lineSpacingMultiplier="1.1"
+                android:paddingTop="36dp"
+                android:paddingBottom="36dp"
+                android:textColor="@color/campo_ink"
+                android:textIsSelectable="true"
+                android:textSize="44sp"
+                tools:text="4F2A · 9C71\nB03E · 77D5" />
+
+            <TextView
+                style="@style/CampoLine"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="40dp"
+                android:lineSpacingMultiplier="1.15"
+                android:text="@string/k4cher_centralita_confirm"
+                android:textSize="21sp" />
+
+            <TextView
+                style="@style/CampoLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:alpha="0.55"
+                android:lineSpacingMultiplier="1.3"
+                android:text="@string/k4cher_centralita_mismatch_note" />
+
+            <TextView
+                android:id="@+id/centralitaDevice"
+                style="@style/CampoLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="26dp"
+                android:letterSpacing="0.04"
+                android:textAllCaps="false"
+                android:textSize="13sp"
+                tools:text="k4cher · Pixel · https://box.example.ts.net" />
+
+            <TextView
+                android:id="@+id/centralitaCancel"
+                style="@style/CampoButtonLine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="34dp"
+                android:alpha="0.7"
+                android:text="@string/k4cher_centralita_cancel" />
+        </LinearLayout>
+
+        <!-- 3 · refused or lapsed -->
+        <LinearLayout
+            android:id="@+id/centralitaEnded"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="26dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/centralitaEndedText"
+                style="@style/CampoLine"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingMultiplier="1.15"
+                android:textSize="21sp" />
+
+            <TextView
+                android:id="@+id/centralitaRetry"
+                style="@style/CampoButtonLine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="30dp"
+                android:text="@string/k4cher_centralita_retry" />
+        </LinearLayout>
+
+        <!-- 4 · connected -->
+        <LinearLayout
+            android:id="@+id/centralitaPaired"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/centralitaMeta"
+                style="@style/CampoLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:alpha="0.75"
+                android:lineSpacingMultiplier="1.3"
+                tools:text="última sincronización 21:40 · huella 4F2A…77D5" />
+
+            <TextView
+                android:id="@+id/centralitaAddress"
+                style="@style/CampoLine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:alpha="0.8"
+                android:textSize="16sp"
+                android:textStyle="italic"
+                tools:text="https://box.example.ts.net" />
+
+            <TextView
+                style="@style/CampoLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="26dp"
+                android:text="@string/k4cher_centralita_shares_label" />
+
+            <TextView
+                style="@style/CampoLine"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:lineSpacingMultiplier="1.3"
+                android:text="@string/k4cher_centralita_shares" />
+
+            <TextView
+                style="@style/CampoLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:text="@string/k4cher_centralita_keeps_label" />
+
+            <TextView
+                style="@style/CampoLine"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:alpha="0.8"
+                android:lineSpacingMultiplier="1.3"
+                android:text="@string/k4cher_centralita_keeps" />
+
+            <TextView
+                android:id="@+id/centralitaSummary"
+                style="@style/CampoLine"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="26dp"
+                android:background="@drawable/campo_row_press"
+                android:minHeight="48dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:textSize="16sp" />
+
+            <TextView
+                style="@style/CampoLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:alpha="0.5"
+                android:lineSpacingMultiplier="1.3"
+                android:text="@string/k4cher_centralita_summary_note" />
+
+            <TextView
+                android:id="@+id/centralitaSummaryNow"
+                style="@style/CampoButtonLine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:alpha="0.8"
+                android:text="@string/k4cher_centralita_summary_now"
+                android:textSize="16sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="26dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/centralitaSyncNow"
+                    style="@style/CampoButtonLine"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/k4cher_centralita_sync_now" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <TextView
+                    android:id="@+id/centralitaDisconnect"
+                    style="@style/CampoButtonLine"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:alpha="0.8"
+                    android:text="@string/k4cher_centralita_disconnect" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- What went wrong, said calmly; or what just went right. -->
+        <TextView
+            android:id="@+id/centralitaMessage"
+            style="@style/CampoLine"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:alpha="0.85"
+            android:textSize="16sp"
+            android:textStyle="italic"
+            android:visibility="gone"
+            tools:text="sin conexión con la centralita" />
+    </LinearLayout>
+</ScrollView>

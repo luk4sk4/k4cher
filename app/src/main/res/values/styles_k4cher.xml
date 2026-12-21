@@ -31,6 +31,19 @@
         <item name="android:textStyle">italic</item>
     </style>
 
+    <!-- An answer to the review card on "para hoy": four in a row, each a
+         word to tap. -->
+    <style name="CampoTaskGrade" parent="CampoLine">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/campo_row_press</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">italic</item>
+    </style>
+
     <!-- The task sheet's day and time pickers, in CAMPO's dark and green. -->
     <style name="ThemeOverlay.Campo.DatePicker" parent="ThemeOverlay.MaterialComponents.MaterialCalendar">
         <item name="colorPrimary">@color/campo_page_tasks</item>

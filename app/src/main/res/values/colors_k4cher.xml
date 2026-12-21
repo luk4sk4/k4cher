@@ -50,4 +50,8 @@
     <color name="campo_toggle_off">#14F4EFE8</color>
     <color name="campo_toggle_on">#52F4EFE8</color>
     <color name="campo_held_field">#6B5A6E</color>
+    <!-- The Centralita: the big button's light field, and the review card's
+         plate on "para hoy". -->
+    <color name="campo_ink_button">#E6F4EFE8</color>
+    <color name="campo_ink_card">#12F4EFE8</color>
 </resources>

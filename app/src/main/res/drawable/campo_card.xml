@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- k4cher CAMPO: the review card's faint plate, pressed a shade lighter. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/campo_ink_faint">
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="8dp" />
+            <solid android:color="@color/campo_ink_card" />
+        </shape>
+    </item>
+</ripple>

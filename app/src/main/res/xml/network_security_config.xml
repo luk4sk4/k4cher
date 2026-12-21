@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- k4cher: no cleartext anywhere, save to Tailscale names (*.ts.net), whose
+     traffic Tailscale already encrypts: the Centralita may be reached as
+     http://machine.tailnet.ts.net. A bare Tailscale IP (100.64.0.0/10)
+     can't be named here, so it needs https (CentralitaUrl says why). -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">ts.net</domain>
+    </domain-config>
+</network-security-config>

@@ -16,6 +16,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.supernova.launcher.R
 import com.supernova.launcher.k4cher.campo.CampoDates
 import com.supernova.launcher.k4cher.campo.FieldDrawable
+import com.supernova.launcher.k4cher.campo.centralita.CentralitaToday
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
 import java.time.LocalDate
@@ -25,7 +26,8 @@ import java.util.UUID
 // today, today's tasks with the undone ones left from earlier days, and
 // tomorrow's under their own label. The box toggles a task; a long press
 // opens the edit sheet. Read again each time the page comes back, so a
-// new day shows the new day's tasks.
+// new day shows the new day's tasks. Once paired, the Centralita's plan and
+// review card come under them (CentralitaToday).
 internal class TasksPage(private val activity: FragmentActivity, val view: View) {
 
     private val store = TaskStore.get(activity)
@@ -38,6 +40,7 @@ internal class TasksPage(private val activity: FragmentActivity, val view: View)
     // The pager's list takes the focus as the new row lays out; the field
     // gets it back for the next task.
     private var refocus = false
+    private val centralita = CentralitaToday(activity, view)
     private val sheet = TaskSheet(
         activity,
         onSave = { id, draft -> store.update { TaskList.edit(it, id, draft, now()) } },
@@ -59,6 +62,9 @@ internal class TasksPage(private val activity: FragmentActivity, val view: View)
             }
         }
     }
+
+    // The page came into view: the Centralita may have news.
+    fun onShown() = centralita.onShown()
 
     // A task's edit sheet, for one found in the drawer.
     fun edit(task: Task) = sheet.open(task)

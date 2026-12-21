@@ -19,6 +19,8 @@ object Signing {
 
     private const val FINGERPRINT_BYTES = 8
     private const val GROUP = 4
+    private const val GROUPS = 4
+    private const val SEPARATOR = " \u00B7 "
     private const val ALGORITHM = "SHA256withECDSA"
     private const val HEX = "0123456789abcdef"
     private const val NIBBLE = 4
@@ -28,7 +30,20 @@ object Signing {
     // "4F2A · 9C71 · B03E · 77D5". Telegram shows the same.
     fun fingerprint(spki: ByteArray): String =
         hex(sha256(spki).copyOf(FINGERPRINT_BYTES)).uppercase(java.util.Locale.ROOT)
-            .chunked(GROUP).joinToString(" \u00B7 ")
+            .chunked(GROUP).joinToString(SEPARATOR)
+
+    // Set large on the pairing screen: two groups a line.
+    fun fingerprintLines(fingerprint: String): String {
+        val groups = fingerprint.split(SEPARATOR)
+        if (groups.size != GROUPS) return fingerprint
+        return groups.chunked(2).joinToString("\n") { it.joinToString(SEPARATOR) }
+    }
+
+    // "4F2A…77D5".
+    fun fingerprintShort(fingerprint: String): String {
+        val groups = fingerprint.split(SEPARATOR)
+        return if (groups.size != GROUPS) fingerprint else groups.first() + "\u2026" + groups.last()
+    }
 
     // The text signed: METHOD, the path with its query exactly as sent, the
     // time in ms, the nonce, and the body's sha256 in lower-case hex (that of

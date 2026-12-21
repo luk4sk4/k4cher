@@ -19,6 +19,7 @@ import com.supernova.launcher.databinding.ActivityLauncherBinding
 import com.supernova.launcher.k4cher.FocusStore
 import com.supernova.launcher.k4cher.Gate
 import com.supernova.launcher.k4cher.campo.calendar.CalendarPage
+import com.supernova.launcher.k4cher.campo.centralita.CentralitaSync
 import com.supernova.launcher.k4cher.campo.drawer.CampoDrawer
 import com.supernova.launcher.k4cher.campo.panel.CampoPanel
 import com.supernova.launcher.k4cher.campo.reading.HomeReadingLine
@@ -83,16 +84,24 @@ class CampoHome private constructor(
 
     init {
         HomeReadingLine(activity, home)
-        pages.onSelected = { if (it == CampoPages.READINGS) readings.onShown() }
+        pages.onSelected = {
+            if (it == CampoPages.READINGS) readings.onShown()
+            if (it == CampoPages.TASKS) tasks.onShown()
+        }
         applyInsets()
         activity.lifecycle.addObserver(object : DefaultLifecycleObserver {
             override fun onStart(owner: LifecycleOwner) {
                 clock.calendar.onShown()
                 music.media.onShown()
                 if (pages.current == CampoPages.READINGS) readings.onShown()
+                if (pages.current == CampoPages.TASKS) tasks.onShown()
             }
 
-            override fun onResume(owner: LifecycleOwner) = clock.refreshWarmth(launchablePackages())
+            // The home seen after 21:00: the day's summary, if turned on.
+            override fun onResume(owner: LifecycleOwner) {
+                clock.refreshWarmth(launchablePackages())
+                CentralitaSync.get(activity).sendSummary(force = false)
+            }
 
             override fun onStop(owner: LifecycleOwner) {
                 clock.calendar.onHidden()

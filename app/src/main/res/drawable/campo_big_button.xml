@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- k4cher CAMPO: the one big action of a screen ("generar clave y
+     emparejar"): a light field with the ground's colour for its words. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/campo_ink_faint">
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="8dp" />
+            <solid android:color="@color/campo_ink_button" />
+        </shape>
+    </item>
+</ripple>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Whether the Centralita's address may be the emulator's way to the
+         PC (10.0.2.2). True in debug builds only (src/debug). -->
+    <bool name="k4cher_centralita_emulator_host">false</bool>
+</resources>
