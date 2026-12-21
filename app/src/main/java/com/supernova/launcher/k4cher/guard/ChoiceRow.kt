@@ -28,6 +28,8 @@ class ChoiceRow<T>(
                     textSize = TEXT_SP
                     setTextColor(context.getColor(R.color.campo_ink))
                     minHeight = (MIN_TOUCH_DP * density).toInt()
+                    // A lone digit (the parachutes' 0 to 5) is still a whole target.
+                    minWidth = (MIN_TOUCH_DP * density).toInt()
                     gravity = Gravity.CENTER
                     setPadding(pad, 0, pad, 0)
                     setOnClickListener {
@@ -53,7 +55,7 @@ class ChoiceRow<T>(
 
     private companion object {
         const val TEXT_SP = 17f
-        const val MIN_TOUCH_DP = 44f
+        const val MIN_TOUCH_DP = 48f
         const val PAD_DP = 10f
         const val UNPICKED = 0.5f
         const val WRAP = LinearLayout.LayoutParams.WRAP_CONTENT
