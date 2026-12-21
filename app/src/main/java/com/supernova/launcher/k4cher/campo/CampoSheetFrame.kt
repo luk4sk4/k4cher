@@ -19,7 +19,7 @@ class CampoSheetFrame @JvmOverloads constructor(
     attrs: AttributeSet? = null
 ) : FrameLayout(context, attrs) {
 
-    // Which way a drag closes it: down for the drawer, up for the panel.
+    // Which way a drag closes it: down for the drawer.
     var closesDownward = true
     var scroller: View? = null
     var onClose: (() -> Unit)? = null

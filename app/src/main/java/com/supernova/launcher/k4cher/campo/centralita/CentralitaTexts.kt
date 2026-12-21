@@ -51,7 +51,7 @@ internal class CentralitaTexts(private val context: Context) {
 
     fun summary(on: Boolean): String = context.getString(
         R.string.k4cher_centralita_summary,
-        context.getString(if (on) R.string.k4cher_panel_hold_on else R.string.k4cher_panel_hold_off)
+        context.getString(if (on) R.string.k4cher_centralita_summary_on else R.string.k4cher_centralita_summary_off)
     )
 
     fun problem(state: CentralitaStore.State): String? = when (state.problem) {

@@ -47,9 +47,6 @@
     <color name="campo_category_5">#8A7D6B</color>
     <color name="campo_category_6">#4F6B78</color>
     <!-- The panel: a toggle's field off and on, and the held block's. -->
-    <color name="campo_toggle_off">#14F4EFE8</color>
-    <color name="campo_toggle_on">#52F4EFE8</color>
-    <color name="campo_held_field">#6B5A6E</color>
     <!-- The Centralita: the big button's light field, and the review card's
          plate on "para hoy". -->
     <color name="campo_ink_button">#E6F4EFE8</color>

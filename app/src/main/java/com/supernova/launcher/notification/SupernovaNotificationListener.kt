@@ -81,7 +81,6 @@ class SupernovaNotificationListener : NotificationListenerService() {
         super.onListenerConnected()
         connected = true
         live = java.lang.ref.WeakReference(this)
-        com.supernova.launcher.k4cher.campo.panel.NotificationBatcher.attach(this)
         handler.removeCallbacks(refreshRunnable)
         handler.post(refreshRunnable)
     }
@@ -89,7 +88,6 @@ class SupernovaNotificationListener : NotificationListenerService() {
     override fun onListenerDisconnected() {
         connected = false
         live = null
-        com.supernova.launcher.k4cher.campo.panel.NotificationBatcher.detach()
         handler.removeCallbacks(refreshRunnable)
         state.value = BadgeState()
         seen = emptyList()
@@ -97,16 +95,9 @@ class SupernovaNotificationListener : NotificationListenerService() {
         super.onListenerDisconnected()
     }
 
-    // k4cher: CAMPO's panel and its held deliveries hear of each one too.
-    override fun onNotificationPosted(sbn: StatusBarNotification?) {
-        com.supernova.launcher.k4cher.campo.panel.NotificationBatcher.onPosted(this, sbn)
-        scheduleRefresh()
-    }
+    override fun onNotificationPosted(sbn: StatusBarNotification?) = scheduleRefresh()
 
-    override fun onNotificationRemoved(sbn: StatusBarNotification?) {
-        com.supernova.launcher.k4cher.campo.panel.NotificationBatcher.onRemoved()
-        scheduleRefresh()
-    }
+    override fun onNotificationRemoved(sbn: StatusBarNotification?) = scheduleRefresh()
 
     // Whether a notification may badge lives in its ranking, and the system
     // "App icon badges" switch or a channel's badge toggle changes only that:

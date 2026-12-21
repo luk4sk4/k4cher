@@ -222,9 +222,7 @@ class LauncherActivity :
             object : com.supernova.launcher.ui.ActionRunner.Host {
                 override val root: View get() = binding.root
                 override fun openDrawer() = this@LauncherActivity.openDrawer()
-                // k4cher: CAMPO's own panel stands in for the shade while it is on.
-                override fun expandNotificationShade() =
-                    campo?.overlays?.openPanel() ?: this@LauncherActivity.expandNotificationShade()
+                override fun expandNotificationShade() = this@LauncherActivity.expandNotificationShade()
                 override fun showPage(page: Int) = binding.workspacePager.setCurrentItem(
                     workspaceAdapter.centerPosition(page), Animations.scrollPages(viewModel.state.value.prefs)
                 )
@@ -526,7 +524,6 @@ class LauncherActivity :
             widgets.showPickerForCard { widgets.bind(it, com.supernova.launcher.ui.WidgetController.Target.Campo) }
         override fun widgetView(appWidgetId: Int): View? = widgets.cardWidgetView(appWidgetId)
         override fun releaseWidget(appWidgetId: Int) = widgets.releaseWidgetId(appWidgetId)
-        override fun expandSystemShade() = expandNotificationShade()
     }
     // k4cher CAMPO's drawer: the launcher's apps, groups and menus.
     private val campoDrawerHost = object : com.supernova.launcher.k4cher.campo.drawer.CampoDrawer.Host {

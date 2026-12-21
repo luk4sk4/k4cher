@@ -21,7 +21,6 @@ import com.supernova.launcher.k4cher.Gate
 import com.supernova.launcher.k4cher.campo.calendar.CalendarPage
 import com.supernova.launcher.k4cher.campo.centralita.CentralitaSync
 import com.supernova.launcher.k4cher.campo.drawer.CampoDrawer
-import com.supernova.launcher.k4cher.campo.panel.CampoPanel
 import com.supernova.launcher.k4cher.campo.reading.HomeReadingLine
 import com.supernova.launcher.k4cher.campo.reading.ReadingsPage
 import com.supernova.launcher.k4cher.campo.tasks.Task
@@ -57,8 +56,6 @@ class CampoHome private constructor(
         fun widgetView(appWidgetId: Int): View?
         fun releaseWidget(appWidgetId: Int)
 
-        // The panel's "panel de Android": the system's own shade.
-        fun expandSystemShade()
     }
 
     private val store = CampoStore.get(activity)
@@ -75,12 +72,9 @@ class CampoHome private constructor(
     // In swipe order; INICIO in the middle.
     val pages = CampoPages(root, listOf(calendar.view, tasks.view, home, readings.view, widgets.view))
 
-    // The drawer (and the pull-down panel) over the pages, in the
-    // launcher's root so they cover its overlays too.
-    val overlays = CampoOverlays(
-        CampoDrawer(activity, root.parent as ViewGroup, state, drawerHost, ::openTask),
-        CampoPanel(activity, root.parent as ViewGroup, host::expandSystemShade)
-    )
+    // The drawer over the pages, in the launcher's root so it covers its
+    // overlays too.
+    val overlays = CampoOverlays(CampoDrawer(activity, root.parent as ViewGroup, state, drawerHost, ::openTask))
 
     init {
         HomeReadingLine(activity, home)
