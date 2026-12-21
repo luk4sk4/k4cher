@@ -34,7 +34,7 @@ internal class TaskSheet(
         val view = LayoutInflater.from(activity).inflate(R.layout.view_campo_task_sheet, FrameLayout(activity), false)
         dialog.setContentView(view)
         // The sheet's own surface would show round the soft field.
-        dialog.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)?.background = null
+        com.supernova.launcher.k4cher.campo.CampoDialogs.bareSheet(dialog)
         dialog.window?.navigationBarColor = activity.getColor(R.color.campo_page_tasks)
         FieldDrawable.paint(view, R.color.campo_page_tasks, blurDp = BLUR_DP, cornerDp = CORNER_DP)
         val editing = Editing(view, task)

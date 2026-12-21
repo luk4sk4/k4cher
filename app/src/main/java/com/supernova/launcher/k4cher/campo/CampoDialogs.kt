@@ -2,12 +2,15 @@ package com.supernova.launcher.k4cher.campo
 
 import android.app.Activity
 import android.content.Context
+import android.content.res.ColorStateList
 import android.content.res.Configuration
 import android.content.res.Resources
+import android.graphics.Color
 import android.util.TypedValue
 import android.view.ContextThemeWrapper
 import android.view.View
 import android.widget.PopupMenu
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.supernova.launcher.R
 import com.supernova.launcher.ui.theme.ResolvedSurface
@@ -16,6 +19,19 @@ import com.supernova.launcher.ui.theme.ResolvedSurface
 // whatever the phone's light or dark mode, the way its pages do. Where the
 // launcher draws the dim behind dialogs itself, so does this one.
 object CampoDialogs {
+
+    // For CAMPO's own sheets, whose content paints its plate (FieldDrawable):
+    // Material's plate goes, and stays gone. BottomSheetBehavior sets its
+    // plate as the sheet's background on the first layout, after the sheet
+    // was built, so taking the background off was undone; with the sheet
+    // drawn edge to edge that plate showed as a light strip under the
+    // navigation bar and a light rim round the top corners. A transparent
+    // tint keeps whatever background Material sets invisible.
+    fun bareSheet(dialog: BottomSheetDialog) {
+        val sheet = dialog.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet) ?: return
+        sheet.background = null
+        sheet.backgroundTintList = ColorStateList.valueOf(Color.TRANSPARENT)
+    }
 
     fun builder(context: Context): MaterialAlertDialogBuilder {
         val drawnDim = themeIs(

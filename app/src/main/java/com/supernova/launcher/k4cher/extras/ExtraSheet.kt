@@ -42,7 +42,7 @@ class ExtraSheet(
         view.findViewById<TextView>(R.id.extraTitle).setText(title)
         view.findViewById<TextView>(R.id.extraBody).setText(body)
         dialog.setContentView(view)
-        dialog.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)?.background = null
+        com.supernova.launcher.k4cher.campo.CampoDialogs.bareSheet(dialog)
         dialog.window?.navigationBarColor = activity.getColor(R.color.campo_page_widgets)
         FieldDrawable.paint(view, R.color.campo_page_widgets, blurDp = BLUR_DP, cornerDp = CORNER_DP)
         activity.lifecycle.addObserver(onResume)

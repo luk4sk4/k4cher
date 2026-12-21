@@ -34,7 +34,7 @@ class ScheduleSheet(
         val view = LayoutInflater.from(activity)
             .inflate(R.layout.view_k4cher_schedule_sheet, FrameLayout(activity), false)
         dialog.setContentView(view)
-        dialog.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)?.background = null
+        com.supernova.launcher.k4cher.campo.CampoDialogs.bareSheet(dialog)
         dialog.window?.navigationBarColor = activity.getColor(R.color.campo_page_calendar)
         FieldDrawable.paint(view, R.color.campo_page_calendar, blurDp = BLUR_DP, cornerDp = CORNER_DP)
         val editing = Editing(view, schedule)
