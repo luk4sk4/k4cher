@@ -30,14 +30,37 @@ Un fork de **Supernova** (estético, tipo Nova) con encima lo mejor de **Defang*
 - **Espera creciente:** cada apertura del día alarga la espera (5 s, 10 s, 20 s…).
 - **Etiqueta de minutos de hoy** bajo el icono de las apps vigiladas, opcional.
 
-### Fase 2: uso del móvil
+### Fase 2: uso del móvil · hecha
 - Necesita el permiso `PACKAGE_USAGE_STATS`, que da el propio usuario en ajustes.
 - **Tarjeta del feed:** tiempo total de hoy, las 5 apps más usadas y el número de desbloqueos.
 - **Pantalla de estadísticas:** gráfico semanal y detalle por app.
 
-### Fase 3: hábitos y notas (tarjetas del feed)
+**Cómo quedó (`k4cher/usage/`):**
+- Una sola fuente: `UsageReader.days` lee los eventos de `UsageStatsManager` y `UsageDays` (puro, con tests) los convierte en días con minutos, aperturas y desbloqueos por app. INICIO, la pantalla *uso*, el color del reloj, el hábito automático y el resumen diario a la Centralita usan esos mismos números (`UsageFigures`).
+- **Desbloqueos:** eventos `KEYGUARD_HIDDEN` (API 28+). Si en la ventana no hay ninguno (móvil sin bloqueo de pantalla), se cuentan los `SCREEN_INTERACTIVE`. Así salen también hacia atrás, sin servicio propio.
+- **Tramos:** un uso se corta en medianoche (se reparte entre los dos días), cuando otra app pasa a primer plano, al apagar la pantalla o mostrarse el bloqueo, al apagar o encender el móvil y tras 6 h sin eventos. Sin esto, un `RESUMED` sin cierre llegaba a contar 20 h.
+- **Aperturas:** salen de los eventos de uso (cada tramo nuevo; volver en menos de 5 s es la misma apertura), no del contador de la puerta. El resumen a la Centralita también.
+- Siempre se leen al menos 7 días, para que INICIO y *uso* den lo mismo.
+
+**Diferencias con el plan:**
+- No es una tarjeta del feed de Supernova: es una línea en INICIO (*uso · 1 h 45 min*) y una pantalla CAMPO propia (`UsageActivity`, `UsageAppActivity`), también en la búsqueda del cajón ("uso").
+- Los minutos censurados usan el nivel actual de cada app, también para días pasados.
+- La lectura dentro de k4cher solo se suma hoy (el lector no guarda historial por día).
+
+### Fase 3: hábitos y notas · hecha
 - **Hábitos:** lista corta con un check diario y racha en forma de "torre"; el día sin pasarte del límite de móvil cuenta como un hábito automático.
 - **Notas rápidas:** escribir sin salir del inicio, más una lista de notas.
+
+**Cómo quedó (`campo/habits/`, `campo/notes/`):**
+- En *para hoy*, bajo las tareas: la sección **hábitos** (máximo 6) y la sección **notas**. *+ nota* también en INICIO.
+- La torre (`TowerView`) apila un bloque por día, siete por columna; el de hoy, hecho, brilla más. Un día aún sin hacer no rompe la racha hasta que acaba.
+- **Día sin pasarte:** límite de minutos en apps censuradas (2 h por defecto; 1–4 h en la hoja). Hoy enseña "1 h 34 min de 2 h". Los días pasados se calculan del historial de uso al abrir la página y se guardan: un resultado ya guardado no cambia si luego cambias el límite o los niveles.
+- Todo en DataStore como JSON (`k4cher_habits`, `k4cher_notes`), con las fechas hechas de cada hábito. La lógica (rachas, `settle`, edición) es pura y tiene tests.
+- Las notas se buscan desde el cajón (sección *notas*) y se abren en su hoja para reescribirlas o borrarlas.
+
+**Diferencias con el plan:**
+- No son tarjetas del feed de Supernova: son secciones CAMPO en *para hoy*.
+- Las notas son solo locales. El contrato con la Centralita no cambia.
 
 ### Fase 4: bloqueo en todo el sistema (accesibilidad y overlay) · hecha
 - La puerta de intención también salta al abrir la app desde notificaciones o recientes.

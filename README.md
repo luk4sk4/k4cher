@@ -50,12 +50,14 @@ With k4cher's accessibility service on, the wait screen stands in front of a cen
 
 ### CAMPO, page by page
 
-* **INICIO**: a big clock whose colour warms through the day, your next event, the reading you are on, the focus line, and your pinned apps.
-* **para hoy**: today's tasks, a small time plan and a flash card to review.
+* **INICIO**: a big clock whose colour warms through the day, your next event, the reading you are on, the focus line, today's phone time (*uso*), a *+ nota* to jot something down without leaving home, and your pinned apps.
+* **para hoy**: today's tasks, your habits, your quick notes, a small time plan and a flash card to review.
+* **Habits**: up to six, ticked once a day, each streak drawn as a *torre* of stacked blocks. *día sin pasarte* ticks itself at midnight if your censored apps stayed under a daily limit (2 h by default), worked out from the phone's own usage history, so past days count even if k4cher wasn't open. *editar* adds, renames, reorders and removes them.
+* **uso**: the phone's use today (total, unlocks, reading vs censored minutes), a 7-day bar chart and the top apps; tap one for its week, its opens per day, its level and its session or rest. Opened from INICIO or by searching *uso*. Needs usage access.
 * **calendario**: the week, today's hours and the next few days.
 * **lecturas**: your current PDF with its page and progress, Substack posts, a queue of papers, and a poem for the day.
 * **widgets**: Android widgets, plus the Centralita pairing, the lock-screen switch and the way to focus and system-wide blocking.
-* **Drawer**: swipe up. It has categories you build yourself and an A-Z list. The search box looks through everything at once: apps, tasks, readings and the web.
+* **Drawer**: swipe up. It has categories you build yourself and an A-Z list. The search box looks through everything at once: apps, the *uso* screen, tasks, notes, readings and the web.
 * **Lock screen** (optional, off by default): a CAMPO face shown over the system lock screen. It has the clock, the date and the notifications as **icons only**, with no text. It also gives quick access to your reading or a poem. Swipe up to unlock. Every action goes through the system unlock first, and an app tapped here still passes through the wait screen.
 * **Reader**: a built-in PDF reader that remembers your page.
 
