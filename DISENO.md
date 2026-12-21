@@ -81,10 +81,21 @@ Un fork de **Supernova** (estético, tipo Nova) con encima lo mejor de **Defang*
 - La sesión corre por reloj aunque salgas de la app. El descanso se cuenta desde el final de la sesión.
 - Pantalla dividida y PiP: no se distingue la ventana; la puerta sale a pantalla completa sobre la app enfocada.
 
-### Fase 5: extras
+### Fase 5: extras · hecha
 - Gris por app (requiere un permiso dado una vez por adb).
 - Notificaciones de las apps vigiladas agrupadas a horas fijas.
 - Protección contra desinstalar en modo foco (Device Admin).
+
+**Cómo quedó (`k4cher/notify/`, `k4cher/extras/`):**
+- **Entregas:** vuelve la lógica de lotes de cb1ed7c (`Batching`, con tests) sin el panel propio. `NotificationBatcher` engancha al listener de Supernova y pospone (`snoozeNotification`) las notificaciones de apps CENSURADAS hasta la siguiente hora de entrega. Nunca retiene llamadas, alarmas, recordatorios, eventos, navegación, transporte, notificaciones fijas, las de k4cher ni las del sistema. La hoja muestra solo cuentas por app, nunca contenido; INICIO enseña *N retenidas · hh:mm* si hay alguna.
+- **Gris:** `GuardService` avisa a `Grayscale` de la app al frente. Si toca gris guarda antes los valores exactos de `accessibility_display_daltonizer(_enabled)` y luego pone monocromo; al salir, al parar el servicio o al arrancar tras un fallo los devuelve (vacío incluido). Las decisiones están en `GrayRules`, puro y con tests. Necesita `WRITE_SECURE_SETTINGS` por adb; la hoja lo detecta y da la línea exacta con el paquete leído en tiempo de ejecución.
+- **Protección:** `K4cherAdmin`, un Device Admin sin políticas. Durante un foco o un horario el guardián tapa las pantallas de administradores de dispositivo con su tarjeta, y la hoja no deja desactivarlo; fuera, se desactiva con un toque. `onDisableRequested` da un aviso tranquilo. Decisiones en `Protection`, con tests.
+
+**Diferencias con el plan:**
+- Los ajustes van en un `ExtrasStore` propio y no en `CampoStore`: los leen también el listener y el guardián, y `CampoStore` pasaría el límite de funciones.
+- La página de información de la app no se tapa: en Android 16 es una `SpaActivity` genérica que no se distingue por app sin leer la ventana, y el guardián no lee contenido. No hace falta: con el administrador activo, Android ya desactiva *Desinstalar* y *Forzar detención* (sale el aviso de desactivarlo antes), y esa pantalla sí está tapada.
+- La protección es exactamente "administrador activo"; no hay un interruptor aparte que pueda quedar desincronizado.
+- Volver de recientes a una pantalla solo da `FrameLayout` en el evento: `ScreenNames` recuerda la última actividad real de cada app.
 
 ## Riesgos
 

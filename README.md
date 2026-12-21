@@ -48,6 +48,20 @@ With k4cher's accessibility service on, the wait screen stands in front of a cen
 
 **Turning it on**: widgets page › *bloqueo en todo el móvil* (or INICIO › *foco*, or long-press k4cher › *Foco*) › *activar en accesibilidad* › k4cher › on. On Android 13+, if the switch is greyed out ("restricted setting"): Settings › Apps › k4cher › ⋮ › *Allow restricted settings*, then turn it on again. Then tap *no optimizar k4cher* so the phone doesn't stop the service.
 
+### Extras
+
+All three are set up from the widgets page, each in its own sheet, and all three are off until you turn them on.
+
+* **Notification deliveries**: notifications from censored apps wait and arrive together at fixed times (12:00 and 18:00 to start with; add, change or remove times in the sheet). Calls, alarms, reminders, events, navigation, ongoing notifications, k4cher's own and the system's always come through at once. The sheet shows how many are held, the next delivery and which apps they come from, never their content; INICIO shows *N retenidas · 18:00* only while something is held. Turning it on: widgets › *entregas de notificaciones* › *retener · sí*. It needs notification access (the sheet takes you there if it is missing).
+* **Grey per app**: while a censored app is in front the screen turns black and white, and your colour settings come back exactly as they were when you leave it (also after a crash or a restart). *también en apps de nivel medio* extends it to half apps. It needs the accessibility service and one permission that can only be given from a computer, once:
+
+  ```
+  adb shell pm grant dev.k4cher android.permission.WRITE_SECURE_SETTINGS
+  ```
+
+  (`dev.k4cher.debug` for a debug build; the sheet shows the exact line for your install and copies it.) Then widgets › *gris en apps censuradas* › *gris · sí*.
+* **Uninstall protection during focus**: k4cher becomes a device admin with no powers at all; it only makes Android ask to deactivate it before it can be uninstalled or force-stopped. During a focus or a schedule, k4cher covers the device admin screens with its calm card and the sheet will not switch it off; outside them it switches off with one tap, here or in Settings. The phone, the emergency dialer and the rest of Settings stay open. Turning it on: widgets › *proteger contra desinstalar* › *proteger · no → activar* › *Activate*.
+
 ### CAMPO, page by page
 
 * **INICIO**: a big clock whose colour warms through the day, your next event, the reading you are on, the focus line, today's phone time (*uso*), a *+ nota* to jot something down without leaving home, and your pinned apps.
