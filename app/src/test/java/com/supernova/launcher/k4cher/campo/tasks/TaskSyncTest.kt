@@ -43,13 +43,18 @@ class TaskSyncTest {
             task("changed", remoteId = "r1", dirty = true),
             task("gone", remoteId = "r2", dirty = true).copy(deleted = true),
             task("goneUnsent", dirty = true).copy(deleted = true),
-            task("clean", remoteId = "r3")
+            task("clean", remoteId = "r3"),
+            task("beforePairing"),
+            task("longDone").copy(done = true)
         )
         val out = TaskSync.outbox(tasks)
-        assertEquals(listOf("new"), out.create.map { it.id })
+        assertEquals(listOf("new", "beforePairing"), out.create.map { it.id })
         assertEquals(listOf("changed"), out.patch.map { it.id })
         assertEquals(listOf("gone"), out.delete.map { it.id })
-        assertEquals(listOf("new", "changed", "gone", "clean"), TaskSync.purgeUnsent(tasks).map { it.id })
+        assertEquals(
+            listOf("new", "changed", "gone", "clean", "beforePairing", "longDone"),
+            TaskSync.purgeUnsent(tasks).map { it.id }
+        )
     }
 
     @Test

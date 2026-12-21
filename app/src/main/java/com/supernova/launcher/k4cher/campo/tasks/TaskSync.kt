@@ -33,10 +33,13 @@ object TaskSync {
         }
     }
 
+    // New tasks go whether marked or not: one made before pairing (or
+    // before the sync existed) is new to the Centralita too, unless it was
+    // long done. Changes and removals go only when marked.
     fun outbox(tasks: List<Task>): Outbox {
         val dirty = tasks.filter { it.dirty }
         return Outbox(
-            create = dirty.filter { !it.deleted && it.remoteId == null },
+            create = tasks.filter { !it.deleted && it.remoteId == null && (it.dirty || !it.done) },
             patch = dirty.filter { !it.deleted && it.remoteId != null },
             delete = dirty.filter { it.deleted && it.remoteId != null }
         )
