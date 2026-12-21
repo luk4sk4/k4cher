@@ -26,8 +26,9 @@ import kotlinx.coroutines.launch
 // drawn at a third of its colour so it doesn't shout. The launcher hosts
 // them (WidgetController, as for the feed's widget cards); "+ añadir
 // widget" runs its picker and a long press offers Quitar, which gives the
-// widget's id back. Last, the way to the Centralita's screen and the
-// switch for CAMPO's lock screen (campo/lock).
+// widget's id back. Last, the way to the Centralita's screen, the
+// switch for CAMPO's lock screen (campo/lock) and ajustes · foco, with
+// whether the guard runs over the whole phone (k4cher/guard).
 internal class WidgetsPage(
     private val activity: ComponentActivity,
     val view: View,
@@ -51,6 +52,14 @@ internal class WidgetsPage(
         view.findViewById<View>(R.id.campoWidgetsAdd).setOnClickListener { host.addWidget() }
         val centralita = view.findViewById<TextView>(R.id.campoWidgetsCentralita)
         centralita.setOnClickListener { CentralitaActivity.open(activity) }
+        val guard = view.findViewById<TextView>(R.id.campoWidgetsGuard)
+        guard.setOnClickListener { com.supernova.launcher.k4cher.guard.FocusActivity.open(activity) }
+        // Switched on or off in the system's settings: read on every return.
+        activity.lifecycle.addObserver(
+            androidx.lifecycle.LifecycleEventObserver { _, event ->
+                if (event == Lifecycle.Event.ON_RESUME) guard.setText(guardEntry())
+            }
+        )
         val lock = view.findViewById<TextView>(R.id.campoWidgetsLock)
         lock.setOnClickListener { store.setLockScreen(store.snapshot.value?.lockScreen != true) }
         activity.lifecycleScope.launch {
@@ -68,6 +77,13 @@ internal class WidgetsPage(
             }
         }
     }
+
+    private fun guardEntry(): Int =
+        if (com.supernova.launcher.SupernovaAccessibilityService.isEnabled(activity)) {
+            R.string.k4cher_guard_entry_on
+        } else {
+            R.string.k4cher_guard_setup_entry
+        }
 
     private fun entryText(status: CentralitaStore.Status): Int = when (status) {
         CentralitaStore.Status.PAIRED -> R.string.k4cher_centralita_entry_paired

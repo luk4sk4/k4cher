@@ -74,6 +74,23 @@
             android:visibility="gone"
             tools:text="sigues en: Ficciones · 34 %"
             tools:visibility="visible" />
+
+        <!-- k4cher's focus: "en foco hasta las 18:30" while one runs, else
+             a quiet way to start one (HomeFocusLine). -->
+        <TextView
+            android:id="@+id/campoFocus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:background="?attr/selectableItemBackground"
+            android:ellipsize="end"
+            android:fontFamily="serif"
+            android:maxLines="1"
+            android:minHeight="32dp"
+            android:gravity="center_vertical"
+            android:textColor="@color/campo_ink"
+            android:textSize="16sp"
+            tools:text="en foco hasta las 18:30" />
     </LinearLayout>
 
     <LinearLayout

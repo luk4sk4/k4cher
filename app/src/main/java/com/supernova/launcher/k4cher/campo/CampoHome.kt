@@ -78,6 +78,8 @@ class CampoHome private constructor(
 
     init {
         HomeReadingLine(activity, home)
+        com.supernova.launcher.k4cher.guard.HomeFocusLine(activity, home)
+        com.supernova.launcher.k4cher.guard.FocusShortcut.publish(activity)
         pages.onSelected = {
             if (it == CampoPages.READINGS) readings.onShown()
             if (it == CampoPages.TASKS) tasks.onShown()

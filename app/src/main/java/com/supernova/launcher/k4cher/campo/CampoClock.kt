@@ -88,10 +88,15 @@ internal class CampoClock(private val activity: ComponentActivity, root: View) {
     fun refreshWarmth(packages: Set<String>) {
         activity.lifecycleScope.launch {
             val fraction = withContext(Dispatchers.Default) {
+                // k4cher: a focus or schedule running keeps the field at its calmest.
+                val guard = com.supernova.launcher.k4cher.guard.GuardStore.get(activity).current()
+                val blocked = com.supernova.launcher.k4cher.guard.GuardPolicy
+                    .activeBlocks(guard, java.time.ZonedDateTime.now()).isNotEmpty()
                 val focus = FocusStore.get(activity)
                 val campo = CampoStore.get(activity)
                 val ownReading = ReadingStore.get(activity).read().day.on(LocalDate.now())
-                UsageReader.todayMillisByPackage(activity, packages)?.let {
+                val usage = if (blocked) null else UsageReader.todayMillisByPackage(activity, packages)
+                usage?.let {
                     val reading = ownReading + CampoWarmth.readingAppMillis(it, campo::isReadingApp)
                     CampoWarmth.fraction(CampoWarmth.censoredMillis(it, focus::levelOf), reading)
                 } ?: 0f
