@@ -21,6 +21,10 @@ import com.supernova.launcher.databinding.ActivityK4cherFocusBinding
 // greyed out ("restricted setting"): the steps to allow it are shown with
 // a way to the app's info. Last, the battery: some phones stop background
 // services, so k4cher asks once to be left out of battery optimisation.
+// Every system screen opens only on a tap, inside foco's own task: left
+// in a task of its own, Settings stayed in recents and came back by itself
+// when the launcher was updated (the system resumes the top task while the
+// home is away).
 class GuardSetup(private val context: Context, private val binding: ActivityK4cherFocusBinding) {
 
     init {
@@ -59,8 +63,7 @@ class GuardSetup(private val context: Context, private val binding: ActivityK4ch
         if (!start(ask)) start(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
     }
 
-    private fun start(intent: Intent): Boolean =
-        runCatching { context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess
+    private fun start(intent: Intent): Boolean = runCatching { context.startActivity(inTask(context, intent)) }.isSuccess
 
     companion object {
         private const val ARGS_KEY = ":settings:fragment_args_key"
@@ -71,10 +74,14 @@ class GuardSetup(private val context: Context, private val binding: ActivityK4ch
         fun openAccessibility(context: Context) {
             val flat = ComponentName(context, SupernovaAccessibilityService::class.java).flattenToString()
             val intent = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 .putExtra(ARGS_KEY, flat)
                 .putExtra(":settings:show_fragment_args", Bundle().apply { putString(ARGS_KEY, flat) })
-            runCatching { context.startActivity(intent) }
+            runCatching { context.startActivity(inTask(context, intent)) }
         }
+
+        // From a screen, into its task: gone with it, never a stray task.
+        // From elsewhere a new task is the only way.
+        fun inTask(context: Context, intent: Intent): Intent =
+            if (context is android.app.Activity) intent else intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     }
 }
