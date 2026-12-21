@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- k4cher CAMPO text, after diseno/conceptos/campo-pila.html: serif for
      what is read, small spaced capitals for what labels it. -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <style name="CampoLabel">
         <item name="android:alpha">0.65</item>
         <item name="android:letterSpacing">0.18</item>
@@ -191,12 +191,25 @@
         <item name="android:textColor">@color/campo_ink</item>
     </style>
 
-    <!-- The lock screen (campo/lock/LockActivity): CAMPO's ground from the
-         first frame, light bar icons, and no animation in or out. -->
-    <style name="Theme.Campo.Lock" parent="Theme.Supernova">
+    <!-- k4cher's own screens (the gate, the guard's cards, foco, uso, the
+         readers, the Centralita): CAMPO's ground from the first frame, with
+         light bar icons. Each starts a task of its own, and Android 12+
+         first shows a splash in the window's colours: on Supernova's
+         transparent window that was a white page with the app's icon, up
+         in front of an app the guard had just stopped. Here it is CAMPO's
+         dark ground and nothing else. -->
+    <style name="Theme.Campo" parent="Theme.Supernova">
         <item name="android:windowBackground">@color/campo_bg</item>
-        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:windowShowWallpaper">false</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="31">@color/campo_bg</item>
+        <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="31">@android:color/transparent</item>
+    </style>
+
+    <!-- The lock screen (campo/lock/LockActivity): as the rest, and no
+         animation in or out. -->
+    <style name="Theme.Campo.Lock">
+        <item name="android:windowAnimationStyle">@null</item>
     </style>
 </resources>

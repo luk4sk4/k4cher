@@ -216,7 +216,7 @@
             android:excludeFromRecents="true"
             android:exported="false"
             android:taskAffinity="${applicationId}.guard"
-            android:theme="@style/Theme.Supernova"
+            android:theme="@style/Theme.Campo"
             android:windowSoftInputMode="adjustResize" />
         <!-- k4cher: the guard's card over an app (a focus, a schedule, the
              end of a session), in the gate's task. -->
@@ -225,7 +225,7 @@
             android:excludeFromRecents="true"
             android:exported="false"
             android:taskAffinity="${applicationId}.guard"
-            android:theme="@style/Theme.Supernova"
+            android:theme="@style/Theme.Campo"
             android:windowSoftInputMode="adjustResize" />
         <!-- k4cher: ajustes · foco. Its own task, as the Centralita's. -->
         <activity
@@ -233,7 +233,7 @@
             android:exported="false"
             android:label="@string/k4cher_focus_shortcut"
             android:taskAffinity="${applicationId}.focus"
-            android:theme="@style/Theme.Supernova" />
+            android:theme="@style/Theme.Campo" />
 
         <!-- k4cher: uso del móvil and one app's week. Their own task, as
              foco's, so home leaves them and recents can bring them back. -->
@@ -242,13 +242,13 @@
             android:exported="false"
             android:label="@string/k4cher_usage_task"
             android:taskAffinity="${applicationId}.usage"
-            android:theme="@style/Theme.Supernova" />
+            android:theme="@style/Theme.Campo" />
         <activity
             android:name=".k4cher.usage.UsageAppActivity"
             android:exported="false"
             android:label="@string/k4cher_usage_task"
             android:taskAffinity="${applicationId}.usage"
-            android:theme="@style/Theme.Supernova" />
+            android:theme="@style/Theme.Campo" />
 
         <!-- k4cher CAMPO lecturas: the PDF reader, a post, the poem of the
              day. A task of their own, so home leaves them where they were
@@ -258,19 +258,19 @@
             android:exported="false"
             android:label="@string/k4cher_reading_task"
             android:taskAffinity="${applicationId}.reading"
-            android:theme="@style/Theme.Supernova" />
+            android:theme="@style/Theme.Campo" />
         <activity
             android:name=".k4cher.campo.reading.ArticleActivity"
             android:exported="false"
             android:label="@string/k4cher_reading_task"
             android:taskAffinity="${applicationId}.reading"
-            android:theme="@style/Theme.Supernova" />
+            android:theme="@style/Theme.Campo" />
         <activity
             android:name=".k4cher.campo.reading.PoemActivity"
             android:exported="false"
             android:label="@string/k4cher_reading_task"
             android:taskAffinity="${applicationId}.reading"
-            android:theme="@style/Theme.Supernova" />
+            android:theme="@style/Theme.Campo" />
         <!-- k4cher CAMPO: the lock screen, over the system's keyguard
              (campo/lock). Put up as the screen goes off; one of it, out of
              recents, in a task of its own so finishing it shows whatever
@@ -291,7 +291,7 @@
             android:exported="false"
             android:label="@string/k4cher_centralita_task"
             android:taskAffinity="${applicationId}.centralita"
-            android:theme="@style/Theme.Supernova"
+            android:theme="@style/Theme.Campo"
             android:windowSoftInputMode="adjustResize" />
 
         <!-- Its own task: a distinct
