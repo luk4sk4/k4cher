@@ -15,6 +15,7 @@ import com.supernova.launcher.databinding.ActivityK4cherGuardBinding
 import com.supernova.launcher.k4cher.FocusStore
 import com.supernova.launcher.k4cher.campo.CampoDialogs
 import com.supernova.launcher.k4cher.campo.FieldDrawable
+import com.supernova.launcher.k4cher.extras.K4cherAdmin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.time.ZonedDateTime
@@ -23,6 +24,8 @@ import java.time.ZonedDateTime
 // During a focus or a schedule (BlockIt's lockout): until when, and a
 // paracaÃ­das to get out early, from the day's stock. At a session's end
 // (Defang's end card): how long today, "salir", and "alargar" once a day.
+// Over Settings' device admin screens while uninstall protection holds
+// (Protection): the same block card, saying the protection stays.
 // Leaving, by the word or by back, always goes home; the app stays under.
 class GuardActivity : ComponentActivity() {
 
@@ -31,6 +34,7 @@ class GuardActivity : ComponentActivity() {
     private val appPackage by lazy { intent.getStringExtra(EXTRA_PACKAGE).orEmpty() }
     private val label by lazy { GateIntents.label(this, appPackage) }
     private val end by lazy { intent.getBooleanExtra(EXTRA_END, false) }
+    private val protect by lazy { intent.getBooleanExtra(EXTRA_PROTECT, false) }
     private var extension: GuardExtension? = null
     private var painted = 0
 
@@ -86,6 +90,12 @@ class GuardActivity : ComponentActivity() {
     }
 
     private fun blockNow(): Block? {
+        // Over a device admin screen: free again once the admin is off or
+        // the focus is over (a paracaídas, the clock).
+        if (protect) {
+            return GuardPolicy.activeBlocks(store.current(), ZonedDateTime.now())
+                .firstOrNull()?.takeIf { K4cherAdmin.isActive(this) }
+        }
         val verdict = GuardPolicy.decide(
             appPackage, FocusStore.get(this).levelOf(appPackage), false, store.current(), ZonedDateTime.now()
         )
@@ -105,9 +115,11 @@ class GuardActivity : ComponentActivity() {
         } else {
             getString(R.string.k4cher_guard_schedule_until, until)
         }
-        binding.guardDetail.text = getString(
-            if (block.isFocus) R.string.k4cher_guard_not_packed else R.string.k4cher_guard_schedule_free, label
-        )
+        binding.guardDetail.text = when {
+            protect -> getString(R.string.k4cher_protect_card)
+            block.isFocus -> getString(R.string.k4cher_guard_not_packed, label)
+            else -> getString(R.string.k4cher_guard_schedule_free, label)
+        }
         val left = store.current().parachutesLeft(GuardStore.today())
         binding.guardOn.text = if (left > 0) {
             resources.getQuantityString(R.plurals.k4cher_guard_parachute, left, left)
@@ -150,6 +162,7 @@ class GuardActivity : ComponentActivity() {
     companion object {
         const val EXTRA_PACKAGE = "k4cher.guard.package"
         const val EXTRA_END = "k4cher.guard.end"
+        const val EXTRA_PROTECT = "k4cher.guard.protect"
         private const val DIMMED = 0.45f
         private val PARACHUTE_FOCUS = R.string.k4cher_guard_parachute_focus
         private val PARACHUTE_SCHEDULE = R.string.k4cher_guard_parachute_schedule

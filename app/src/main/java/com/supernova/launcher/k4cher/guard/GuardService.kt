@@ -6,6 +6,9 @@ import android.os.Handler
 import android.os.Looper
 import android.view.accessibility.AccessibilityEvent
 import com.supernova.launcher.k4cher.FocusStore
+import com.supernova.launcher.k4cher.extras.Grayscale
+import com.supernova.launcher.k4cher.extras.K4cherAdmin
+import com.supernova.launcher.k4cher.extras.Protection
 import java.time.ZonedDateTime
 
 // k4cher: the guard inside the accessibility service. Each window-state
@@ -15,7 +18,10 @@ import java.time.ZonedDateTime
 // recents, a link), and puts up the gate, a focus card or the end of a
 // session over it. While an app's session runs, a small overlay shows the
 // time left; a tick keeps watching so a session that ends, or a schedule
-// that starts, with the app in front is caught there.
+// that starts, with the app in front is caught there. The same signal
+// turns the extras' grey on and off (Grayscale), and during a focus or a
+// schedule keeps Settings' device admin screens closed while uninstall
+// protection is on (Protection).
 class GuardService(private val service: AccessibilityService) {
 
     private val essentials = Essentials.get(service)
@@ -24,25 +30,40 @@ class GuardService(private val service: AccessibilityService) {
     private val handler = Handler(Looper.getMainLooper())
     private val overlay = SessionOverlay(service)
     private val check = Runnable { check() }
+    private val gray = Grayscale.get(service)
+    private val screens = ScreenNames(service)
 
     // The user's app in front, or null for a launcher or k4cher's own screens.
     private var foreground: String? = null
+    private var foregroundClass: String? = null
 
     // The app whose session time is showing: its end, in front, is the end card.
     private var timing: String? = null
     private var lastShown: String? = null
     private var lastShownMs = 0L
 
+    init {
+        // A grey left on by a process that died is given back first.
+        gray.release()
+    }
+
     fun onEvent(event: AccessibilityEvent) {
         if (event.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return
         val pkg = event.packageName?.toString().orEmpty()
-        val kind = Foreground.classify(
-            pkg, event.className?.toString(), service.packageName, essentials.keyboards(), essentials.homes()
-        )
+        val className = event.className?.toString()
+        val screen = screens.current(pkg, className)
+        // Settings is a home too (its FallbackHome): its device admin
+        // screens still count as an app in front, for Protection.
+        val kind = if (Protection.isAdminScreen(screen)) {
+            Foreground.Kind.APP
+        } else {
+            Foreground.classify(pkg, className, service.packageName, essentials.keyboards(), essentials.homes())
+        }
         when (kind) {
             Foreground.Kind.IGNORE -> Unit
             Foreground.Kind.NONE -> {
                 foreground = null
+                gray.follow(null)
                 timing = null
                 overlay.hide()
                 handler.removeCallbacks(check)
@@ -50,6 +71,8 @@ class GuardService(private val service: AccessibilityService) {
             Foreground.Kind.APP -> {
                 if (pkg != foreground) timing = null
                 foreground = pkg
+                foregroundClass = screen
+                gray.follow(pkg)
                 handler.removeCallbacks(check)
                 handler.postDelayed(check, SETTLE_MS)
             }
@@ -59,12 +82,18 @@ class GuardService(private val service: AccessibilityService) {
     fun stop() {
         handler.removeCallbacks(check)
         overlay.hide()
+        gray.release()
     }
 
     private fun check() {
         handler.removeCallbacks(check)
         val pkg = foreground ?: return
         store.settle()
+        if (keepsAdminClosed()) {
+            cover(pkg, GateIntents.card(service, pkg, end = false, protect = true))
+            handler.postDelayed(check, IDLE_TICK_MS)
+            return
+        }
         val verdict = if (essentials.isGuarded(pkg)) {
             GuardPolicy.decide(pkg, levels.levelOf(pkg), false, store.current(), ZonedDateTime.now())
         } else {
@@ -80,6 +109,15 @@ class GuardService(private val service: AccessibilityService) {
         }
         handler.postDelayed(check, if (timing != null) TICK_MS else IDLE_TICK_MS)
     }
+
+    // Settings' device admin screens, during a focus or a schedule, while
+    // k4cher is the admin that keeps itself from being uninstalled.
+    private fun keepsAdminClosed(): Boolean =
+        Protection.isAdminScreen(foregroundClass) && Protection.keepsClosed(
+            K4cherAdmin.isActive(service),
+            GuardPolicy.activeBlocks(store.current(), ZonedDateTime.now()).isNotEmpty(),
+            foregroundClass
+        )
 
     private fun showTime(pkg: String) {
         timing = pkg

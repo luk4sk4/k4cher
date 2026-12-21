@@ -46,11 +46,13 @@ object GateIntents {
             .putExtra(GateSession.EXTRA_OVER_APP, true)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
 
-    // A focus or schedule card, or the end of a session.
-    fun card(context: Context, packageName: String, end: Boolean): Intent =
+    // A focus or schedule card, or the end of a session; [protect] for the
+    // device admin screens kept closed during one.
+    fun card(context: Context, packageName: String, end: Boolean, protect: Boolean = false): Intent =
         Intent(context, GuardActivity::class.java)
             .putExtra(GuardActivity.EXTRA_PACKAGE, packageName)
             .putExtra(GuardActivity.EXTRA_END, end)
+            .putExtra(GuardActivity.EXTRA_PROTECT, protect)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
 
     fun label(context: Context, packageName: String): String = runCatching {

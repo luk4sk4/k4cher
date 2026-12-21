@@ -87,6 +87,13 @@ class CampoHome private constructor(
         // A quick note from INICIO, without leaving it.
         home.findViewById<View>(R.id.campoNoteAdd).setOnClickListener { tasks.notes.write() }
         com.supernova.launcher.k4cher.guard.HomeFocusLine(activity, home)
+        com.supernova.launcher.k4cher.notify.HomeHeldLine(activity, home)
+        com.supernova.launcher.k4cher.extras.ExtrasRows(activity, widgets.view)
+        // A grey left on by a process that died, given back when the guard
+        // isn't there to do it.
+        if (!com.supernova.launcher.SupernovaAccessibilityService.isRunning()) {
+            com.supernova.launcher.k4cher.extras.Grayscale.get(activity).release()
+        }
         com.supernova.launcher.k4cher.guard.FocusShortcut.publish(activity)
         pages.onSelected = {
             if (it == CampoPages.READINGS) readings.onShown()

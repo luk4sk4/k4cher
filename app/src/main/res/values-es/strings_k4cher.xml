@@ -350,4 +350,47 @@
     <string name="k4cher_note_new">nota nueva</string>
     <string name="k4cher_note_edit">nota</string>
     <string name="k4cher_note_hint">apúntalo…</string>
+    <!-- k4cher extras (fase 5): entregas, gris, protección contra desinstalar. -->
+    <string name="k4cher_deliveries_entry_off">entregas de notificaciones · no</string>
+    <string name="k4cher_deliveries_entry_on">entregas de notificaciones · %1$s</string>
+    <string name="k4cher_times_and">%1$s y %2$s</string>
+    <string name="k4cher_deliveries_title">entregas de notificaciones</string>
+    <string name="k4cher_deliveries_body">Las notificaciones de las apps censuradas esperan y llegan juntas a estas horas. Llamadas, alarmas, recordatorios, eventos, rutas y lo que está en curso llegan siempre al momento.</string>
+    <string name="k4cher_deliveries_hold_on">retenerlas · sí</string>
+    <string name="k4cher_deliveries_hold_off">retenerlas · no</string>
+    <string name="k4cher_deliveries_add">+ añadir una hora</string>
+    <string name="k4cher_deliveries_remove">quitar</string>
+    <string name="k4cher_deliveries_now">ahora</string>
+    <string name="k4cher_deliveries_held">retenidas: %1$s · próxima entrega %2$s</string>
+    <string name="k4cher_deliveries_none">nada retenido · próxima entrega %1$s</string>
+    <string name="k4cher_deliveries_no_access">k4cher aún no ve las notificaciones → darle acceso</string>
+    <plurals name="k4cher_held_home">
+        <item quantity="one">%1$s retenida · %2$s</item>
+        <item quantity="many">%1$s retenidas · %2$s</item>
+        <item quantity="other">%1$s retenidas · %2$s</item>
+    </plurals>
+    <string name="k4cher_gray_entry_off">gris en apps censuradas · no</string>
+    <string name="k4cher_gray_entry_on">gris en apps censuradas · sí</string>
+    <string name="k4cher_gray_entry_half">gris en apps censuradas y medias · sí</string>
+    <string name="k4cher_gray_entry_permission">gris en apps censuradas · falta un permiso</string>
+    <string name="k4cher_gray_title">gris</string>
+    <string name="k4cher_gray_body">Mientras una app censurada está delante, toda la pantalla pasa a gris y la app engancha menos. Tus ajustes de color vuelven en cuanto sales de ella.</string>
+    <string name="k4cher_gray_on">gris · sí</string>
+    <string name="k4cher_gray_off">gris · no</string>
+    <string name="k4cher_gray_half_on">también en apps de nivel medio · sí</string>
+    <string name="k4cher_gray_half_off">también en apps de nivel medio · no</string>
+    <string name="k4cher_gray_permission">Android solo deja a k4cher cambiar el color de la pantalla con un permiso que se da una vez desde un ordenador, con la depuración USB activada:</string>
+    <string name="k4cher_gray_copy">copiar la línea</string>
+    <string name="k4cher_gray_copied">copiada</string>
+    <string name="k4cher_protect_entry_off">proteger contra desinstalar · no</string>
+    <string name="k4cher_protect_entry_on">proteger contra desinstalar · durante el foco</string>
+    <string name="k4cher_protect_title">proteger contra desinstalar</string>
+    <string name="k4cher_protect_body">k4cher pasa a ser una app de administración del dispositivo, sin ningún poder sobre el móvil: solo hace que Android pida desactivarla antes de desinstalar. Durante un foco o un horario, k4cher no deja abrir esa pantalla; fuera de ellos se desactiva aquí, o en Ajustes, con un toque.</string>
+    <string name="k4cher_protect_on">proteger · sí</string>
+    <string name="k4cher_protect_off">proteger · no → activar</string>
+    <string name="k4cher_protect_locked">Durante el foco no se puede desactivar. Al terminar, sí.</string>
+    <string name="k4cher_protect_why">Solo para que Android pida desactivar k4cher antes de desinstalarlo. Durante un foco, k4cher no deja dar ese paso.</string>
+    <string name="k4cher_protect_admin_label">k4cher · protección contra desinstalar</string>
+    <string name="k4cher_protect_disable_warning">k4cher dejará de impedir que lo desinstalen durante un foco.</string>
+    <string name="k4cher_protect_card">La protección contra desinstalar sigue hasta que termine.</string>
 </resources>

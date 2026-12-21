@@ -128,6 +128,21 @@
                 android:paddingEnd="0dp"
                 android:text="@string/k4cher_note_add" />
         </LinearLayout>
+
+        <!-- k4cher: what the deliveries hold, only while something waits
+             ("3 retenidas · 18:00"); a tap opens their sheet (HomeHeldLine). -->
+        <TextView
+            android:id="@+id/campoHeld"
+            style="@style/CampoLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="32dp"
+            android:alpha="0.5"
+            android:background="@drawable/campo_row_press"
+            android:gravity="center_vertical"
+            android:maxLines="1"
+            android:visibility="gone"
+            tools:text="3 retenidas · 18:00"
+            tools:visibility="visible" />
     </LinearLayout>
 
     <LinearLayout

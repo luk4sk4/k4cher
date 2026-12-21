@@ -43,6 +43,12 @@
          of battery optimisation so the guard's service isn't stopped, as
          Defang does. -->
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <!-- k4cher: grey for censored apps (k4cher/extras/Grayscale) writes
+         the system's colour correction. No screen can grant it: it is given
+         once over adb (pm grant), and without it nothing is touched. -->
+    <uses-permission
+        android:name="android.permission.WRITE_SECURE_SETTINGS"
+        tools:ignore="ProtectedPermissions" />
     <!-- Feed page (Phase 7). Runtime-gated and requested contextually (feed
          settings rows, in-card grant buttons) - never at startup.
          READ_CALENDAR backs the upcoming-events card. -->
@@ -339,6 +345,22 @@
             <meta-data
                 android:name="android.app.device_admin"
                 android:resource="@xml/device_admin" />
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- k4cher: uninstall protection during a focus (k4cher/extras).
+             An admin with no policies at all, apart from Supernova's. -->
+        <receiver
+            android:name=".k4cher.extras.K4cherAdmin"
+            android:description="@string/k4cher_protect_why"
+            android:exported="true"
+            android:label="@string/k4cher_protect_admin_label"
+            android:permission="android.permission.BIND_DEVICE_ADMIN">
+            <meta-data
+                android:name="android.app.device_admin"
+                android:resource="@xml/k4cher_admin" />
             <intent-filter>
                 <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
             </intent-filter>

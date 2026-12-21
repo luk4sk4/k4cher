@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- k4cher: uninstall protection. No policy at all: being an active admin
+     is all it takes for Android to refuse uninstalling k4cher until the
+     admin is switched off. -->
+<device-admin>
+    <uses-policies />
+</device-admin>

@@ -106,6 +106,54 @@
                 android:text="@string/k4cher_guard_setup_entry"
                 android:textSize="16sp"
                 android:textStyle="italic" />
+
+            <!-- k4cher's extras (k4cher/extras, ExtrasRows): censored apps' notifications held for fixed times. -->
+            <TextView
+                android:id="@+id/campoWidgetsDeliveries"
+                style="@style/CampoLine"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:alpha="0.8"
+                android:background="@drawable/campo_row_press"
+                android:gravity="center_vertical"
+                android:minHeight="48dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:text="@string/k4cher_deliveries_entry_off"
+                android:textSize="16sp"
+                android:textStyle="italic" />
+
+            <!-- k4cher's extras (k4cher/extras, ExtrasRows): grey while a censored app is in front. -->
+            <TextView
+                android:id="@+id/campoWidgetsGray"
+                style="@style/CampoLine"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:alpha="0.8"
+                android:background="@drawable/campo_row_press"
+                android:gravity="center_vertical"
+                android:minHeight="48dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:text="@string/k4cher_gray_entry_off"
+                android:textSize="16sp"
+                android:textStyle="italic" />
+
+            <!-- k4cher's extras (k4cher/extras, ExtrasRows): no uninstalling k4cher during a focus. -->
+            <TextView
+                android:id="@+id/campoWidgetsProtect"
+                style="@style/CampoLine"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:alpha="0.8"
+                android:background="@drawable/campo_row_press"
+                android:gravity="center_vertical"
+                android:minHeight="48dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:text="@string/k4cher_protect_entry_off"
+                android:textSize="16sp"
+                android:textStyle="italic" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </FrameLayout>

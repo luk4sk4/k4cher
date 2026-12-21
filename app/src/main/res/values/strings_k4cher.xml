@@ -355,4 +355,46 @@
     <string name="k4cher_note_new">new note</string>
     <string name="k4cher_note_edit">note</string>
     <string name="k4cher_note_hint">write it down…</string>
+    <!-- k4cher extras (phase 5): deliveries, grey, uninstall protection. -->
+    <string name="k4cher_deliveries_entry_off">notification deliveries · off</string>
+    <string name="k4cher_deliveries_entry_on">notification deliveries · %1$s</string>
+    <string name="k4cher_times_and">%1$s and %2$s</string>
+    <string name="k4cher_deliveries_title">notification deliveries</string>
+    <string name="k4cher_deliveries_body">Censored apps\' notifications wait and come together at these times. Calls, alarms, reminders, events, directions and anything ongoing always come at once.</string>
+    <string name="k4cher_deliveries_hold_on">hold them · yes</string>
+    <string name="k4cher_deliveries_hold_off">hold them · no</string>
+    <string name="k4cher_deliveries_add">+ add a time</string>
+    <string name="k4cher_deliveries_remove">remove</string>
+    <string name="k4cher_deliveries_now">now</string>
+    <string name="k4cher_deliveries_held">held: %1$s · next delivery %2$s</string>
+    <string name="k4cher_deliveries_none">nothing held · next delivery %1$s</string>
+    <string name="k4cher_deliveries_no_access">k4cher can\'t see notifications yet → allow it</string>
+    <plurals name="k4cher_held_home">
+        <item quantity="one">%1$s held · %2$s</item>
+        <item quantity="other">%1$s held · %2$s</item>
+    </plurals>
+    <string name="k4cher_gray_entry_off">grey for censored apps · off</string>
+    <string name="k4cher_gray_entry_on">grey for censored apps · on</string>
+    <string name="k4cher_gray_entry_half">grey for censored and half apps · on</string>
+    <string name="k4cher_gray_entry_permission">grey for censored apps · needs a permission</string>
+    <string name="k4cher_gray_title">grey</string>
+    <string name="k4cher_gray_body">While a censored app is in front, the whole screen turns grey, and the app pulls less. Your own colour settings come back as soon as you leave it.</string>
+    <string name="k4cher_gray_on">grey · yes</string>
+    <string name="k4cher_gray_off">grey · no</string>
+    <string name="k4cher_gray_half_on">in half apps too · yes</string>
+    <string name="k4cher_gray_half_off">in half apps too · no</string>
+    <string name="k4cher_gray_permission">Android only lets k4cher change the screen\'s colour with a permission given once from a computer, with USB debugging on:</string>
+    <string name="k4cher_gray_copy">copy the line</string>
+    <string name="k4cher_gray_copied">copied</string>
+    <string name="k4cher_protect_entry_off">uninstall protection · off</string>
+    <string name="k4cher_protect_entry_on">uninstall protection · during focus</string>
+    <string name="k4cher_protect_title">uninstall protection</string>
+    <string name="k4cher_protect_body">k4cher becomes a device admin app with no power over the phone: it only means Android asks to switch it off before uninstalling. During a focus or a schedule, k4cher keeps that screen closed; outside them it\'s switched off here, or in Settings, with a tap.</string>
+    <string name="k4cher_protect_on">protect · yes</string>
+    <string name="k4cher_protect_off">protect · no → turn on</string>
+    <string name="k4cher_protect_locked">During the focus it can\'t be switched off. When it ends, it can.</string>
+    <string name="k4cher_protect_why">Only so Android asks to switch k4cher off before uninstalling it. During a focus, k4cher keeps that step closed.</string>
+    <string name="k4cher_protect_admin_label">k4cher · uninstall protection</string>
+    <string name="k4cher_protect_disable_warning">k4cher will no longer stop itself from being uninstalled during a focus.</string>
+    <string name="k4cher_protect_card">Uninstall protection stays on until it ends.</string>
 </resources>
