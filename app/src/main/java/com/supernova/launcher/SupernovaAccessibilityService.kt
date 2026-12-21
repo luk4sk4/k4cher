@@ -15,7 +15,8 @@ class SupernovaAccessibilityService : AccessibilityService() {
     override fun onServiceConnected() {
         super.onServiceConnected()
         instance = this
-        guard = com.supernova.launcher.k4cher.guard.GuardService(this)
+        // k4cher: a guard that fails to start leaves the service up.
+        guard = runLogged("start the guard") { com.supernova.launcher.k4cher.guard.GuardService(this) }.getOrNull()
     }
 
     override fun onDestroy() {

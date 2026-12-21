@@ -9,6 +9,7 @@ import com.supernova.launcher.k4cher.FocusStore
 import com.supernova.launcher.k4cher.extras.Grayscale
 import com.supernova.launcher.k4cher.extras.K4cherAdmin
 import com.supernova.launcher.k4cher.extras.Protection
+import com.supernova.launcher.runLogged
 import java.time.ZonedDateTime
 
 // k4cher: the guard inside the accessibility service. Each window-state
@@ -22,6 +23,10 @@ import java.time.ZonedDateTime
 // turns the extras' grey on and off (Grayscale), and during a focus or a
 // schedule keeps Settings' device admin screens closed while uninstall
 // protection is on (Protection).
+// Nothing here may throw out to the system: an accessibility service that
+// crashes is marked as such and stays off until the user switches it on
+// again by hand, so every way in (an event, the tick, stopping) catches
+// and logs its failures (runLogged) and the guard carries on.
 class GuardService(private val service: AccessibilityService) {
 
     private val essentials = Essentials.get(service)
@@ -29,7 +34,7 @@ class GuardService(private val service: AccessibilityService) {
     private val levels = FocusStore.get(service)
     private val handler = Handler(Looper.getMainLooper())
     private val overlay = SessionOverlay(service)
-    private val check = Runnable { check() }
+    private val check = Runnable { runLogged("guard check") { check() }.onFailure { retry() } }
     private val gray = Grayscale.get(service)
     private val screens = ScreenNames(service)
 
@@ -43,12 +48,26 @@ class GuardService(private val service: AccessibilityService) {
     private var lastShownMs = 0L
 
     init {
-        // A grey left on by a process that died is given back first.
-        gray.release()
-        GuardSetup.returnAfterSwitchOn(service)
+        runLogged("start the guard") {
+            // A grey left on by a process that died is given back first.
+            gray.release()
+            GuardSetup.returnAfterSwitchOn(service)
+        }
     }
 
     fun onEvent(event: AccessibilityEvent) {
+        runLogged("guard event") { follow(event) }
+    }
+
+    fun stop() {
+        handler.removeCallbacks(check)
+        runLogged("stop the guard") {
+            overlay.hide()
+            gray.release()
+        }
+    }
+
+    private fun follow(event: AccessibilityEvent) {
         if (event.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return
         val pkg = event.packageName?.toString().orEmpty()
         val className = event.className?.toString()
@@ -80,10 +99,10 @@ class GuardService(private val service: AccessibilityService) {
         }
     }
 
-    fun stop() {
+    // A check that failed keeps watching, a little later.
+    private fun retry() {
         handler.removeCallbacks(check)
-        overlay.hide()
-        gray.release()
+        handler.postDelayed(check, IDLE_TICK_MS)
     }
 
     private fun check() {
