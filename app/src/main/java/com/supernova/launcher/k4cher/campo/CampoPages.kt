@@ -13,7 +13,7 @@ import com.supernova.launcher.R
 //
 // The launcher's own touch routing (swipe up for the drawer, down for the
 // shade, the feed's edge pull) belongs to INICIO only. A stream that starts
-// on any other page, or while a page is still sliding, is the pages' own:
+// on any other page, or while sliding toward one, is the pages' own:
 // their lists scroll and their rows take long presses (ownsStream).
 class CampoPages internal constructor(root: View, pages: List<View>) {
 
@@ -65,9 +65,17 @@ class CampoPages internal constructor(root: View, pages: List<View>) {
     }
 
     // Whether this event's stream belongs to the pages alone, decided at its
-    // press and held until the next one.
+    // press and held until the next one. A press while INICIO is still
+    // sliding back in (back or home pressed on a side page) is INICIO's: the
+    // slide ends at once, so the swipe down or up right after back works on
+    // the first try instead of being read as the pages' own.
     fun ownsStream(ev: MotionEvent): Boolean {
-        if (ev.actionMasked == MotionEvent.ACTION_DOWN) sideStream = !isHome
+        if (ev.actionMasked == MotionEvent.ACTION_DOWN) {
+            if (pager.currentItem == HOME && pager.scrollState != ViewPager2.SCROLL_STATE_IDLE) {
+                pager.setCurrentItem(HOME, false)
+            }
+            sideStream = pager.currentItem != HOME
+        }
         return sideStream
     }
 
