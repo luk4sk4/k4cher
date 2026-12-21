@@ -79,6 +79,17 @@ class GateActivity : ComponentActivity() {
             repeatOnLifecycle(Lifecycle.State.RESUMED) {
                 breathe()
                 try {
+                    if (session.resting) {
+                        // The rest left, minute by minute; once over, the wait begins.
+                        while (session.resting) {
+                            delay(TICK_MS)
+                            renderButton()
+                        }
+                        binding.gateSubtitle.text = getString(R.string.k4cher_gate_wait, wait)
+                        session.endRest(askReason = level == CensorLevel.CENSORED)
+                        remaining = wait
+                        renderButton()
+                    }
                     while (remaining > 0) {
                         delay(TICK_MS)
                         remaining--

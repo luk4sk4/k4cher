@@ -26,10 +26,10 @@ class GateSession(private val activity: ComponentActivity, private val binding: 
 
     val overApp: Boolean = intent.getBooleanExtra(EXTRA_OVER_APP, false)
 
-    // Until when the app rests; 0 when it doesn't.
-    val restUntilMs: Long = intent.getLongExtra(EXTRA_REST_UNTIL, 0L)
-        .takeIf { it > System.currentTimeMillis() } ?: 0L
-    val resting: Boolean get() = restUntilMs > 0L
+    // Until when the app rests; 0 when it doesn't. The rest can end with
+    // the gate up: it is the gate's ordinary wait from then on.
+    private val restUntilMs: Long = intent.getLongExtra(EXTRA_REST_UNTIL, 0L)
+    val resting: Boolean get() = restUntilMs > System.currentTimeMillis()
 
     init {
         if (overApp) {
@@ -61,6 +61,13 @@ class GateSession(private val activity: ComponentActivity, private val binding: 
         binding.gateReason.visibility = View.GONE
         binding.gateOpen.visibility = View.GONE
         binding.gateSession.visibility = View.GONE
+    }
+
+    // The rest ran out with the gate up: the way in, as on any gate.
+    fun endRest(askReason: Boolean) {
+        binding.gateOpen.visibility = View.VISIBLE
+        binding.gateReason.visibility = if (askReason) View.VISIBLE else View.GONE
+        if (SupernovaAccessibilityService.isRunning()) showChoices()
     }
 
     private fun showChoices() {
