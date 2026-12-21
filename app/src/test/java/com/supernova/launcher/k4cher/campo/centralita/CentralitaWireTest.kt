@@ -1,6 +1,7 @@
 package com.supernova.launcher.k4cher.campo.centralita
 
 import com.supernova.launcher.k4cher.campo.tasks.Task
+import com.supernova.launcher.k4cher.usage.UsageDays
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -65,13 +66,18 @@ class CentralitaWireTest {
     @Test
     fun `the summary holds totals and the top apps only`() {
         val minute = 60_000L
-        val day = DailySummary.Day(
+        val usage = UsageDays.Day(
             date = day,
-            foreground = mapOf("ig" to 72 * minute, "kindle" to 30 * minute, "calc" to 10_000L),
+            millis = mapOf("ig" to 72 * minute, "kindle" to 30 * minute, "calc" to 10_000L),
+            opens = mapOf("ig" to 7),
+            unlocks = 12,
+            recorded = true
+        )
+        val day = DailySummary.Day(
+            usage = usage,
             ownReadingMs = 15 * minute,
             isReadingApp = { it == "kindle" },
-            labelOf = { mapOf("ig" to "Instagram", "kindle" to "Kindle").getValue(it) },
-            opensOf = { if (it == "ig") 7 else 0 }
+            labelOf = { mapOf("ig" to "Instagram", "kindle" to "Kindle").getValue(it) }
         )
         val summary = DailySummary.build(day)
         assertEquals("2026-12-21", summary.date)

@@ -84,10 +84,12 @@ internal class CampoClock(private val activity: ComponentActivity, root: View) {
     }
 
     // Read on every return home; the cool colour without usage access. Reading
-    // today, in k4cher's readers or in reading apps, cools it back.
-    fun refreshWarmth(packages: Set<String>) {
+    // today, in k4cher's readers or in reading apps, cools it back. The apps
+    // are read here, as the uso screen reads them: the launcher's own list
+    // may not be in yet on the first return after a start.
+    fun refreshWarmth() {
         activity.lifecycleScope.launch {
-            val fraction = withContext(Dispatchers.Default) {
+            val fraction = withContext(Dispatchers.IO) {
                 // k4cher: a focus or schedule running keeps the field at its calmest.
                 val guard = com.supernova.launcher.k4cher.guard.GuardStore.get(activity).current()
                 val blocked = com.supernova.launcher.k4cher.guard.GuardPolicy
@@ -95,6 +97,7 @@ internal class CampoClock(private val activity: ComponentActivity, root: View) {
                 val focus = FocusStore.get(activity)
                 val campo = CampoStore.get(activity)
                 val ownReading = ReadingStore.get(activity).read().day.on(LocalDate.now())
+                val packages = UsageReader.launchableApps(activity).keys
                 val usage = if (blocked) null else UsageReader.todayMillisByPackage(activity, packages)
                 usage?.let {
                     val reading = ownReading + CampoWarmth.readingAppMillis(it, campo::isReadingApp)

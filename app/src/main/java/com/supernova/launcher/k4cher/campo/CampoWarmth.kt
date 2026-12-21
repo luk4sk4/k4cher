@@ -1,6 +1,7 @@
 package com.supernova.launcher.k4cher.campo
 
 import com.supernova.launcher.k4cher.CensorLevel
+import com.supernova.launcher.k4cher.usage.UsageFigures
 
 // k4cher CAMPO: how warm the clock field is. It starts the day a cool
 // blue-grey and turns to rust as today's time in censored apps adds up,
@@ -19,10 +20,10 @@ object CampoWarmth {
     private const val MID_STOP = 0.62f
     val STOPS = floatArrayOf(0f, MID_STOP, 1f)
 
-    // Today's time in the apps that are still censored. Only the apps the
-    // drawer lists count: the system's own screens never warm the field.
+    // Today's time in the apps that are still censored, as the "uso"
+    // screen counts it (UsageFigures).
     fun censoredMillis(byPackage: Map<String, Long>, levelOf: (String) -> CensorLevel): Long =
-        byPackage.entries.filter { levelOf(it.key) == CensorLevel.CENSORED }.sumOf { it.value }
+        UsageFigures.censoredMillis(byPackage, levelOf)
 
     // Today's time in the apps marked as reading apps, whatever their level.
     fun readingAppMillis(byPackage: Map<String, Long>, isReading: (String) -> Boolean): Long =

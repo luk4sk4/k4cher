@@ -1,6 +1,8 @@
 package com.supernova.launcher.k4cher.campo.centralita
 
-import java.time.LocalDate
+import com.supernova.launcher.k4cher.CensorLevel
+import com.supernova.launcher.k4cher.usage.UsageDays
+import com.supernova.launcher.k4cher.usage.UsageFigures
 import java.time.LocalDateTime
 
 // k4cher CAMPO: the day's summary for the Centralita's diary note, only if
@@ -12,35 +14,30 @@ object DailySummary {
 
     const val FROM_HOUR = 21
     const val TOP_APPS = 10
-    private const val MINUTE_MS = 60_000L
-    private const val DAY_MINUTES = 1440
 
     fun isDue(now: LocalDateTime, enabled: Boolean, lastSent: String?): Boolean =
         enabled && now.hour >= FROM_HOUR && lastSent != now.toLocalDate().toString()
 
-    // What the phone knows of today.
+    // What the phone knows of today: its use (UsageDays, the same day the
+    // "uso" screen shows), k4cher's own reading time, and the apps'
+    // names and which of them are reading apps.
     class Day(
-        val date: LocalDate,
-        // Each app's time on screen today, by package.
-        val foreground: Map<String, Long>,
-        // Time in k4cher's own reader.
+        val usage: UsageDays.Day,
         val ownReadingMs: Long,
         val isReadingApp: (String) -> Boolean,
-        val labelOf: (String) -> String,
-        val opensOf: (String) -> Int
+        val labelOf: (String) -> String
     )
 
     fun build(day: Day): CentralitaWire.Summary {
-        val screenMs = day.foreground.values.sum() + day.ownReadingMs
-        val readingMs = day.ownReadingMs + day.foreground.filterKeys(day.isReadingApp).values.sum()
+        val totals = UsageFigures.totals(day.usage, day.ownReadingMs, day.isReadingApp) { CensorLevel.FREE }
         // Ranked first, so only the apps sent are looked up by name.
-        val apps = day.foreground.map { (pkg, ms) -> Triple(pkg, minutes(ms), day.opensOf(pkg)) }
-            .filter { (_, minutes, opens) -> minutes > 0 || opens > 0 }
-            .sortedWith(compareByDescending<Triple<String, Int, Int>> { it.second }.thenByDescending { it.third })
-            .take(TOP_APPS)
-            .map { (pkg, minutes, opens) -> CentralitaWire.AppUse(day.labelOf(pkg), minutes, opens) }
-        return CentralitaWire.Summary(day.date.toString(), minutes(screenMs), minutes(readingMs), apps)
+        val apps = UsageFigures.top(day.usage, TOP_APPS)
+            .map { CentralitaWire.AppUse(day.labelOf(it.packageName), it.minutes, it.opens) }
+        return CentralitaWire.Summary(
+            day.usage.date.toString(),
+            UsageFigures.minutes(totals.screenMs),
+            UsageFigures.minutes(totals.readingMs),
+            apps
+        )
     }
-
-    private fun minutes(ms: Long): Int = (ms / MINUTE_MS).coerceIn(0L, DAY_MINUTES.toLong()).toInt()
 }

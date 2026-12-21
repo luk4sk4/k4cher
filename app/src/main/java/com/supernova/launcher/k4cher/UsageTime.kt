@@ -17,10 +17,21 @@ object UsageTime {
     // The app's events since [start], oldest first. A pause of an activity
     // never seen resuming (on screen since before [start]) counts from
     // [start]; still on screen at [now] counts up to [now].
-    fun foregroundMillis(events: List<Event>, start: Long, now: Long): Long {
+    fun foregroundMillis(events: List<Event>, start: Long, now: Long): Long =
+        spans(events, start, now).sumOf { it.millis }
+
+    // One stretch on screen, [from] to [to]. [carried]: already on screen
+    // at the window's start, so not an open made inside it.
+    data class Span(val from: Long, val to: Long, val carried: Boolean = false) {
+        val millis: Long get() = (to - from).coerceAtLeast(0)
+    }
+
+    // The app's stretches on screen since [start], oldest first, the last
+    // one cut at [now] if it is still open.
+    fun spans(events: List<Event>, start: Long, now: Long): List<Span> {
         val tracker = Tracker(start)
         events.forEach(tracker::take)
-        return tracker.total(now)
+        return tracker.spans(now)
     }
 
     // Every app's time on screen since [start], from one stream of events
@@ -29,10 +40,11 @@ object UsageTime {
         events.groupBy({ it.first }, { it.second }).mapValues { (_, mine) -> foregroundMillis(mine, start, now) }
 
     private class Tracker(private val start: Long) {
-        private var total = 0L
+        private val spans = mutableListOf<Span>()
         private val resumed = mutableSetOf<String>()
         private val seen = mutableSetOf<String>()
         private var openedAt: Long? = null
+        private var carried = false
 
         fun take(event: Event) {
             when (event.type) {
@@ -44,19 +56,26 @@ object UsageTime {
         }
 
         private fun resume(event: Event) {
-            if (resumed.isEmpty()) openedAt = event.timeMillis
+            if (resumed.isEmpty()) {
+                openedAt = event.timeMillis
+                carried = false
+            }
             resumed += event.activity
         }
 
         private fun pause(event: Event) {
-            if (event.activity !in seen && resumed.isEmpty()) openedAt = start
+            if (event.activity !in seen && resumed.isEmpty()) {
+                openedAt = start
+                carried = true
+            }
             resumed -= event.activity
             if (resumed.isNotEmpty()) return
-            openedAt?.let { total += (event.timeMillis - it).coerceAtLeast(0) }
+            openedAt?.let { spans += Span(it, maxOf(it, event.timeMillis), carried) }
             openedAt = null
         }
 
-        fun total(now: Long): Long = total + (openedAt?.let { (now - it).coerceAtLeast(0) } ?: 0L)
+        fun spans(now: Long): List<Span> =
+            spans + listOfNotNull(openedAt?.let { Span(it, maxOf(it, now), carried) })
     }
 
     // Whole hours and the minutes left over, rounded down.
