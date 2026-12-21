@@ -7,7 +7,6 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.os.Bundle
 import android.os.PowerManager
-import android.text.format.DateFormat
 import android.view.MotionEvent
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
@@ -15,8 +14,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.supernova.launcher.AppLanguage
 import com.supernova.launcher.databinding.ActivityK4cherLockBinding
+import com.supernova.launcher.k4cher.campo.CampoDates
 import com.supernova.launcher.k4cher.campo.CampoWarmth
 import com.supernova.launcher.k4cher.campo.FieldDrawable
 
@@ -84,9 +83,7 @@ class LockActivity : ComponentActivity() {
         binding.lockClockField.background = FieldDrawable(BLUR_DP * density, CORNER_DP * density).apply {
             setColors(CampoWarmth.gradient(LockScreen.warmth), CampoWarmth.STOPS)
         }
-        val skeleton = DateFormat.getBestDateTimePattern(AppLanguage.locale(this), "EEEEdMMMM").replace(",", "")
-        binding.lockDate.format12Hour = skeleton
-        binding.lockDate.format24Hour = skeleton
+        CampoDates.keepDay(binding.lockDate, FULL_DAY_LONG_MONTH)
     }
 
     private fun applyInsets() {
@@ -146,6 +143,7 @@ class LockActivity : ComponentActivity() {
     }
 
     private companion object {
+        const val FULL_DAY_LONG_MONTH = "EEEEdMMMM"
         const val BLUR_DP = 6f
         const val CORNER_DP = 6f
     }

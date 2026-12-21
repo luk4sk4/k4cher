@@ -3,7 +3,6 @@ package com.supernova.launcher.k4cher.campo
 import android.graphics.Typeface
 import android.text.SpannableString
 import android.text.Spanned
-import android.text.format.DateFormat
 import android.text.style.StyleSpan
 import android.view.View
 import android.widget.TextClock
@@ -12,7 +11,6 @@ import androidx.activity.ComponentActivity
 import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.lifecycleScope
 import com.supernova.launcher.AppFormat
-import com.supernova.launcher.AppLanguage
 import com.supernova.launcher.R
 import com.supernova.launcher.feed.CalendarCardSource
 import com.supernova.launcher.k4cher.FocusStore
@@ -45,9 +43,7 @@ internal class CampoClock(private val activity: ComponentActivity, root: View) {
 
     init {
         root.findViewById<View>(R.id.campoClockField).background = field
-        val skeleton = DateFormat.getBestDateTimePattern(AppLanguage.locale(activity), "EEEEdMMM").replace(",", "")
-        date.format12Hour = skeleton
-        date.format24Hour = skeleton
+        CampoDates.keepDay(date, CampoDates.FULL_DAY_MONTH)
         // The clock re-sets its text on every tick: redraw the next-event line
         // with it, so "mañana" turns into today at midnight and an event that
         // has begun gives way to the next one.

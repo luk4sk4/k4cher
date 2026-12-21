@@ -1,6 +1,8 @@
 package com.supernova.launcher.k4cher.campo
 
 import android.content.Context
+import android.widget.TextClock
+import androidx.core.widget.doAfterTextChanged
 import com.supernova.launcher.AppFormat
 import com.supernova.launcher.R
 import java.time.LocalDate
@@ -45,12 +47,34 @@ internal object CampoDates {
         return near?.let { context.getString(R.string.k4cher_campo_day_named, it, full) } ?: full
     }
 
+    // A TextClock showing today's date, "lunes 21 dic", in the launcher's
+    // language. TextClock names days and months in the process's default
+    // locale, which is the phone's when the process was started for a
+    // service (the guard, the notification listener) rather than a screen:
+    // the date came out as "MONDAY 21 DEC" beside Spanish text. So the clock
+    // shows today's date as literal text, written here, and writes it again
+    // on the first tick of a new day.
+    fun keepDay(clock: TextClock, skeleton: String) {
+        var shown: LocalDate? = null
+        fun write() {
+            val today = LocalDate.now()
+            if (today == shown) return
+            shown = today
+            val text = AppFormat.date(clock.context, millis(today), skeleton).replace(",", "")
+            val literal = "'" + text.replace("'", "''") + "'"
+            clock.format12Hour = literal
+            clock.format24Hour = literal
+        }
+        write()
+        clock.doAfterTextChanged { write() }
+    }
+
     // "diciembre", standalone.
     fun month(context: Context, day: LocalDate): String =
         AppFormat.date(context, millis(day), MONTH)
 
     private const val WEEKDAY_DAY = "EEEd"
     private const val FULL_DAY = "EEEEd"
-    private const val FULL_DAY_MONTH = "EEEEdMMM"
+    const val FULL_DAY_MONTH = "EEEEdMMM"
     private const val MONTH = "LLLL"
 }
