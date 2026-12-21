@@ -326,4 +326,33 @@
     <string name="k4cher_usage_home_off">use</string>
     <string name="k4cher_drawer_places">in k4cher</string>
     <string name="k4cher_note_add">+ note</string>
+    <!-- k4cher CAMPO para hoy: habits and quick notes. -->
+    <string name="k4cher_habits_title">habits</string>
+    <string name="k4cher_habits_edit">edit</string>
+    <string name="k4cher_habits_empty">+ a habit</string>
+    <string name="k4cher_habit_auto">a day within the limit</string>
+    <string name="k4cher_habit_auto_line">%1$s · automatic</string>
+    <string name="k4cher_habit_auto_today">%1$s of %2$s</string>
+    <string name="k4cher_habit_auto_missed">over today: %1$s of %2$s</string>
+    <string name="k4cher_habit_auto_access">needs usage access</string>
+    <plurals name="k4cher_habit_streak">
+        <item quantity="one">%1$s day in a row</item>
+        <item quantity="other">%1$s days in a row</item>
+    </plurals>
+    <string name="k4cher_habit_mark_done">Mark as done today</string>
+    <string name="k4cher_habit_mark_undone">Unmark today</string>
+    <string name="k4cher_habit_add_hint">+ add a habit…</string>
+    <string name="k4cher_habit_add_auto">+ a day within the limit</string>
+    <string name="k4cher_habit_limit">censored apps a day, at most</string>
+    <string name="k4cher_habit_full">Six habits at most</string>
+    <string name="k4cher_habit_up">Move up</string>
+    <string name="k4cher_habit_delete">Delete</string>
+    <string name="k4cher_glyph_up" translatable="false">↑</string>
+    <string name="k4cher_notes_title">notes</string>
+    <string name="k4cher_notes_empty">Nothing written down yet.</string>
+    <string name="k4cher_notes_more">see all %1$s</string>
+    <string name="k4cher_notes_less">see fewer</string>
+    <string name="k4cher_note_new">new note</string>
+    <string name="k4cher_note_edit">note</string>
+    <string name="k4cher_note_hint">write it down…</string>
 </resources>

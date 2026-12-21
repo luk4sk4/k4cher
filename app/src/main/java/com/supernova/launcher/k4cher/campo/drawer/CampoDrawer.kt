@@ -29,6 +29,9 @@ import com.supernova.launcher.k4cher.campo.CampoGlyphCache
 import com.supernova.launcher.k4cher.campo.CampoKeyboard
 import com.supernova.launcher.k4cher.campo.CampoSheetFrame
 import com.supernova.launcher.k4cher.campo.reading.ReadingStore
+import com.supernova.launcher.k4cher.campo.notes.Note
+import com.supernova.launcher.k4cher.campo.notes.NoteStore
+import com.supernova.launcher.k4cher.campo.search.NoteSearchProvider
 import com.supernova.launcher.k4cher.campo.search.PlaceSearchProvider
 import com.supernova.launcher.k4cher.campo.search.ReadingSearchProvider
 import com.supernova.launcher.k4cher.campo.search.TaskSearchProvider
@@ -49,8 +52,8 @@ import kotlinx.coroutines.launch
 // slides up over the home. Without a query: the drawer's groups as
 // coloured fields that filter the list, "+ nueva categoría" (Supernova's
 // own new-group sheet) and every app a to z. Typing searches everything
-// with Supernova's orchestrator: apps, CAMPO's tasks and readings, contacts
-// and the web.
+// with Supernova's orchestrator: apps, k4cher's own screens, CAMPO's
+// tasks, notes and readings, contacts and the web.
 class CampoDrawer internal constructor(
     private val activity: FragmentActivity,
     container: ViewGroup,
@@ -82,6 +85,7 @@ class CampoDrawer internal constructor(
     private val focus = FocusStore.get(activity)
     private val tasks = TaskStore.get(activity)
     private val readings = ReadingStore.get(activity)
+    private val notes = NoteStore.get(activity)
     private val actions = Actions()
     private val glyphs: CampoGlyphCache = CampoGlyphCache(activity) { adapter.glyphLoaded(it) }
     private val adapter: DrawerAdapter =
@@ -95,7 +99,8 @@ class CampoDrawer internal constructor(
                 { readings.snapshot.value?.posts.orEmpty() },
                 { readings.snapshot.value?.feeds.orEmpty() }
             ),
-            PlaceSearchProvider { FoundWords.places(activity) }
+            PlaceSearchProvider { FoundWords.places(activity) },
+            NoteSearchProvider { notes.notes.value.orEmpty() }
         ),
         asyncProviders = listOf(ContactSearchProvider(activity)),
         scope = activity.lifecycleScope
@@ -262,7 +267,7 @@ class CampoDrawer internal constructor(
 
         override fun openFound(result: SearchResult.Extra) {
             val found = result.payload
-            if (found is com.supernova.launcher.k4cher.campo.tasks.Task) close()
+            if (found is com.supernova.launcher.k4cher.campo.tasks.Task || found is Note) close()
             if (!openHere(found)) FoundWords.open(activity, found)
             if (isOpen) root.postDelayed({ close(animate = false) }, LAUNCH_CLOSE_MS)
         }

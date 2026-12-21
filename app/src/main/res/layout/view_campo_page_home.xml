@@ -126,8 +126,7 @@
                 android:gravity="center_vertical"
                 android:paddingStart="12dp"
                 android:paddingEnd="0dp"
-                android:text="@string/k4cher_note_add"
-                android:visibility="gone" />
+                android:text="@string/k4cher_note_add" />
         </LinearLayout>
     </LinearLayout>
 

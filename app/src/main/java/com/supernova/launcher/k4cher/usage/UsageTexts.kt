@@ -33,6 +33,7 @@ internal object UsageTexts {
     fun duration(context: Context, ms: Long): String {
         val (hours, minutes) = UsageTime.hoursAndMinutes(ms)
         return when {
+            hours > 0 && minutes == 0L -> context.getString(R.string.k4cher_duration_h, hours)
             hours > 0 -> context.getString(R.string.k4cher_duration_hm, hours, minutes)
             minutes > 0 -> context.getString(R.string.k4cher_duration_m, minutes)
             else -> context.getString(R.string.k4cher_duration_under)

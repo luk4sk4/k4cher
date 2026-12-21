@@ -27,6 +27,7 @@ import com.supernova.launcher.k4cher.campo.tasks.Task
 import com.supernova.launcher.k4cher.campo.tasks.TasksPage
 import com.supernova.launcher.k4cher.usage.HomeUsageLine
 import com.supernova.launcher.k4cher.usage.UsageActivity
+import com.supernova.launcher.k4cher.campo.notes.Note
 import com.supernova.launcher.k4cher.campo.search.Place
 import com.supernova.launcher.k4cher.campo.search.PlaceSearchProvider
 import com.supernova.launcher.ui.LauncherUiState
@@ -83,6 +84,8 @@ class CampoHome private constructor(
 
     init {
         HomeReadingLine(activity, home)
+        // A quick note from INICIO, without leaving it.
+        home.findViewById<View>(R.id.campoNoteAdd).setOnClickListener { tasks.notes.write() }
         com.supernova.launcher.k4cher.guard.HomeFocusLine(activity, home)
         com.supernova.launcher.k4cher.guard.FocusShortcut.publish(activity)
         pages.onSelected = {
@@ -126,6 +129,10 @@ class CampoHome private constructor(
             is Task -> {
                 pages.show(CampoPages.TASKS, animate = false)
                 tasks.edit(found)
+            }
+            is Note -> {
+                pages.show(CampoPages.TASKS, animate = false)
+                tasks.notes.open(found)
             }
             is Place -> if (found.id == PlaceSearchProvider.USAGE) UsageActivity.open(activity)
             else -> return false

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- k4cher CAMPO: one note on para hoy. Its first lines in serif, the day
+     it was written on the right; a tap opens it in its sheet. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:minHeight="44dp"
+    android:orientation="horizontal"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp">
+
+    <TextView
+        android:id="@+id/campoNoteText"
+        style="@style/CampoLine"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:lineSpacingMultiplier="1.05"
+        android:maxLines="2"
+        android:textSize="16sp"
+        tools:text="Preguntar en tutoría por el filtro de Kalman extendido" />
+
+    <TextView
+        android:id="@+id/campoNoteWhen"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:alpha="0.7"
+        android:letterSpacing="0.06"
+        android:textColor="@color/campo_ink"
+        android:textSize="11sp"
+        tools:text="ayer" />
+</LinearLayout>

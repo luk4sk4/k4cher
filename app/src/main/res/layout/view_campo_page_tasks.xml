@@ -98,6 +98,12 @@
                 android:text="@string/k4cher_campo_tasks_hint"
                 android:visibility="gone" />
 
+            <!-- k4cher: the habits and the quick notes (HabitsSection,
+                 NotesSection). -->
+            <include layout="@layout/view_campo_habits" />
+
+            <include layout="@layout/view_campo_notes" />
+
             <!-- The Centralita's plan for today, dotted, and a review card;
                  CentralitaToday fills them once paired. -->
             <TextView

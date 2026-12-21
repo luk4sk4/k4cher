@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- k4cher CAMPO: the habits' sheet. Each habit's name (to rename it), ↑
+     to move it up and × to take it away; a field for a new one; the
+     automatic habit back if it was taken away, and its daily limit; guardar.
+     HabitSheet fills the list and paints the field behind it. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="30dp"
+    android:paddingTop="14dp"
+    android:paddingEnd="30dp"
+    android:paddingBottom="28dp">
+
+    <View
+        android:layout_width="44dp"
+        android:layout_height="3dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="14dp"
+        android:background="@drawable/campo_handle" />
+
+    <TextView
+        style="@style/CampoLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/k4cher_habits_title" />
+
+    <LinearLayout
+        android:id="@+id/campoHabitSheetList"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:orientation="vertical" />
+
+    <EditText
+        android:id="@+id/campoHabitSheetAdd"
+        style="@style/CampoLine"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/campo_underline"
+        android:hint="@string/k4cher_habit_add_hint"
+        android:imeOptions="actionDone"
+        android:importantForAutofill="no"
+        android:inputType="textCapSentences"
+        android:maxLines="1"
+        android:minHeight="48dp"
+        android:textColorHint="@color/campo_ink_line"
+        android:textCursorDrawable="@drawable/campo_cursor" />
+
+    <TextView
+        android:id="@+id/campoHabitSheetAuto"
+        style="@style/CampoLine"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:alpha="0.7"
+        android:background="@drawable/campo_row_press"
+        android:gravity="center_vertical"
+        android:minHeight="48dp"
+        android:text="@string/k4cher_habit_add_auto"
+        android:textStyle="italic" />
+
+    <LinearLayout
+        android:id="@+id/campoHabitSheetLimit"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/CampoLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/k4cher_habit_limit" />
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="-10dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/campoHabitSheetLimits"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/campoHabitSheetSave"
+        style="@style/CampoButtonLine"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:layout_marginTop="22dp"
+        android:text="@string/k4cher_campo_task_save"
+        android:textSize="22sp" />
+</LinearLayout>

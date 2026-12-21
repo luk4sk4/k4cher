@@ -3,6 +3,8 @@ package com.supernova.launcher.k4cher.campo.drawer
 import android.content.Context
 import com.supernova.launcher.R
 import com.supernova.launcher.k4cher.campo.CampoDates
+import com.supernova.launcher.k4cher.campo.notes.Note
+import com.supernova.launcher.k4cher.campo.notes.NotesSection
 import com.supernova.launcher.k4cher.campo.reading.Post
 import com.supernova.launcher.k4cher.campo.reading.ReadingItem
 import com.supernova.launcher.k4cher.campo.reading.ReadingOpener
@@ -23,6 +25,7 @@ internal object FoundWords {
             if (found.isPdf) R.string.k4cher_drawer_kind_pdf else R.string.k4cher_drawer_kind_epub
         )
         is Post -> context.getString(R.string.k4cher_drawer_kind_post)
+        is Note -> NotesSection.day(context, found, LocalDate.now())
         else -> null
     }
 

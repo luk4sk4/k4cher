@@ -3,6 +3,7 @@ package com.supernova.launcher.k4cher.campo.drawer
 import com.supernova.launcher.data.LabelOrder
 import com.supernova.launcher.data.LaunchableApp
 import com.supernova.launcher.k4cher.campo.search.CampoMatch
+import com.supernova.launcher.k4cher.campo.search.NoteSearchProvider
 import com.supernova.launcher.k4cher.campo.search.PlaceSearchProvider
 import com.supernova.launcher.k4cher.campo.search.ReadingSearchProvider
 import com.supernova.launcher.k4cher.campo.search.TaskSearchProvider
@@ -12,7 +13,7 @@ import java.util.Locale
 // k4cher CAMPO's drawer, as rows: what the list shows, decided off the
 // device. Without a query, the categories, then every app a to z under its
 // letter. With one, what matched in sections: apps, k4cher's own screens,
-// tareas, lecturas, contactos, and the web search last.
+// tareas, notas, lecturas, contactos, and the web search last.
 sealed interface DrawerRow {
     // A small spaced-capitals label over a section.
     data class Label(val section: Section, val name: String? = null) : DrawerRow
@@ -39,7 +40,7 @@ sealed interface DrawerRow {
     object Legend : DrawerRow
 }
 
-enum class Section { CATEGORIES, ALL, APPS, PLACES, TASKS, READINGS, CONTACTS }
+enum class Section { CATEGORIES, ALL, APPS, PLACES, TASKS, NOTES, READINGS, CONTACTS }
 
 // A drawer group as a field: its id, name and how many apps it holds.
 data class Category(val id: String, val name: String, val count: Int)
@@ -97,6 +98,7 @@ object DrawerRows {
         )
         section(Section.PLACES, extras.filter { it.section == PlaceSearchProvider.SECTION }.map(DrawerRow::Found))
         section(Section.TASKS, extras.filter { it.section == TaskSearchProvider.SECTION }.map(DrawerRow::Found))
+        section(Section.NOTES, extras.filter { it.section == NoteSearchProvider.SECTION }.map(DrawerRow::Found))
         section(Section.READINGS, extras.filter { it.section == ReadingSearchProvider.SECTION }.map(DrawerRow::Found))
         section(Section.CONTACTS, results.filterIsInstance<SearchResult.Contact>().map(DrawerRow::Contact))
         if (query.isNotBlank()) rows += DrawerRow.Web(query.trim())

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- k4cher CAMPO para hoy: the habits, under the tasks. A label with
+     "editar" on its right, then one row per habit (HabitsSection fills
+     them), each with its box, its name and its torre. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="22dp"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            style="@style/CampoLabel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/k4cher_habits_title" />
+
+        <TextView
+            android:id="@+id/campoHabitsEdit"
+            style="@style/CampoLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:background="@drawable/campo_row_press"
+            android:gravity="center_vertical"
+            android:paddingStart="12dp"
+            android:paddingEnd="0dp"
+            android:text="@string/k4cher_habits_edit" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/campoHabitsList"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical" />
+
+    <TextView
+        android:id="@+id/campoHabitsEmpty"
+        style="@style/CampoLine"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:alpha="0.6"
+        android:background="@drawable/campo_dashed"
+        android:gravity="center"
+        android:padding="12dp"
+        android:text="@string/k4cher_habits_empty"
+        android:textSize="16sp"
+        android:visibility="gone" />
+</LinearLayout>

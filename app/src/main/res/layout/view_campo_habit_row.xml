@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- k4cher CAMPO: one habit on para hoy. The box ticks today (the
+     automatic habit's only shows how the day goes), the name with a small
+     line under it, the streak's number and its torre. A long press opens
+     the habits' sheet. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:gravity="center_vertical"
+    android:minHeight="52dp"
+    android:orientation="horizontal">
+
+    <FrameLayout
+        android:id="@+id/campoHabitBox"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="-18dp"
+        android:background="?attr/selectableItemBackgroundBorderless">
+
+        <View
+            android:id="@+id/campoHabitBoxMark"
+            android:layout_width="12dp"
+            android:layout_height="12dp"
+            android:layout_gravity="center"
+            android:background="@drawable/campo_task_box" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp">
+
+        <TextView
+            android:id="@+id/campoHabitTitle"
+            style="@style/CampoLine"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="2"
+            tools:text="Leer veinte minutos" />
+
+        <TextView
+            android:id="@+id/campoHabitDetail"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:alpha="0.7"
+            android:letterSpacing="0.06"
+            android:textColor="@color/campo_ink"
+            android:textSize="11sp"
+            android:visibility="gone"
+            tools:text="47 min de 2 h"
+            tools:visibility="visible" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/campoHabitCount"
+        style="@style/CampoLine"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="8dp"
+        android:alpha="0.85"
+        android:textSize="15sp"
+        tools:text="12" />
+
+    <com.supernova.launcher.k4cher.campo.habits.TowerView
+        android:id="@+id/campoHabitTower"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:importantForAccessibility="no" />
+</LinearLayout>

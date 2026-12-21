@@ -321,4 +321,33 @@
     <string name="k4cher_usage_home_off">uso</string>
     <string name="k4cher_drawer_places">en k4cher</string>
     <string name="k4cher_note_add">+ nota</string>
+    <!-- k4cher CAMPO para hoy: hábitos y notas rápidas. -->
+    <string name="k4cher_habits_title">hábitos</string>
+    <string name="k4cher_habits_edit">editar</string>
+    <string name="k4cher_habits_empty">+ un hábito</string>
+    <string name="k4cher_habit_auto">día sin pasarte</string>
+    <string name="k4cher_habit_auto_line">%1$s · automático</string>
+    <string name="k4cher_habit_auto_today">%1$s de %2$s</string>
+    <string name="k4cher_habit_auto_missed">hoy te pasaste: %1$s de %2$s</string>
+    <string name="k4cher_habit_auto_access">necesita el acceso al uso</string>
+    <plurals name="k4cher_habit_streak">
+        <item quantity="one">%1$s día seguido</item>
+        <item quantity="many">%1$s días seguidos</item>
+        <item quantity="other">%1$s días seguidos</item>
+    </plurals>
+    <string name="k4cher_habit_mark_done">Marcar hecho hoy</string>
+    <string name="k4cher_habit_mark_undone">Desmarcar hoy</string>
+    <string name="k4cher_habit_add_hint">+ añadir un hábito…</string>
+    <string name="k4cher_habit_add_auto">+ día sin pasarte</string>
+    <string name="k4cher_habit_limit">apps censuradas al día, como mucho</string>
+    <string name="k4cher_habit_full">Seis hábitos como mucho</string>
+    <string name="k4cher_habit_up">Subir</string>
+    <string name="k4cher_habit_delete">Borrar</string>
+    <string name="k4cher_notes_title">notas</string>
+    <string name="k4cher_notes_empty">Nada apuntado todavía.</string>
+    <string name="k4cher_notes_more">ver las %1$s</string>
+    <string name="k4cher_notes_less">ver menos</string>
+    <string name="k4cher_note_new">nota nueva</string>
+    <string name="k4cher_note_edit">nota</string>
+    <string name="k4cher_note_hint">apúntalo…</string>
 </resources>
