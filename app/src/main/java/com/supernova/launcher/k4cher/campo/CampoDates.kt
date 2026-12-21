@@ -25,6 +25,10 @@ internal object CampoDates {
     fun weekdayDay(context: Context, day: LocalDate): String =
         AppFormat.date(context, millis(day), WEEKDAY_DAY).replace(".", "").replace(",", "")
 
+    // "lunes 21 dic", as the home's clock field says it.
+    fun fullDay(context: Context, day: LocalDate): String =
+        AppFormat.date(context, millis(day), FULL_DAY_MONTH).replace(",", "")
+
     // "hoy, domingo 20", "mañana, lunes 21", or "martes 22 dic" further off.
     fun named(context: Context, day: LocalDate, today: LocalDate): String {
         val near = when (day) {

@@ -22,7 +22,6 @@ import com.supernova.launcher.k4cher.campo.CampoDates
 import com.supernova.launcher.k4cher.campo.CampoSheetFrame
 import com.supernova.launcher.k4cher.campo.CampoStore
 import java.time.LocalDate
-import java.time.LocalTime
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
@@ -39,7 +38,6 @@ class CampoPanel internal constructor(
 ) {
     private val root: CampoSheetFrame = LayoutInflater.from(activity)
         .inflate(R.layout.view_campo_panel, container, false) as CampoSheetFrame
-    private val time: TextView = root.findViewById(R.id.campoPanelTime)
     private val date: TextView = root.findViewById(R.id.campoPanelDate)
     private val toggles = PanelToggles(activity, root.findViewById(R.id.campoPanelToggles))
     private val levels = PanelLevels(activity, root)
@@ -110,10 +108,9 @@ class CampoPanel internal constructor(
     }
 
     private fun refresh() {
-        time.text = CampoDates.time(activity, LocalTime.now())
         val battery = activity.getSystemService(BatteryManager::class.java)
             ?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)
-        val day = CampoDates.weekdayDay(activity, LocalDate.now())
+        val day = CampoDates.fullDay(activity, LocalDate.now())
         date.text = if (battery == null || battery < 0) {
             day
         } else {

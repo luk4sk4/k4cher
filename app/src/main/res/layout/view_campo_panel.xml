@@ -29,12 +29,14 @@
             android:paddingStart="@dimen/campo_sheet_inset"
             android:paddingEnd="@dimen/campo_sheet_inset">
 
-            <TextView
+            <TextClock
                 android:id="@+id/campoPanelTime"
                 style="@style/CampoTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
+                android:format12Hour="h:mm"
+                android:format24Hour="HH:mm"
                 android:textSize="46sp" />
 
             <TextView
@@ -49,7 +51,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="22dp"
-                android:orientation="horizontal" />
+                android:orientation="vertical" />
 
             <TextView
                 style="@style/CampoLabel"

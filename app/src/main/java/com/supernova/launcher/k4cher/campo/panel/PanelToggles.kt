@@ -23,7 +23,8 @@ import com.supernova.launcher.runLogged
 // switch here; wifi, bluetooth and mobile data only open Android's own
 // panel (↗), since apps may not switch those. A switch that needs a
 // permission opens the page that grants it instead, and never throws.
-internal class PanelToggles(private val activity: Activity, private val row: LinearLayout) {
+// Two rows of three, so every label fits on one line.
+internal class PanelToggles(private val activity: Activity, private val grid: LinearLayout) {
 
     private val notifications = activity.getSystemService(NotificationManager::class.java)
     private val cameras = activity.getSystemService(CameraManager::class.java)
@@ -69,16 +70,32 @@ internal class PanelToggles(private val activity: Activity, private val row: Lin
     }
 
     private fun cell(icon: Int, label: Int, onTap: () -> Unit): View {
+        val row = currentRow()
         val view = LayoutInflater.from(activity).inflate(R.layout.view_campo_panel_toggle, row, false)
         view.findViewById<ImageView>(R.id.campoToggleIcon).setImageResource(icon)
         view.findViewById<TextView>(R.id.campoToggleLabel).setText(label)
         view.contentDescription = activity.getString(label)
         view.setOnClickListener { onTap() }
         val params = view.layoutParams as LinearLayout.LayoutParams
-        if (row.isNotEmpty()) params.marginStart = (GAP_DP * activity.resources.displayMetrics.density).toInt()
+        if (row.isNotEmpty()) params.marginStart = gap()
         row.addView(view, params)
         return view
     }
+
+    // The last row while it has room, else a new one under it.
+    private fun currentRow(): LinearLayout {
+        val last = grid.getChildAt(grid.childCount - 1) as LinearLayout?
+        if (last != null && last.childCount < PER_ROW) return last
+        val row = LinearLayout(activity).apply { orientation = LinearLayout.HORIZONTAL }
+        val params = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+        )
+        if (grid.isNotEmpty()) params.topMargin = gap()
+        grid.addView(row, params)
+        return row
+    }
+
+    private fun gap() = (GAP_DP * activity.resources.displayMetrics.density).toInt()
 
     private fun toggleTorch() {
         val id = torchId ?: return
@@ -128,6 +145,7 @@ internal class PanelToggles(private val activity: Activity, private val row: Lin
 
     companion object {
         private const val GAP_DP = 6f
+        private const val PER_ROW = 3
         private const val WIFI = 0
         private const val BLUETOOTH = 1
         private const val DATA = 2
