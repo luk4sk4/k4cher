@@ -29,7 +29,7 @@ internal object FoundWords {
         task.date == today -> task.time?.let { CampoDates.time(context, it) }
             ?: context.getString(R.string.k4cher_campo_today)
         task.date == today.plusDays(1) -> context.getString(R.string.k4cher_campo_tomorrow)
-        else -> CampoDates.short(context, task.date)
+        else -> CampoDates.past(context, task.date, today)
     }
 
     // A document in its reader, a post in the article view (which marks
