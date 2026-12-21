@@ -291,4 +291,39 @@
     <string name="k4cher_schedule_on">on</string>
     <string name="k4cher_schedule_off">off</string>
     <string name="k4cher_schedule_no_days">no days</string>
+    <!-- k4cher uso: the phone's use (k4cher/usage). -->
+    <string name="k4cher_usage_task">Use</string>
+    <string name="k4cher_usage_title">phone use</string>
+    <string name="k4cher_usage_words">usage, use, stats, statistics, screen time, unlocks</string>
+    <string name="k4cher_usage_no_access">To see how you use the phone, k4cher needs usage access.</string>
+    <string name="k4cher_usage_grant">give usage access</string>
+    <plurals name="k4cher_usage_unlocks">
+        <item quantity="one">%1$s unlock</item>
+        <item quantity="other">%1$s unlocks</item>
+    </plurals>
+    <string name="k4cher_usage_reading">read · %1$s</string>
+    <string name="k4cher_usage_censored">in censored apps · %1$s</string>
+    <string name="k4cher_usage_week">the last seven days</string>
+    <string name="k4cher_usage_average">on average, %1$s a day</string>
+    <string name="k4cher_usage_apps">today, by app</string>
+    <string name="k4cher_usage_apps_empty">Nothing yet today.</string>
+    <string name="k4cher_usage_apps_hint">tap an app to see its week</string>
+    <string name="k4cher_usage_row" translatable="false">%1$s · %2$s</string>
+    <plurals name="k4cher_usage_opens">
+        <item quantity="one">%1$s time</item>
+        <item quantity="other">%1$s times</item>
+    </plurals>
+    <string name="k4cher_usage_opened">opened %1$s</string>
+    <string name="k4cher_usage_opens_legend">under each day, the times you opened it</string>
+    <string name="k4cher_usage_level">level</string>
+    <string name="k4cher_usage_level_free">free</string>
+    <string name="k4cher_usage_level_half">half</string>
+    <string name="k4cher_usage_level_censored">censored</string>
+    <string name="k4cher_usage_session_until">in a session until %1$s</string>
+    <string name="k4cher_usage_rest_until">resting until %1$s</string>
+    <string name="k4cher_usage_short_hm" translatable="false">%1$d h %2$02d</string>
+    <string name="k4cher_usage_home">use · %1$s</string>
+    <string name="k4cher_usage_home_off">use</string>
+    <string name="k4cher_drawer_places">in k4cher</string>
+    <string name="k4cher_note_add">+ note</string>
 </resources>

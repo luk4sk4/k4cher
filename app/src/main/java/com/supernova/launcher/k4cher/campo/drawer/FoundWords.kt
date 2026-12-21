@@ -6,6 +6,8 @@ import com.supernova.launcher.k4cher.campo.CampoDates
 import com.supernova.launcher.k4cher.campo.reading.Post
 import com.supernova.launcher.k4cher.campo.reading.ReadingItem
 import com.supernova.launcher.k4cher.campo.reading.ReadingOpener
+import com.supernova.launcher.k4cher.campo.search.Place
+import com.supernova.launcher.k4cher.campo.search.PlaceSearchProvider
 import com.supernova.launcher.k4cher.campo.tasks.Task
 import com.supernova.launcher.search.SearchResult
 import java.time.LocalDate
@@ -31,6 +33,15 @@ internal object FoundWords {
         task.date == today.plusDays(1) -> context.getString(R.string.k4cher_campo_tomorrow)
         else -> CampoDates.past(context, task.date, today)
     }
+
+    // k4cher's own screens the search can find, in the launcher's language.
+    fun places(context: Context): List<Place> = listOf(
+        Place(
+            PlaceSearchProvider.USAGE,
+            context.getString(R.string.k4cher_usage_title),
+            context.getString(R.string.k4cher_usage_words).split(',').map(String::trim)
+        )
+    )
 
     // A document in its reader, a post in the article view (which marks
     // it read).

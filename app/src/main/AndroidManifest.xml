@@ -229,6 +229,21 @@
             android:taskAffinity="${applicationId}.focus"
             android:theme="@style/Theme.Supernova" />
 
+        <!-- k4cher: uso del móvil and one app's week. Their own task, as
+             foco's, so home leaves them and recents can bring them back. -->
+        <activity
+            android:name=".k4cher.usage.UsageActivity"
+            android:exported="false"
+            android:label="@string/k4cher_usage_task"
+            android:taskAffinity="${applicationId}.usage"
+            android:theme="@style/Theme.Supernova" />
+        <activity
+            android:name=".k4cher.usage.UsageAppActivity"
+            android:exported="false"
+            android:label="@string/k4cher_usage_task"
+            android:taskAffinity="${applicationId}.usage"
+            android:theme="@style/Theme.Supernova" />
+
         <!-- k4cher CAMPO lecturas: the PDF reader, a post, the poem of the
              day. A task of their own, so home leaves them where they were
              and recents can bring them back. -->

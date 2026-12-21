@@ -25,6 +25,10 @@ import com.supernova.launcher.k4cher.campo.reading.HomeReadingLine
 import com.supernova.launcher.k4cher.campo.reading.ReadingsPage
 import com.supernova.launcher.k4cher.campo.tasks.Task
 import com.supernova.launcher.k4cher.campo.tasks.TasksPage
+import com.supernova.launcher.k4cher.usage.HomeUsageLine
+import com.supernova.launcher.k4cher.usage.UsageActivity
+import com.supernova.launcher.k4cher.campo.search.Place
+import com.supernova.launcher.k4cher.campo.search.PlaceSearchProvider
 import com.supernova.launcher.ui.LauncherUiState
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -68,13 +72,14 @@ class CampoHome private constructor(
     private val tasks = TasksPage(activity, inflate(R.layout.view_campo_page_tasks))
     private val readings = ReadingsPage(activity, inflate(R.layout.view_campo_page_readings))
     private val widgets = WidgetsPage(activity, inflate(R.layout.view_campo_page_widgets), host)
+    private val usage = HomeUsageLine(activity, home)
 
     // In swipe order; INICIO in the middle.
     val pages = CampoPages(root, listOf(calendar.view, tasks.view, home, readings.view, widgets.view))
 
     // The drawer over the pages, in the launcher's root so it covers its
     // overlays too.
-    val overlays = CampoOverlays(CampoDrawer(activity, root.parent as ViewGroup, state, drawerHost, ::openTask))
+    val overlays = CampoOverlays(CampoDrawer(activity, root.parent as ViewGroup, state, drawerHost, ::openHere))
 
     init {
         HomeReadingLine(activity, home)
@@ -95,7 +100,8 @@ class CampoHome private constructor(
 
             // The home seen after 21:00: the day's summary, if turned on.
             override fun onResume(owner: LifecycleOwner) {
-                clock.refreshWarmth(launchablePackages())
+                clock.refreshWarmth()
+                usage.refresh()
                 CentralitaSync.get(activity).sendSummary(force = false)
             }
 
@@ -114,9 +120,17 @@ class CampoHome private constructor(
         }
     }
 
-    private fun openTask(task: Task) {
-        pages.show(CampoPages.TASKS, animate = false)
-        tasks.edit(task)
+    // What the drawer found that CAMPO opens itself.
+    private fun openHere(found: Any?): Boolean {
+        when (found) {
+            is Task -> {
+                pages.show(CampoPages.TASKS, animate = false)
+                tasks.edit(found)
+            }
+            is Place -> if (found.id == PlaceSearchProvider.USAGE) UsageActivity.open(activity)
+            else -> return false
+        }
+        return true
     }
 
     private fun inflate(layout: Int): View =
@@ -132,9 +146,6 @@ class CampoHome private constructor(
             insets
         }
     }
-
-    private fun launchablePackages(): Set<String> =
-        state.value.apps.mapTo(mutableSetOf()) { it.packageName } - activity.packageName
 
     private fun renderApps(ui: LauncherUiState, pins: CampoStore.Snapshot?) {
         if (!ui.loaded || pins == null) return

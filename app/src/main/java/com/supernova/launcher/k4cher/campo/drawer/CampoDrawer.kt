@@ -29,6 +29,7 @@ import com.supernova.launcher.k4cher.campo.CampoGlyphCache
 import com.supernova.launcher.k4cher.campo.CampoKeyboard
 import com.supernova.launcher.k4cher.campo.CampoSheetFrame
 import com.supernova.launcher.k4cher.campo.reading.ReadingStore
+import com.supernova.launcher.k4cher.campo.search.PlaceSearchProvider
 import com.supernova.launcher.k4cher.campo.search.ReadingSearchProvider
 import com.supernova.launcher.k4cher.campo.search.TaskSearchProvider
 import com.supernova.launcher.k4cher.campo.tasks.TaskStore
@@ -55,8 +56,9 @@ class CampoDrawer internal constructor(
     container: ViewGroup,
     private val state: StateFlow<LauncherUiState>,
     private val host: Host,
-    // A task found: CAMPO opens it on "para hoy".
-    private val openTask: (com.supernova.launcher.k4cher.campo.tasks.Task) -> Unit
+    // Something found that CAMPO opens itself (a task on "para hoy", one of
+    // k4cher's screens); false when it is not one of those.
+    private val openHere: (Any?) -> Boolean
 ) {
     // What the drawer asks of the launcher.
     interface Host {
@@ -92,7 +94,8 @@ class CampoDrawer internal constructor(
                 { readings.snapshot.value?.items.orEmpty() },
                 { readings.snapshot.value?.posts.orEmpty() },
                 { readings.snapshot.value?.feeds.orEmpty() }
-            )
+            ),
+            PlaceSearchProvider { FoundWords.places(activity) }
         ),
         asyncProviders = listOf(ContactSearchProvider(activity)),
         scope = activity.lifecycleScope
@@ -258,16 +261,10 @@ class CampoDrawer internal constructor(
         }
 
         override fun openFound(result: SearchResult.Extra) {
-            when (val found = result.payload) {
-                is com.supernova.launcher.k4cher.campo.tasks.Task -> {
-                    close()
-                    openTask(found)
-                }
-                else -> {
-                    FoundWords.open(activity, found)
-                    root.postDelayed({ close(animate = false) }, LAUNCH_CLOSE_MS)
-                }
-            }
+            val found = result.payload
+            if (found is com.supernova.launcher.k4cher.campo.tasks.Task) close()
+            if (!openHere(found)) FoundWords.open(activity, found)
+            if (isOpen) root.postDelayed({ close(animate = false) }, LAUNCH_CLOSE_MS)
         }
 
         override fun openContact(result: SearchResult.Contact) {

@@ -91,6 +91,44 @@
             android:textColor="@color/campo_ink"
             android:textSize="16sp"
             tools:text="en foco hasta las 18:30" />
+
+        <!-- k4cher: today's use, a tap to the uso screen, and a quick note
+             on the right (HomeUsageLine). -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/campoUsage"
+                style="@style/CampoLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:background="@drawable/campo_row_press"
+                android:gravity="center_vertical"
+                android:maxLines="1"
+                android:text="@string/k4cher_usage_home_off"
+                tools:text="uso · 2 h 14 min" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/campoNoteAdd"
+                style="@style/CampoLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:background="@drawable/campo_row_press"
+                android:gravity="center_vertical"
+                android:paddingStart="12dp"
+                android:paddingEnd="0dp"
+                android:text="@string/k4cher_note_add"
+                android:visibility="gone" />
+        </LinearLayout>
     </LinearLayout>
 
     <LinearLayout

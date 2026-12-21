@@ -286,4 +286,39 @@
     <string name="k4cher_schedule_on">activo</string>
     <string name="k4cher_schedule_off">apagado</string>
     <string name="k4cher_schedule_no_days">sin días</string>
+    <!-- k4cher uso: el uso del móvil (k4cher/usage). -->
+    <string name="k4cher_usage_task">Uso</string>
+    <string name="k4cher_usage_title">uso del móvil</string>
+    <string name="k4cher_usage_words">uso, estadísticas, tiempo de pantalla, desbloqueos, usage</string>
+    <string name="k4cher_usage_no_access">Para ver cómo usas el móvil, k4cher necesita el acceso al uso.</string>
+    <string name="k4cher_usage_grant">dar acceso al uso</string>
+    <plurals name="k4cher_usage_unlocks">
+        <item quantity="one">%1$s desbloqueo</item>
+        <item quantity="many">%1$s desbloqueos</item>
+        <item quantity="other">%1$s desbloqueos</item>
+    </plurals>
+    <string name="k4cher_usage_reading">leído · %1$s</string>
+    <string name="k4cher_usage_censored">en apps censuradas · %1$s</string>
+    <string name="k4cher_usage_week">los últimos siete días</string>
+    <string name="k4cher_usage_average">de media, %1$s al día</string>
+    <string name="k4cher_usage_apps">hoy, por app</string>
+    <string name="k4cher_usage_apps_empty">Nada todavía hoy.</string>
+    <string name="k4cher_usage_apps_hint">toca una app para ver su semana</string>
+    <plurals name="k4cher_usage_opens">
+        <item quantity="one">%1$s vez</item>
+        <item quantity="many">%1$s veces</item>
+        <item quantity="other">%1$s veces</item>
+    </plurals>
+    <string name="k4cher_usage_opened">abierta %1$s</string>
+    <string name="k4cher_usage_opens_legend">debajo de cada día, las veces que la abriste</string>
+    <string name="k4cher_usage_level">nivel</string>
+    <string name="k4cher_usage_level_free">libre</string>
+    <string name="k4cher_usage_level_half">media</string>
+    <string name="k4cher_usage_level_censored">censurada</string>
+    <string name="k4cher_usage_session_until">en sesión hasta las %1$s</string>
+    <string name="k4cher_usage_rest_until">descansa hasta las %1$s</string>
+    <string name="k4cher_usage_home">uso · %1$s</string>
+    <string name="k4cher_usage_home_off">uso</string>
+    <string name="k4cher_drawer_places">en k4cher</string>
+    <string name="k4cher_note_add">+ nota</string>
 </resources>

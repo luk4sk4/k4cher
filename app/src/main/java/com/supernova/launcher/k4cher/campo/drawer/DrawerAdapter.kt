@@ -94,6 +94,7 @@ internal class DrawerAdapter(
                 R.string.k4cher_drawer_all, row.name ?: context.getString(R.string.k4cher_drawer_all_name)
             )
             Section.APPS -> context.getString(R.string.k4cher_drawer_apps)
+            Section.PLACES -> context.getString(R.string.k4cher_drawer_places)
             Section.TASKS -> context.getString(R.string.k4cher_drawer_tasks)
             Section.READINGS -> context.getString(R.string.k4cher_drawer_readings)
             Section.CONTACTS -> context.getString(R.string.k4cher_drawer_contacts)
