@@ -11,12 +11,13 @@ object ThemedGlyph {
     // of colours (a stack of books) has no glyph to take, and the app gets
     // a tinted copy instead. A logo made of pieces (a white cloud over a
     // purple page) is no tile: its ink is the cloud, and the page behind it
-    // stays, dimmed, so the logo keeps its whole outline.
-    fun forApp(pixels: IntArray, width: Int, height: Int): IntArray? {
+    // stays, dimmed, so the logo keeps its whole outline - unless `body` is
+    // false (k4cher CAMPO's bare glyphs, where the page drew a box).
+    fun forApp(pixels: IntArray, width: Int, height: Int, body: Boolean = true): IntArray? {
         val plain = plainAlpha(pixels)
         if (reads(plain, width, height) && !isBlock(plain, width, height)) return plain
         val ink = SilhouetteMask.of(pixels, width, height)?.takeIf { reads(it, width, height) }
-        val pieces = ink != null && width == height && !PictureFrame.solid(pixels, width)
+        val pieces = body && ink != null && width == height && !PictureFrame.solid(pixels, width)
         return if (ink != null && pieces) {
             IntArray(ink.size) { maxOf(ink[it], plain[it] * BODY_ALPHA / FULL) }
         } else {

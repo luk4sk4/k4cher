@@ -3,26 +3,74 @@ package com.supernova.launcher.k4cher.campo
 import android.content.ComponentName
 import android.content.Context
 import android.content.pm.LauncherApps
+import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.Paint
+import android.graphics.Rect
+import android.graphics.RectF
 import android.graphics.drawable.AdaptiveIconDrawable
 import android.graphics.drawable.Drawable
 import android.os.UserManager
+import androidx.core.graphics.createBitmap
+import androidx.core.graphics.drawable.toDrawable
 import com.supernova.launcher.data.LaunchableApp
 import com.supernova.launcher.data.ThemedGlyph
 import com.supernova.launcher.data.ThemedIconPainter
 
 // k4cher CAMPO: an app's icon as a white glyph on nothing, the way Supernova
 // draws themed icons (its shipped monochrome layer, else one read off its
-// picture) without the plate. Off the main thread: it reads pixels.
+// picture, else CampoInk's) without the plate. Off the main thread: it
+// reads pixels.
 object CampoGlyphs {
 
     fun load(context: Context, app: LaunchableApp): Drawable? = runCatching {
         val icon = appIcon(context, app) ?: return null
         val painter = ThemedIconPainter(context.resources, Color.TRANSPARENT, Color.WHITE)
-        val themed = painter.themedLayer(icon, ThemedGlyph::forApp) ?: painter.tintedCopy(icon)
+        val themed = painter.themedLayer(icon) { pixels, width, height ->
+            ThemedGlyph.forApp(pixels, width, height, body = false)?.let { CampoInk.clean(it, width, height) }
+                ?: CampoInk.of(pixels, width, height)
+        } ?: painter.tintedCopy(icon)
         // The glyph layer alone: the masked plate drew as a dark disc.
-        (themed as? AdaptiveIconDrawable)?.foreground ?: themed
+        evenSize(context, (themed as? AdaptiveIconDrawable)?.foreground ?: themed)
     }.getOrNull()
+
+    // Every glyph at one size: apps draw theirs anywhere from a small mic
+    // to a full square, which looked uneven in a list. Its drawn part is
+    // scaled so its longer side spans GLYPH_SHARE of the square, centred.
+    private fun evenSize(context: Context, glyph: Drawable): Drawable {
+        val size = CANVAS_PX
+        val read = createBitmap(size, size)
+        glyph.setBounds(0, 0, size, size)
+        glyph.draw(Canvas(read))
+        val bounds = inkBounds(read) ?: return glyph
+        val side = maxOf(bounds.width(), bounds.height()).toFloat()
+        val scale = size * GLYPH_SHARE / side
+        val (w, h) = bounds.width() * scale to bounds.height() * scale
+        val target = RectF((size - w) / 2f, (size - h) / 2f, (size + w) / 2f, (size + h) / 2f)
+        val drawn = createBitmap(size, size)
+        Canvas(drawn).drawBitmap(read, bounds, target, Paint(Paint.FILTER_BITMAP_FLAG))
+        read.recycle()
+        return drawn.toDrawable(context.resources)
+    }
+
+    // The box around a picture's visible pixels; null when there are none.
+    private fun inkBounds(picture: Bitmap): Rect? {
+        val size = picture.width
+        val pixels = IntArray(size * size).also { picture.getPixels(it, 0, size, 0, 0, size, size) }
+        val box = Rect(size, size, 0, 0)
+        for (i in pixels.indices) {
+            if (pixels[i] ushr ALPHA_SHIFT < VISIBLE) continue
+            val (x, y) = i % size to i / size
+            box.set(minOf(box.left, x), minOf(box.top, y), maxOf(box.right, x + 1), maxOf(box.bottom, y + 1))
+        }
+        return box.takeIf { !it.isEmpty }
+    }
+
+    private const val CANVAS_PX = 192
+    private const val GLYPH_SHARE = 0.46f
+    private const val ALPHA_SHIFT = 24
+    private const val VISIBLE = 40
 
     private fun appIcon(context: Context, app: LaunchableApp): Drawable? {
         val user = context.getSystemService(UserManager::class.java).getUserForSerialNumber(app.userSerial)
