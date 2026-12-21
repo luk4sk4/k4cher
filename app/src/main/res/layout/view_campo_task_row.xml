@@ -1,27 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- k4cher CAMPO: one task. The box toggles it; a long press on the row
-     opens the edit sheet. Its time, or the day it was due, on the right. -->
+     opens the edit sheet. Its time, or the day it was due, on the right.
+     The box and the time keep to the first line of a long title (the time
+     by baseline), and the box takes the row's whole height and 48dp. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="?attr/selectableItemBackground"
-    android:gravity="center_vertical"
+    android:gravity="top"
     android:minHeight="40dp"
     android:orientation="horizontal">
 
     <FrameLayout
         android:id="@+id/campoTaskBox"
-        android:layout_width="36dp"
-        android:layout_height="40dp"
-        android:layout_marginStart="-12dp"
+        android:layout_width="48dp"
+        android:layout_height="match_parent"
+        android:layout_marginStart="-18dp"
         android:background="?attr/selectableItemBackgroundBorderless">
 
         <View
             android:id="@+id/campoTaskBoxMark"
             android:layout_width="12dp"
             android:layout_height="12dp"
-            android:layout_gravity="center"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="14dp"
             android:background="@drawable/campo_task_box" />
     </FrameLayout>
 
@@ -31,8 +34,8 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
-        android:paddingTop="4dp"
-        android:paddingBottom="4dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
         tools:text="Terminar práctica de sensores" />
 
     <TextView
