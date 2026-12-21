@@ -136,6 +136,7 @@
     <string name="k4cher_drawer_tasks">tareas</string>
     <string name="k4cher_drawer_readings">lecturas</string>
     <string name="k4cher_drawer_contacts">contactos</string>
+    <string name="k4cher_drawer_choose_apps">+ elegir sus apps</string>
     <string name="k4cher_drawer_web">buscar «%1$s» en la web</string>
     <string name="k4cher_drawer_level_free">libre</string>
     <string name="k4cher_drawer_level_half">%1$s s</string>

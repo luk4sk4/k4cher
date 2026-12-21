@@ -30,6 +30,10 @@ sealed interface DrawerRow {
 
     data class Web(val query: String) : DrawerRow
 
+    // "+ elegir sus apps" at the end of a chosen category: how its apps
+    // are picked, and what an empty one shows.
+    data class Choose(val id: String) : DrawerRow
+
     // The quiet line saying what the dimmed names mean.
     object Legend : DrawerRow
 }
@@ -64,6 +68,7 @@ object DrawerRows {
             }
             rows += DrawerRow.App(app)
         }
+        if (selected != null) rows += DrawerRow.Choose(selected.id)
         if (apps.isNotEmpty()) rows += DrawerRow.Legend
         return rows
     }

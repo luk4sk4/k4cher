@@ -23,6 +23,7 @@ internal interface DrawerActions {
     fun appMenu(view: View, app: LaunchableApp)
     fun pickCategory(id: String?)
     fun newCategory()
+    fun chooseApps(id: String)
     fun openFound(result: SearchResult.Extra)
     fun openContact(result: SearchResult.Contact)
     fun searchWeb(query: String)
@@ -81,6 +82,7 @@ internal class DrawerAdapter(
             is DrawerRow.Found -> (holder as RowHolder).bindFound(row.result)
             is DrawerRow.Contact -> (holder as RowHolder).bindContact(row.result)
             is DrawerRow.Web -> (holder as RowHolder).bindWeb(row.query)
+            is DrawerRow.Choose -> (holder as RowHolder).bindChoose(row.id)
         }
     }
 
@@ -171,6 +173,13 @@ internal class DrawerAdapter(
             icon.visibility = View.GONE
             itemView.alpha = WEB_ALPHA
             itemView.setOnClickListener { actions.searchWeb(query) }
+        }
+
+        fun bindChoose(id: String) {
+            reset(itemView.context.getString(R.string.k4cher_drawer_choose_apps), null, italic = true)
+            icon.visibility = View.GONE
+            itemView.alpha = WEB_ALPHA
+            itemView.setOnClickListener { actions.chooseApps(id) }
         }
     }
 

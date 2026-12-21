@@ -541,6 +541,9 @@ class LauncherActivity :
                 sheets, viewModel, com.supernova.launcher.data.DrawerGroupType.TAB
             ) { showDrawerGroupChecklist(it, context = sheets) }
         }
+        override fun chooseApps(group: DrawerGroup) = showDrawerGroupChecklist(
+            group, context = com.supernova.launcher.k4cher.campo.CampoDialogs.sheetContext(this@LauncherActivity)
+        )
         override fun visibleApps(): List<LaunchableApp> = viewModel.visibleApps()
         override fun searchableApps(): List<LaunchableApp> = viewModel.searchableApps()
         override fun groups(): List<DrawerGroup> = viewModel.drawerGroups()

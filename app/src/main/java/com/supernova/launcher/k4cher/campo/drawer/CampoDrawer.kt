@@ -63,6 +63,7 @@ class CampoDrawer internal constructor(
         fun launch(app: LaunchableApp, anchor: View)
         fun appMenu(anchor: View, app: LaunchableApp)
         fun newCategory()
+        fun chooseApps(group: DrawerGroup)
         fun visibleApps(): List<LaunchableApp>
         fun searchableApps(): List<LaunchableApp>
         fun groups(): List<DrawerGroup>
@@ -249,6 +250,11 @@ class CampoDrawer internal constructor(
         override fun newCategory() {
             CampoKeyboard.hide(field)
             host.newCategory()
+        }
+
+        override fun chooseApps(id: String) {
+            CampoKeyboard.hide(field)
+            host.groups().firstOrNull { it.id == id }?.let(host::chooseApps)
         }
 
         override fun openFound(result: SearchResult.Extra) {

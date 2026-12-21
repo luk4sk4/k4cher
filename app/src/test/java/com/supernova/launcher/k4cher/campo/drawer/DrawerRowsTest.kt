@@ -42,6 +42,14 @@ class DrawerRowsTest {
         val rows = DrawerRows.browse(listOf(study), study, listOf(app("Anki")))
         assertEquals(DrawerRow.Categories(listOf(study), "t"), rows[1])
         assertEquals(DrawerRow.Label(Section.ALL, "estudio"), rows[2])
+        assertEquals(DrawerRow.Choose("t"), rows[rows.size - 2])
+    }
+
+    @Test
+    fun `an empty category still offers to choose its apps`() {
+        val games = Category("g", "juegos", 0)
+        val rows = DrawerRows.browse(listOf(games), games, emptyList())
+        assertEquals(DrawerRow.Choose("g"), rows.last())
     }
 
     @Test
