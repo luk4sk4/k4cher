@@ -14,8 +14,16 @@ import kotlinx.coroutines.launch
 // row 2). "Sigue con <título> · p. N" on a reading field when something is
 // being read, and "o lee un poema (1 min)". Either one opens the reading
 // and closes the gate without a result: the app asked for stays shut and
-// no open is counted.
-class GateReading(private val activity: ComponentActivity, root: View) {
+// no open is counted. The guard's cards offer the same, with their own
+// way of closing ([onChosen]).
+class GateReading(
+    private val activity: ComponentActivity,
+    root: View,
+    private val onChosen: () -> Unit = {
+        activity.setResult(Activity.RESULT_CANCELED)
+        activity.finish()
+    }
+) {
 
     private val instead: View = root.findViewById(R.id.gateInstead)
     private val read: View = root.findViewById(R.id.gateRead)
@@ -52,7 +60,6 @@ class GateReading(private val activity: ComponentActivity, root: View) {
 
     private fun choose(open: () -> Unit) {
         open()
-        activity.setResult(Activity.RESULT_CANCELED)
-        activity.finish()
+        onChosen()
     }
 }

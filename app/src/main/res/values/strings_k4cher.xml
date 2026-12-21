@@ -234,10 +234,14 @@
     <string name="k4cher_guard_focus_until">in focus until %1$s</string>
     <string name="k4cher_guard_schedule_until">blocked until %1$s</string>
     <string name="k4cher_guard_not_packed">%1$s isn\'t in the maleta</string>
-    <string name="k4cher_guard_schedule_free">Only the free apps open now, and %1$s isn\'t one</string>
+    <string name="k4cher_guard_schedule_free">Only the free apps open now</string>
+    <string name="k4cher_guard_schedule_not_free">%1$s isn\'t one of them</string>
+    <string name="k4cher_guard_maleta_opens">What\'s in the maleta still opens</string>
+    <string name="k4cher_guard_focus_ends">focus ends</string>
+    <string name="k4cher_guard_schedule_ends">block ends</string>
     <plurals name="k4cher_guard_parachute">
-        <item quantity="one">use a paracaídas (%1$d left)</item>
-        <item quantity="other">use a paracaídas (%1$d left)</item>
+        <item quantity="one">use a paracaídas · %1$d left</item>
+        <item quantity="other">use a paracaídas · %1$d left</item>
     </plurals>
     <string name="k4cher_guard_parachute_none">no paracaídas left today</string>
     <string name="k4cher_guard_parachute_title">Use a paracaídas?</string>
@@ -400,5 +404,6 @@
     <string name="k4cher_protect_why">Only so Android asks to switch k4cher off before uninstalling it. During a focus, k4cher keeps that step closed.</string>
     <string name="k4cher_protect_admin_label">k4cher · uninstall protection</string>
     <string name="k4cher_protect_disable_warning">k4cher will no longer stop itself from being uninstalled during a focus.</string>
+    <string name="k4cher_protect_card_head">It can\'t be switched off now</string>
     <string name="k4cher_protect_card">Uninstall protection stays on until it ends.</string>
 </resources>

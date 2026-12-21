@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- k4cher: the guard's card over an app, in the gate's language. A field
-     with what holds the app (foco, a schedule's name, the session's end)
-     and until when; the day's line in big serif; then the way out, bigger
-     than the way on. The way on is a paracaídas during a focus or a
-     schedule, and "alargar" at a session's end, which first asks for a
-     reason and a 30 s wait. GuardActivity fills it in. -->
+<!-- k4cher: the guard's card over an app, composed as the gate is. A field
+     with what holds the app (foco, a schedule's name, the app at a
+     session's end) in its corner and, in the middle, until when or "se
+     acabó"; the reason in big serif lines; then the one way on, as an
+     underlined word under them: a paracaídas during a focus or a schedule,
+     "alargar" at a session's end, which first asks for a reason and a 30 s
+     wait. Lower down, reading in place of the app, as on the gate; and the
+     way out, "Salir", in the gate's big serif. GuardActivity fills it in. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/guardContent"
@@ -18,33 +20,55 @@
     android:paddingEnd="12dp"
     android:paddingBottom="20dp">
 
-    <LinearLayout
+    <FrameLayout
         android:id="@+id/guardField"
         android:layout_width="match_parent"
-        android:layout_height="236dp"
-        android:gravity="bottom"
-        android:orientation="vertical"
-        android:padding="@dimen/campo_field_pad">
+        android:layout_height="236dp">
 
         <TextView
             android:id="@+id/guardKind"
-            style="@style/CampoLabel"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginStart="22dp"
+            android:layout_marginTop="20dp"
+            android:alpha="0.75"
+            android:letterSpacing="0.18"
+            android:textAllCaps="true"
+            android:textColor="@color/campo_ink"
+            android:textSize="11sp"
             tools:text="foco" />
 
-        <TextView
-            android:id="@+id/guardUntil"
+        <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:fontFamily="serif"
-            android:fontFeatureSettings="tnum"
-            android:includeFontPadding="false"
-            android:textColor="@color/campo_ink"
-            android:textSize="54sp"
-            tools:text="18:30" />
-    </LinearLayout>
+            android:layout_gravity="center"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/guardUntil"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="serif"
+                android:fontFeatureSettings="tnum"
+                android:includeFontPadding="false"
+                android:textColor="@color/campo_ink"
+                android:textSize="54sp"
+                tools:text="18:30" />
+
+            <TextView
+                android:id="@+id/guardUntilHint"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:alpha="0.75"
+                android:letterSpacing="0.18"
+                android:textAllCaps="true"
+                android:textColor="@color/campo_ink"
+                android:textSize="11sp"
+                tools:text="fin del foco" />
+        </LinearLayout>
+    </FrameLayout>
 
     <TextView
         android:id="@+id/guardHeadline"
@@ -57,7 +81,7 @@
         android:fontFamily="serif"
         android:textColor="@color/campo_ink"
         android:textSize="29sp"
-        tools:text="Estás en foco hasta las 18:30" />
+        tools:text="Instagram no va en la maleta" />
 
     <TextView
         android:id="@+id/guardDetail"
@@ -70,32 +94,37 @@
         android:fontFamily="serif"
         android:textColor="@color/campo_ink"
         android:textSize="21sp"
-        tools:text="Instagram no va en la maleta" />
+        tools:text="Lo que llevas en la maleta sí se abre" />
+
+    <!-- The way on: a word to tap, or, when none is left, a quiet line. -->
+    <TextView
+        android:id="@+id/guardOn"
+        style="@style/CampoButtonLine"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="22dp"
+        android:layout_marginTop="18dp"
+        android:layout_marginEnd="22dp"
+        android:foreground="@drawable/campo_row_press"
+        android:gravity="center_vertical"
+        android:minHeight="48dp"
+        tools:text="usar un paracaídas · quedan 2" />
 
     <!-- "alargar": the reason and the wait, shown once asked for. -->
     <LinearLayout
         android:id="@+id/guardExtend"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="18dp"
+        android:layout_marginTop="10dp"
         android:orientation="vertical"
         android:visibility="gone"
         tools:visibility="visible">
-
-        <TextView
-            android:id="@+id/guardExtendWait"
-            style="@style/CampoLabel"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="22dp"
-            tools:text="espera 30 s" />
 
         <EditText
             android:id="@+id/guardReason"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="18dp"
-            android:layout_marginTop="6dp"
             android:layout_marginEnd="18dp"
             android:backgroundTint="@color/campo_ink_line"
             android:fontFamily="serif"
@@ -109,6 +138,15 @@
             android:textCursorDrawable="@drawable/campo_cursor"
             android:textSize="18sp"
             android:textStyle="italic" />
+
+        <TextView
+            android:id="@+id/guardExtendWait"
+            style="@style/CampoLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="22dp"
+            android:layout_marginTop="6dp"
+            tools:text="espera 30 s" />
     </LinearLayout>
 
     <Space
@@ -116,25 +154,13 @@
         android:layout_height="0dp"
         android:layout_weight="1" />
 
-    <TextView
-        android:id="@+id/guardOn"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="end"
-        android:layout_marginBottom="6dp"
-        android:background="?attr/selectableItemBackground"
-        android:gravity="center_vertical|end"
-        android:minHeight="48dp"
-        android:paddingStart="16dp"
-        android:paddingEnd="22dp"
-        android:textColor="@color/campo_ink"
-        android:textSize="13sp"
-        tools:text="usar un paracaídas (quedan 2)" />
+    <include layout="@layout/view_k4cher_reading_offer" />
 
     <TextView
         android:id="@+id/guardLeave"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
         android:background="?attr/selectableItemBackground"
         android:fontFamily="serif"
         android:gravity="center_vertical"

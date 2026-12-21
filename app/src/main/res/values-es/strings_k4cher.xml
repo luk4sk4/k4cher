@@ -227,11 +227,15 @@
     <string name="k4cher_guard_focus_until">en foco hasta las %1$s</string>
     <string name="k4cher_guard_schedule_until">bloqueado hasta las %1$s</string>
     <string name="k4cher_guard_not_packed">%1$s no va en la maleta</string>
-    <string name="k4cher_guard_schedule_free">Ahora solo se abren las apps libres, y %1$s no es una</string>
+    <string name="k4cher_guard_schedule_free">Ahora solo se abren las apps libres</string>
+    <string name="k4cher_guard_schedule_not_free">%1$s no es una de ellas</string>
+    <string name="k4cher_guard_maleta_opens">Lo que va en la maleta sí se abre</string>
+    <string name="k4cher_guard_focus_ends">fin del foco</string>
+    <string name="k4cher_guard_schedule_ends">fin del bloqueo</string>
     <plurals name="k4cher_guard_parachute">
-        <item quantity="one">usar un paracaídas (queda %1$d)</item>
-        <item quantity="many">usar un paracaídas (quedan %1$d)</item>
-        <item quantity="other">usar un paracaídas (quedan %1$d)</item>
+        <item quantity="one">usar un paracaídas · queda %1$d</item>
+        <item quantity="many">usar un paracaídas · quedan %1$d</item>
+        <item quantity="other">usar un paracaídas · quedan %1$d</item>
     </plurals>
     <string name="k4cher_guard_parachute_none">hoy no quedan paracaídas</string>
     <string name="k4cher_guard_parachute_title">¿Usar un paracaídas?</string>
@@ -396,5 +400,6 @@
     <string name="k4cher_protect_why">Solo para que Android pida desactivar k4cher antes de desinstalarlo. Durante un foco, k4cher no deja dar ese paso.</string>
     <string name="k4cher_protect_admin_label">k4cher · protección contra desinstalar</string>
     <string name="k4cher_protect_disable_warning">k4cher dejará de impedir que lo desinstalen durante un foco.</string>
+    <string name="k4cher_protect_card_head">Ahora no se puede desactivar</string>
     <string name="k4cher_protect_card">La protección contra desinstalar sigue hasta que termine.</string>
 </resources>

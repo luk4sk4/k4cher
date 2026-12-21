@@ -1,6 +1,5 @@
 package com.supernova.launcher.k4cher.guard
 
-import android.graphics.Paint
 import android.view.View
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -35,6 +34,7 @@ class GuardExtension(
     init {
         binding.guardKind.text = label
         binding.guardUntil.setText(R.string.k4cher_guard_end_title)
+        binding.guardUntilHint.visibility = View.GONE
         binding.guardReason.doAfterTextChanged { renderButton() }
         activity.lifecycleScope.launch {
             val spent = withContext(Dispatchers.IO) { UsageReader.todayMillis(activity, packageName) }
@@ -67,7 +67,6 @@ class GuardExtension(
     }
 
     private fun renderButton() {
-        val on = binding.guardOn
         val allowed = GuardPolicy.canExtend(store.current(), packageName, GuardStore.today())
         binding.guardExtend.visibility = if (asked && allowed) View.VISIBLE else View.GONE
         binding.guardExtendWait.text = if (remaining > 0) {
@@ -76,15 +75,12 @@ class GuardExtension(
             activity.getString(R.string.k4cher_guard_extend_ready)
         }
         val ready = asked && remaining == 0 && reason().length >= MIN_REASON
-        on.text = when {
-            !allowed -> activity.getString(R.string.k4cher_guard_extend_used)
-            else -> activity.getString(R.string.k4cher_guard_extend, GuardState.EXTEND_MINUTES)
-        }
-        on.isEnabled = allowed
-        on.alpha = if (!allowed || (asked && !ready)) DIMMED else 1f
-        on.paintFlags = if (ready) on.paintFlags or Paint.UNDERLINE_TEXT_FLAG else on.paintFlags and
-            Paint.UNDERLINE_TEXT_FLAG.inv()
-        on.setOnClickListener { press(ready) }
+        GuardLinks.render(
+            binding.guardOn,
+            if (allowed) activity.getString(R.string.k4cher_guard_extend, GuardState.EXTEND_MINUTES) else null,
+            activity.getString(R.string.k4cher_guard_extend_used),
+            waiting = asked && !ready
+        ) { press(ready) }
     }
 
     private fun press(ready: Boolean) {
@@ -117,6 +113,5 @@ class GuardExtension(
         const val WAIT_SECONDS = 30
         const val TICK_MS = 1_000L
         const val MIN_REASON = 3
-        const val DIMMED = 0.45f
     }
 }
