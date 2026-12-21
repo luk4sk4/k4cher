@@ -2,6 +2,7 @@ package com.supernova.launcher.k4cher.guard
 
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.provider.Settings
 import android.provider.Telephony
@@ -44,10 +45,18 @@ class Essentials private constructor(private val context: Context) {
         essential = KNOWN + context.packageName + keyboards + listOfNotNull(
             context.getSystemService(TelecomManager::class.java)?.defaultDialerPackage,
             Telephony.Sms.getDefaultSmsPackage(context)
-        ) + handlers(pm, Intent(Intent.ACTION_DIAL)) + handlers(pm, Intent(Settings.ACTION_SETTINGS)) +
-            handlers(pm, Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+        ) + systemHandlers(pm, Intent(Intent.ACTION_DIAL)) + systemHandlers(pm, Intent(Settings.ACTION_SETTINGS)) +
+            systemHandlers(pm, Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
         return this
     }
+
+    // Only the system's own: any app may claim it can dial or show settings
+    // (WhatsApp does), and that must not make it unblockable or keep it out
+    // of the maleta. The user's chosen phone and SMS apps count by role.
+    private fun systemHandlers(pm: PackageManager, intent: Intent): Set<String> =
+        pm.queryIntentActivities(intent, PackageManager.MATCH_DEFAULT_ONLY)
+            .filter { (it.activityInfo.applicationInfo.flags and ApplicationInfo.FLAG_SYSTEM) != 0 }
+            .mapTo(mutableSetOf()) { it.activityInfo.packageName }
 
     private fun handlers(pm: PackageManager, intent: Intent): Set<String> =
         pm.queryIntentActivities(intent, PackageManager.MATCH_DEFAULT_ONLY)
