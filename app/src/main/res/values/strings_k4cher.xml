@@ -375,6 +375,7 @@
     <string name="k4cher_deliveries_remove">remove</string>
     <string name="k4cher_deliveries_now">now</string>
     <string name="k4cher_deliveries_held">held: %1$s · next delivery %2$s</string>
+    <string name="k4cher_deliveries_off_now">nothing held · everything comes at once</string>
     <string name="k4cher_deliveries_none">nothing held · next delivery %1$s</string>
     <string name="k4cher_deliveries_no_access">k4cher can\'t see notifications yet → allow it</string>
     <plurals name="k4cher_held_home">

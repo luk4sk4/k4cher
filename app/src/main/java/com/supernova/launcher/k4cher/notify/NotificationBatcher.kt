@@ -67,12 +67,27 @@ object NotificationBatcher {
     // notification: what the system keeps snoozed for censored apps (a
     // snooze the user made from the shade on a free app isn't k4cher's),
     // without group summaries. Empty while the listener is off.
-    fun heldPackages(): List<String> {
+    fun heldPackages(): List<String> =
+        held(withSummaries = false).map { it.packageName }
+
+    // Deliveries switched off: everything held comes back at once. A
+    // listener can't cancel a snooze, so each is snoozed again for an
+    // instant, summaries included.
+    fun releaseHeld() {
+        val listener = service?.get() ?: return
+        held(withSummaries = true).forEach {
+            runLogged("release held notification") { listener.snoozeNotification(it.key, RELEASE_MS) }
+        }
+        changed.value++
+    }
+
+    private fun held(withSummaries: Boolean): List<StatusBarNotification> {
         val listener = service?.get() ?: return emptyList()
         val levels = FocusStore.get(listener)
         return runCatching { listener.snoozedNotifications }.getOrNull().orEmpty()
-            .filter { (it.notification.flags and Notification.FLAG_GROUP_SUMMARY) == 0 }
-            .map { it.packageName }
-            .filter { levels.levelOf(it) == CensorLevel.CENSORED }
+            .filter { withSummaries || (it.notification.flags and Notification.FLAG_GROUP_SUMMARY) == 0 }
+            .filter { levels.levelOf(it.packageName) == CensorLevel.CENSORED }
     }
+
+    private const val RELEASE_MS = 1L
 }

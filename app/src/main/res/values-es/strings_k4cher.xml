@@ -370,6 +370,7 @@
     <string name="k4cher_deliveries_remove">quitar</string>
     <string name="k4cher_deliveries_now">ahora</string>
     <string name="k4cher_deliveries_held">retenidas: %1$s · próxima entrega %2$s</string>
+    <string name="k4cher_deliveries_off_now">nada retenido · todo llega al momento</string>
     <string name="k4cher_deliveries_none">nada retenido · próxima entrega %1$s</string>
     <string name="k4cher_deliveries_no_access">k4cher aún no ve las notificaciones → darle acceso</string>
     <plurals name="k4cher_held_home">

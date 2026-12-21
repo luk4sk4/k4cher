@@ -31,7 +31,11 @@ class DeliverySheet(private val activity: FragmentActivity, private val onClosed
 
     fun open() {
         val sheet = ExtraSheet(activity, R.string.k4cher_deliveries_title, R.string.k4cher_deliveries_body, onClosed)
-        val hold = sheet.row { store.update { it.copy(deliveriesOn = !it.deliveriesOn) } }
+        val hold = sheet.row {
+            store.update { it.copy(deliveriesOn = !it.deliveriesOn) }
+            // Off: what was held comes now, not at the next time.
+            if (!store.current().deliveriesOn) NotificationBatcher.releaseHeld()
+        }
         val times = LinearLayout(activity).apply { orientation = LinearLayout.VERTICAL }
         sheet.rows.addView(times)
         sheet.row { pick(null) { sheet.render() } }.setText(R.string.k4cher_deliveries_add)
@@ -41,7 +45,7 @@ class DeliverySheet(private val activity: FragmentActivity, private val onClosed
                 if (extras.deliveriesOn) R.string.k4cher_deliveries_hold_on else R.string.k4cher_deliveries_hold_off
             )
             showTimes(times, extras.deliveries) { sheet.render() }
-            showHeld(sheet, extras.deliveries)
+            showHeld(sheet, extras.deliveries, extras.deliveriesOn)
         }
         // What waits changes as notifications come and go.
         val watch = activity.lifecycleScope.launch { NotificationBatcher.changes.collect { sheet.render() } }
@@ -69,7 +73,7 @@ class DeliverySheet(private val activity: FragmentActivity, private val onClosed
         }
     }
 
-    private fun showHeld(sheet: ExtraSheet, times: List<LocalTime>) {
+    private fun showHeld(sheet: ExtraSheet, times: List<LocalTime>, on: Boolean) {
         val next = CampoDates.time(activity, Batching.nextDelivery(LocalDateTime.now(), times).toLocalTime())
         if (!NotificationBatcher.connected) {
             sheet.note(R.string.k4cher_deliveries_now, null, R.string.k4cher_deliveries_no_access) {
@@ -80,7 +84,12 @@ class DeliverySheet(private val activity: FragmentActivity, private val onClosed
         val held = Batching.tally(NotificationBatcher.heldPackages())
         val total = held.sumOf { it.second }
         val head = if (total == 0) {
-            activity.getString(R.string.k4cher_deliveries_none, next)
+            // Off, nothing is held and nothing waits for a time.
+            if (on) {
+                activity.getString(R.string.k4cher_deliveries_none, next)
+            } else {
+                activity.getString(R.string.k4cher_deliveries_off_now)
+            }
         } else {
             activity.getString(R.string.k4cher_deliveries_held, AppFormat.number(activity, total), next)
         }
