@@ -101,7 +101,8 @@ internal class PanelNotifications(
                 R.string.k4cher_panel_note_app, appName(sbn.packageName), CampoDates.time(activity, time)
             )
         view.findViewById<ImageView>(R.id.campoNoteIcon).setImageDrawable(
-            sbn.notification.smallIcon?.loadDrawable(sbn.packageContext())?.mutate()?.apply {
+            // Icon reads another app's resources by itself: no package context.
+            sbn.notification.smallIcon?.loadDrawable(activity)?.mutate()?.apply {
                 setTint(activity.getColor(R.color.campo_ink))
             }
         )
@@ -110,9 +111,6 @@ internal class PanelNotifications(
         return view
     }
 
-    private fun StatusBarNotification.packageContext() =
-        runCatching { activity.createPackageContext(packageName, 0) }.getOrDefault(activity)
-
     private fun open(sbn: StatusBarNotification) {
         val intent = sbn.notification.contentIntent ?: return
         runLogged("open notification") { PendingStarts.send(intent) }
@@ -120,11 +118,17 @@ internal class PanelNotifications(
         onOpened()
     }
 
+    // Asked twice a row on every render: kept, one package manager call
+    // per app instead.
+    private val names = HashMap<String, String>()
+
     @Suppress("DEPRECATION")
-    private fun appName(packageName: String): String = runCatching {
-        val pm = activity.packageManager
-        pm.getApplicationLabel(pm.getApplicationInfo(packageName, 0)).toString()
-    }.getOrDefault(packageName)
+    private fun appName(packageName: String): String = names.getOrPut(packageName) {
+        runCatching {
+            val pm = activity.packageManager
+            pm.getApplicationLabel(pm.getApplicationInfo(packageName, 0)).toString()
+        }.getOrDefault(packageName)
+    }
 
     private companion object {
         const val SEPARATOR = " · "
