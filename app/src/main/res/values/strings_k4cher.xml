@@ -141,7 +141,7 @@
     <string name="k4cher_drawer_all_name">all</string>
     <string name="k4cher_drawer_new_category">+ new category</string>
     <string name="k4cher_drawer_category_desc">%1$s, %2$s apps</string>
-    <string name="k4cher_drawer_legend">white = free · faint = %1$s s · nearly invisible = censored</string>
+    <string name="k4cher_drawer_legend">white = free · faint = %1$s s · dim = censored</string>
     <string name="k4cher_drawer_apps">apps</string>
     <string name="k4cher_drawer_tasks">tasks</string>
     <string name="k4cher_drawer_readings">readings</string>
@@ -234,13 +234,14 @@
     <string name="k4cher_guard_session_label">this time</string>
     <string name="k4cher_guard_rest_until">resting until %1$s</string>
     <string name="k4cher_guard_left_seconds">%1$d s</string>
+    <string name="k4cher_guard_closes_soon">%1$s closes in %2$d s</string>
     <string name="k4cher_guard_focus_kind">focus</string>
     <string name="k4cher_guard_focus_until">in focus until %1$s</string>
     <string name="k4cher_guard_schedule_until">blocked until %1$s</string>
     <string name="k4cher_guard_not_packed">%1$s isn\'t in the maleta</string>
     <string name="k4cher_guard_schedule_free">Only the free apps open now</string>
     <string name="k4cher_guard_schedule_not_free">%1$s isn\'t one of them</string>
-    <string name="k4cher_guard_maleta_opens">What\'s in the maleta still opens</string>
+    <string name="k4cher_guard_maleta_opens">What\'s in the maleta, the phone and Settings still open</string>
     <string name="k4cher_guard_focus_ends">focus ends</string>
     <string name="k4cher_guard_schedule_ends">block ends</string>
     <plurals name="k4cher_guard_parachute">
@@ -280,8 +281,9 @@
     <string name="k4cher_focus_off">no focus now</string>
     <string name="k4cher_focus_length">for</string>
     <string name="k4cher_focus_maleta">maleta · what comes along</string>
-    <string name="k4cher_focus_maleta_line">%1$s — choose</string>
+    <string name="k4cher_focus_maleta_line">%1$s — tap to choose</string>
     <string name="k4cher_focus_maleta_empty">nothing packed</string>
+    <string name="k4cher_focus_always_open">Phone, SMS and Settings always open</string>
     <plurals name="k4cher_focus_parachutes_left">
         <item quantity="one">paracaídas today: %1$d left</item>
         <item quantity="other">paracaídas today: %1$d left</item>
@@ -346,7 +348,7 @@
     <string name="k4cher_habit_auto">a day within the limit</string>
     <string name="k4cher_habit_auto_line">%1$s · automatic</string>
     <string name="k4cher_habit_auto_today">%1$s of %2$s</string>
-    <string name="k4cher_habit_auto_missed">over today: %1$s of %2$s</string>
+    <string name="k4cher_habit_auto_missed">%1$s of %2$s · over the limit</string>
     <string name="k4cher_habit_auto_access">needs usage access</string>
     <plurals name="k4cher_habit_streak">
         <item quantity="one">%1$s day in a row</item>
@@ -406,10 +408,10 @@
     <string name="k4cher_protect_body">k4cher becomes a device admin app with no power over the phone: it only means Android asks to switch it off before uninstalling. During a focus or a schedule, k4cher keeps that screen closed; outside them it\'s switched off here, or in Settings, with a tap.</string>
     <string name="k4cher_protect_on">protect · yes</string>
     <string name="k4cher_protect_off">protect · no → turn on</string>
-    <string name="k4cher_protect_locked">During the focus it can\'t be switched off. When it ends, it can.</string>
-    <string name="k4cher_protect_why">Only so Android asks to switch k4cher off before uninstalling it. During a focus, k4cher keeps that step closed.</string>
+    <string name="k4cher_protect_locked">During a focus or a schedule it can\'t be switched off. When it ends, it can.</string>
+    <string name="k4cher_protect_why">Only so Android asks to switch k4cher off before uninstalling it. During a focus or a schedule, k4cher keeps that step closed.</string>
     <string name="k4cher_protect_admin_label">k4cher · uninstall protection</string>
-    <string name="k4cher_protect_disable_warning">k4cher will no longer stop itself from being uninstalled during a focus.</string>
+    <string name="k4cher_protect_disable_warning">k4cher will no longer stop itself from being uninstalled during a focus or a schedule.</string>
     <string name="k4cher_protect_card_head">It can\'t be switched off now</string>
     <string name="k4cher_protect_card">Uninstall protection stays on until it ends.</string>
 </resources>

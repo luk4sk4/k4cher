@@ -139,6 +139,15 @@ class Gate(
 
         fun keyOf(app: LaunchableApp): String = GateActivity.key(app.packageName, app.className, app.userSerial)
 
+        // How an app is drawn: the phone, Settings and the rest that nothing
+        // ever blocks (Essentials) look free, because they are.
+        fun shownLevel(context: Context, packageName: String, level: CensorLevel): CensorLevel =
+            if (Essentials.get(context).isEssential(packageName)) CensorLevel.FREE else level
+
+        // "Gmail, Censored": what the dimming says, for a screen reader.
+        fun spokenLabel(context: Context, label: String, level: CensorLevel): String =
+            if (level == CensorLevel.FREE) label else "$label, ${levelName(context, level)}"
+
         fun levelName(context: Context, level: CensorLevel): String = context.getString(
             when (level) {
                 CensorLevel.CENSORED -> R.string.k4cher_level_censored

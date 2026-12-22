@@ -183,7 +183,15 @@
                     android:gravity="center_vertical"
                     android:textSize="16sp"
                     android:textStyle="italic"
-                    tools:text="Maps · Notas · Spotify — elegir" />
+                    tools:text="Maps · Notas · Spotify — toca para elegir" />
+
+                <TextView
+                    style="@style/CampoLine"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:alpha="0.75"
+                    android:text="@string/k4cher_focus_always_open"
+                    android:textSize="14sp" />
             </LinearLayout>
 
             <TextView

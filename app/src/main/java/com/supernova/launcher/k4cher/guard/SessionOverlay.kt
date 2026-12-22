@@ -6,21 +6,33 @@ import android.graphics.drawable.GradientDrawable
 import android.view.Gravity
 import android.view.WindowManager
 import android.widget.TextView
+import android.widget.Toast
 import androidx.core.graphics.ColorUtils
 import com.supernova.launcher.R
 
 // k4cher: the time left of a session, small in a corner over the app, on an
 // accessibility overlay (no "draw over other apps" permission needed). It
 // never takes a touch: taps go through to the app under it. Minutes while
-// there are some, then seconds in the last one.
+// there are some, then seconds in the last one; and half a minute before
+// the end, a word that the app is about to close.
 class SessionOverlay(private val service: AccessibilityService) {
 
     private val windows = service.getSystemService(WindowManager::class.java)
     private val density = service.resources.displayMetrics.density
     private var view: TextView? = null
 
-    fun show(endMs: Long) {
+    // The session end last warned about, so it is said once.
+    private var warned = 0L
+
+    fun show(packageName: String, endMs: Long) {
         val left = ((endMs - System.currentTimeMillis()) / SECOND_MS).coerceAtLeast(0)
+        if (left in 1..WARN_S && warned != endMs) {
+            warned = endMs
+            val label = GateIntents.label(service, packageName)
+            Toast.makeText(
+                service, service.getString(R.string.k4cher_guard_closes_soon, label, left.toInt()), Toast.LENGTH_LONG
+            ).show()
+        }
         val text = if (left >= MINUTE_S) {
             service.getString(R.string.k4cher_duration_m, ((left + MINUTE_S - 1) / MINUTE_S).toInt())
         } else {
@@ -73,6 +85,7 @@ class SessionOverlay(private val service: AccessibilityService) {
     private companion object {
         const val SECOND_MS = 1_000L
         const val MINUTE_S = 60L
+        const val WARN_S = 30L
         const val PAD_DP = 4f
         const val TEXT_SP = 10f
         const val SPACING = 0.18f

@@ -31,7 +31,7 @@ internal interface DrawerActions {
 
 // k4cher CAMPO drawer: the rows of DrawerRows on screen. Apps are a white
 // glyph and a serif name, half-censored ones dimmed and censored ones
-// nearly gone, as on INICIO; the other hits keep the same row with a small
+// more so, as on INICIO; the other hits keep the same row with a small
 // word at its end.
 internal class DrawerAdapter(
     private val actions: DrawerActions,
@@ -130,8 +130,9 @@ internal class DrawerAdapter(
 
         fun bindApp(row: DrawerRow.App) {
             val app = row.app
-            val level = levelOf(app.packageName)
+            val level = Gate.shownLevel(itemView.context, app.packageName, levelOf(app.packageName))
             reset(app.label, if (row.inResults) levelWord(level) else null)
+            itemView.contentDescription = Gate.spokenLabel(itemView.context, app.label, level)
             icon.visibility = View.VISIBLE
             icon.setImageDrawable(glyph(app))
             itemView.alpha = when (level) {
@@ -204,8 +205,8 @@ internal class DrawerAdapter(
         const val TYPE_LETTER = 2
         const val TYPE_ROW = 3
         const val TYPE_LEGEND = 4
-        const val HALF_ALPHA = 0.55f
-        const val CENSORED_ALPHA = 0.22f
+        const val HALF_ALPHA = 0.7f
+        const val CENSORED_ALPHA = 0.45f
         const val WEB_ALPHA = 0.75f
         const val WEB_MARK = "↗"
     }

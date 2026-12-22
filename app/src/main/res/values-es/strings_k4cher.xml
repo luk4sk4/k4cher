@@ -132,7 +132,7 @@
     <string name="k4cher_drawer_all_name">todas</string>
     <string name="k4cher_drawer_new_category">+ nueva categoría</string>
     <string name="k4cher_drawer_category_desc">%1$s, %2$s apps</string>
-    <string name="k4cher_drawer_legend">blanco = libre · tenue = %1$s s · casi invisible = censurada</string>
+    <string name="k4cher_drawer_legend">blanco = libre · tenue = %1$s s · apagada = censurada</string>
     <string name="k4cher_drawer_apps">apps</string>
     <string name="k4cher_drawer_tasks">tareas</string>
     <string name="k4cher_drawer_readings">lecturas</string>
@@ -226,13 +226,14 @@
     <string name="k4cher_guard_session_label">esta vez</string>
     <string name="k4cher_guard_rest_until">descansa hasta las %1$s</string>
     <string name="k4cher_guard_left_seconds">%1$d s</string>
+    <string name="k4cher_guard_closes_soon">%1$s se cierra en %2$d s</string>
     <string name="k4cher_guard_focus_kind">foco</string>
     <string name="k4cher_guard_focus_until">en foco hasta las %1$s</string>
     <string name="k4cher_guard_schedule_until">bloqueado hasta las %1$s</string>
     <string name="k4cher_guard_not_packed">%1$s no va en la maleta</string>
     <string name="k4cher_guard_schedule_free">Ahora solo se abren las apps libres</string>
     <string name="k4cher_guard_schedule_not_free">%1$s no es una de ellas</string>
-    <string name="k4cher_guard_maleta_opens">Lo que va en la maleta sí se abre</string>
+    <string name="k4cher_guard_maleta_opens">Se abren lo que va en la maleta, el teléfono y los ajustes</string>
     <string name="k4cher_guard_focus_ends">fin del foco</string>
     <string name="k4cher_guard_schedule_ends">fin del bloqueo</string>
     <plurals name="k4cher_guard_parachute">
@@ -273,8 +274,9 @@
     <string name="k4cher_focus_off">sin foco ahora</string>
     <string name="k4cher_focus_length">durante</string>
     <string name="k4cher_focus_maleta">maleta · lo que te llevas</string>
-    <string name="k4cher_focus_maleta_line">%1$s — elegir</string>
+    <string name="k4cher_focus_maleta_line">%1$s — toca para elegir</string>
     <string name="k4cher_focus_maleta_empty">nada en la maleta</string>
+    <string name="k4cher_focus_always_open">Teléfono, SMS y Ajustes se abren siempre</string>
     <plurals name="k4cher_focus_parachutes_left">
         <item quantity="one">paracaídas hoy: queda %1$d</item>
         <item quantity="many">paracaídas hoy: quedan %1$d</item>
@@ -340,7 +342,7 @@
     <string name="k4cher_habit_auto">día sin pasarte</string>
     <string name="k4cher_habit_auto_line">%1$s · automático</string>
     <string name="k4cher_habit_auto_today">%1$s de %2$s</string>
-    <string name="k4cher_habit_auto_missed">hoy te pasaste: %1$s de %2$s</string>
+    <string name="k4cher_habit_auto_missed">%1$s de %2$s · por encima del límite</string>
     <string name="k4cher_habit_auto_access">necesita el acceso al uso</string>
     <plurals name="k4cher_habit_streak">
         <item quantity="one">%1$s día seguido</item>
@@ -401,10 +403,10 @@
     <string name="k4cher_protect_body">k4cher pasa a ser una app de administración del dispositivo, sin ningún poder sobre el móvil: solo hace que Android pida desactivarla antes de desinstalar. Durante un foco o un horario, k4cher no deja abrir esa pantalla; fuera de ellos se desactiva aquí, o en Ajustes, con un toque.</string>
     <string name="k4cher_protect_on">proteger · sí</string>
     <string name="k4cher_protect_off">proteger · no → activar</string>
-    <string name="k4cher_protect_locked">Durante el foco no se puede desactivar. Al terminar, sí.</string>
-    <string name="k4cher_protect_why">Solo para que Android pida desactivar k4cher antes de desinstalarlo. Durante un foco, k4cher no deja dar ese paso.</string>
+    <string name="k4cher_protect_locked">Durante un foco o un horario no se puede desactivar. Al terminar, sí.</string>
+    <string name="k4cher_protect_why">Solo para que Android pida desactivar k4cher antes de desinstalarlo. Durante un foco o un horario, k4cher no deja dar ese paso.</string>
     <string name="k4cher_protect_admin_label">k4cher · protección contra desinstalar</string>
-    <string name="k4cher_protect_disable_warning">k4cher dejará de impedir que lo desinstalen durante un foco.</string>
+    <string name="k4cher_protect_disable_warning">k4cher dejará de impedir que lo desinstalen durante un foco o un horario.</string>
     <string name="k4cher_protect_card_head">Ahora no se puede desactivar</string>
     <string name="k4cher_protect_card">La protección contra desinstalar sigue hasta que termine.</string>
 </resources>

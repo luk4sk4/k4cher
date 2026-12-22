@@ -1,5 +1,6 @@
 package com.supernova.launcher.k4cher
 
+import android.animation.ValueAnimator
 import android.graphics.Paint
 import android.graphics.Typeface
 import android.os.Bundle
@@ -192,7 +193,13 @@ class GateActivity : ComponentActivity() {
 
     // Four seconds in, four out, for as long as the screen is up: the core
     // of the field swells and brightens, then settles back.
+    // Still with the system's animations removed: at no duration the swell
+    // would only flicker.
     private fun breathe() {
+        if (!ValueAnimator.areAnimatorsEnabled()) {
+            binding.gateBreathHint.visibility = View.INVISIBLE
+            return
+        }
         val core = binding.gateBreath
         val scale = if (breathingIn) BREATH_MAX_SCALE else BREATH_MIN_SCALE
         binding.gateBreathHint.setText(

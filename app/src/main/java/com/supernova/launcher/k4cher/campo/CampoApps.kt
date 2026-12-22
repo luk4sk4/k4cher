@@ -40,7 +40,7 @@ internal class CampoApps(
     }
 
     fun render(apps: List<LaunchableApp>, levelOf: (String) -> CensorLevel) {
-        val next = apps.map { it to levelOf(it.packageName) }
+        val next = apps.map { it to Gate.shownLevel(activity, it.packageName, levelOf(it.packageName)) }
         if (next == shown) return
         shown = next
         grid.removeAllViews()
@@ -79,7 +79,7 @@ internal class CampoApps(
                 CensorLevel.HALF -> HALF_ALPHA
                 CensorLevel.CENSORED -> CENSORED_ALPHA
             }
-            contentDescription = app.label
+            contentDescription = Gate.spokenLabel(activity, app.label, level)
             setBackgroundResource(android.R.drawable.list_selector_background)
             val size = (ICON_DP * density).toInt()
             addView(icon, LinearLayout.LayoutParams(size, size))
@@ -124,8 +124,8 @@ internal class CampoApps(
         const val ICON_DP = 40f
         const val GAP_DP = 6f
         const val NAME_SP = 20f
-        const val HALF_ALPHA = 0.55f
-        const val CENSORED_ALPHA = 0.22f
+        const val HALF_ALPHA = 0.7f
+        const val CENSORED_ALPHA = 0.45f
         const val BLUR_DP = 6f
         const val CORNER_DP = 6f
     }
