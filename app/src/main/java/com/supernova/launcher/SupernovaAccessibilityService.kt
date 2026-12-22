@@ -48,8 +48,9 @@ class SupernovaAccessibilityService : AccessibilityService() {
             }
         }
 
-        // k4cher: connected right now, not only switched on.
-        fun isRunning(): Boolean = instance != null
+        // k4cher: connected right now, not only switched on, and its guard
+        // started: one that failed to start guards nothing (GuardHealth).
+        fun isRunning(): Boolean = instance?.guard != null
 
         fun lockScreen(): Boolean = perform(GLOBAL_ACTION_LOCK_SCREEN)
 
