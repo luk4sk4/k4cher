@@ -83,6 +83,23 @@
         android:textSize="29sp"
         tools:text="Instagram no va en la maleta" />
 
+    <!-- At a session's end, what was written on the gate. -->
+    <TextView
+        android:id="@+id/guardCameFor"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="22dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginEnd="22dp"
+        android:ellipsize="end"
+        android:fontFamily="serif"
+        android:maxLines="3"
+        android:textColor="@color/campo_ink"
+        android:textSize="21sp"
+        android:textStyle="italic"
+        android:visibility="gone"
+        tools:text="Venías a: ver la clase de control" />
+
     <TextView
         android:id="@+id/guardDetail"
         android:layout_width="match_parent"

@@ -249,6 +249,7 @@
     <string name="k4cher_guard_parachute_use">usar un paracaídas</string>
     <string name="k4cher_guard_leave">Salir</string>
     <string name="k4cher_guard_end_title">se acabó</string>
+    <string name="k4cher_guard_came_for">Venías a: %1$s</string>
     <string name="k4cher_guard_end_spent">Llevas %1$s en %2$s hoy</string>
     <string name="k4cher_guard_end_plain">Se acabó el tiempo que te diste</string>
     <string name="k4cher_guard_end_rest">Ahora descansa %1$d min</string>

@@ -8,7 +8,9 @@ package com.supernova.launcher.k4cher.guard
 // longer on [extendedDay] (once per app per day). focus: the focus running,
 // if any. skipped: schedule id -> the end of the stretch a paracaídas
 // lifted. Paracaídas are a daily stock, as in BlockIt: [parachutesPerDay]
-// each day, [parachutesUsed] of them spent on [parachutesDay].
+// each day, [parachutesUsed] of them spent on [parachutesDay]. reasons:
+// app -> what the user wrote on its gate for the session, given back on the
+// end card and dropped with it; it never leaves the phone.
 data class GuardState(
     val sessions: Map<String, Long> = emptyMap(),
     val cooldowns: Map<String, Long> = emptyMap(),
@@ -21,7 +23,8 @@ data class GuardState(
     val cooldownMinutes: Int = DEFAULT_COOLDOWN_MINUTES,
     val parachutesPerDay: Int = DEFAULT_PARACHUTES,
     val parachutesDay: String = "",
-    val parachutesUsed: Int = 0
+    val parachutesUsed: Int = 0,
+    val reasons: Map<String, String> = emptyMap()
 ) {
     fun parachutesLeft(day: String): Int =
         (parachutesPerDay - if (day == parachutesDay) parachutesUsed else 0).coerceAtLeast(0)

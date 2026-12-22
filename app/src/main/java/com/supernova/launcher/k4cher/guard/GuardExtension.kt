@@ -17,7 +17,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 // k4cher: the end of a session on GuardActivity, after Defang's end card:
-// "se acabó", how long in the app today, and "alargar", once a day per app,
+// "se acabó", what the app was opened for, how long in it today, and "alargar", once a day per app,
 // which first asks for a reason and a 30 s wait that only runs while the
 // card is in front.
 class GuardExtension(
@@ -35,6 +35,11 @@ class GuardExtension(
         binding.guardKind.text = label
         binding.guardUntil.setText(R.string.k4cher_guard_end_title)
         binding.guardUntilHint.visibility = View.GONE
+        // What the user came for, in their own words: did they get it?
+        store.current().reasons[packageName]?.let {
+            binding.guardCameFor.text = activity.getString(R.string.k4cher_guard_came_for, it)
+            binding.guardCameFor.visibility = View.VISIBLE
+        }
         binding.guardReason.doAfterTextChanged { renderButton() }
         activity.lifecycleScope.launch {
             val spent = withContext(Dispatchers.IO) { UsageReader.todayMillis(activity, packageName) }

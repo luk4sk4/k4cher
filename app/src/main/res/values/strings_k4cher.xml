@@ -256,6 +256,7 @@
     <string name="k4cher_guard_parachute_use">use a paracaídas</string>
     <string name="k4cher_guard_leave">Leave</string>
     <string name="k4cher_guard_end_title">time\'s up</string>
+    <string name="k4cher_guard_came_for">You came for: %1$s</string>
     <string name="k4cher_guard_end_spent">You\'ve spent %1$s in %2$s today</string>
     <string name="k4cher_guard_end_plain">The time you gave yourself is over</string>
     <string name="k4cher_guard_end_rest">It rests for %1$d min now</string>

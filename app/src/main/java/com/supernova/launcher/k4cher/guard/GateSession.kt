@@ -84,7 +84,8 @@ class GateSession(private val activity: ComponentActivity, private val binding: 
         FocusStore.get(activity).recordOpen(packageName)
         if (SupernovaAccessibilityService.isRunning()) {
             val now = System.currentTimeMillis()
-            store.update { GuardPolicy.startSession(it, packageName, minutes, now) }
+            val reason = binding.gateReason.text.toString()
+            store.update { GuardPolicy.startSession(it, packageName, minutes, now, reason) }
         }
         if (overApp) {
             activity.finish()

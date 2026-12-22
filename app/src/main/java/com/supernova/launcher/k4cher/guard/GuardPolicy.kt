@@ -68,15 +68,28 @@ object GuardPolicy {
         )
     }
 
-    fun startSession(state: GuardState, packageName: String, minutes: Int, nowMs: Long): GuardState = state.copy(
+    // [reason]: what the app was opened for; blank (a half-censored app is
+    // not asked) keeps none.
+    fun startSession(
+        state: GuardState,
+        packageName: String,
+        minutes: Int,
+        nowMs: Long,
+        reason: String = ""
+    ): GuardState = state.copy(
         sessions = state.sessions + (packageName to nowMs + minutes.coerceAtLeast(1) * MINUTE_MS),
-        cooldowns = state.cooldowns - packageName
+        cooldowns = state.cooldowns - packageName,
+        reasons = if (reason.isBlank()) state.reasons - packageName else state.reasons + (packageName to reason.trim())
     )
 
     // Leaving the end card: the session is over now, and the rest starts.
     fun endSession(state: GuardState, packageName: String, nowMs: Long): GuardState {
         val ended = state.sessions[packageName]?.coerceAtMost(nowMs) ?: nowMs
-        return settle(state.copy(sessions = state.sessions + (packageName to ended)), nowMs)
+        val over = state.copy(
+            sessions = state.sessions + (packageName to ended),
+            reasons = state.reasons - packageName
+        )
+        return settle(over, nowMs)
     }
 
     fun canExtend(state: GuardState, packageName: String, day: String): Boolean =
@@ -86,7 +99,7 @@ object GuardPolicy {
     fun extend(state: GuardState, packageName: String, nowMs: Long, day: String): GuardState {
         if (!canExtend(state, packageName, day)) return state
         val used = if (state.extendedDay == day) state.extended else emptySet()
-        return startSession(state, packageName, GuardState.EXTEND_MINUTES, nowMs)
+        return startSession(state, packageName, GuardState.EXTEND_MINUTES, nowMs, state.reasons[packageName].orEmpty())
             .copy(extendedDay = day, extended = used + packageName)
     }
 

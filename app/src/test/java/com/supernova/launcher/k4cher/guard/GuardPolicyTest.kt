@@ -183,4 +183,17 @@ class GuardPolicyTest {
         assertTrue(Foreground.shouldShow("a", "a", 1_000, 3_000, 2_000))
         assertTrue(Foreground.shouldShow("b", "a", 1_000, 1_001, 2_000))
     }
+
+    @Test
+    fun `what an app was opened for lasts its session, extended too, and goes with it`() {
+        val started = GuardPolicy.startSession(GuardState(), "insta", 5, nowMs, " ver a=b ")
+        assertEquals("ver a=b", started.reasons["insta"])
+        // Still there once the time is up, for the end card.
+        assertEquals("ver a=b", GuardPolicy.settle(started, nowMs + 6 * min).reasons["insta"])
+        assertEquals("ver a=b", GuardPolicy.extend(started, "insta", nowMs + 6 * min, day).reasons["insta"])
+        assertNull(GuardPolicy.endSession(started, "insta", nowMs + 6 * min).reasons["insta"])
+        // Opened again without one, the old one is not shown.
+        assertNull(GuardPolicy.startSession(started, "insta", 5, nowMs).reasons["insta"])
+        assertEquals(started.reasons, GuardCodec.decodeTexts(GuardCodec.encodeTexts(started.reasons)))
+    }
 }

@@ -14,6 +14,12 @@ object GuardCodec {
         if (key.isEmpty() || value == null) null else key to value
     }.toMap()
 
+    // "package=what was written": split at the first "=", a package has none.
+    fun encodeTexts(texts: Map<String, String>): Set<String> = texts.mapTo(mutableSetOf()) { (k, v) -> "$k=$v" }
+
+    fun decodeTexts(raw: Set<String>?): Map<String, String> =
+        raw.orEmpty().filter { it.indexOf('=') > 0 }.associate { it.substringBefore('=') to it.substringAfter('=') }
+
     // A focus as "until" plus its maleta; no focus when the time is missing.
     fun decodeFocus(untilMs: Long?, maleta: Set<String>?): Focus? =
         untilMs?.takeIf { it > 0 }?.let { Focus(it, maleta.orEmpty()) }

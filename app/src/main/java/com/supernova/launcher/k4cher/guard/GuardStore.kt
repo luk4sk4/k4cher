@@ -76,7 +76,8 @@ class GuardStore private constructor(context: Context) {
         cooldownMinutes = p[COOLDOWN_MINUTES] ?: GuardState.DEFAULT_COOLDOWN_MINUTES,
         parachutesPerDay = p[PARACHUTES] ?: GuardState.DEFAULT_PARACHUTES,
         parachutesDay = p[PARACHUTES_DAY].orEmpty(),
-        parachutesUsed = p[PARACHUTES_USED] ?: 0
+        parachutesUsed = p[PARACHUTES_USED] ?: 0,
+        reasons = GuardCodec.decodeTexts(p[REASONS])
     )
 
     private fun encode(s: GuardState, p: MutablePreferences) {
@@ -93,6 +94,7 @@ class GuardStore private constructor(context: Context) {
         p[PARACHUTES] = s.parachutesPerDay
         p[PARACHUTES_DAY] = s.parachutesDay
         p[PARACHUTES_USED] = s.parachutesUsed
+        p[REASONS] = GuardCodec.encodeTexts(s.reasons)
     }
 
     companion object {
@@ -109,6 +111,7 @@ class GuardStore private constructor(context: Context) {
         private val PARACHUTES = intPreferencesKey("parachutesPerDay")
         private val PARACHUTES_DAY = stringPreferencesKey("parachutesDay")
         private val PARACHUTES_USED = intPreferencesKey("parachutesUsed")
+        private val REASONS = stringSetPreferencesKey("reasons")
 
         fun today(): String = LocalDate.now().toString()
 
