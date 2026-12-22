@@ -2,6 +2,7 @@ package com.supernova.launcher.k4cher.campo.habits
 
 import kotlinx.serialization.Serializable
 import java.time.LocalDate
+import java.time.temporal.ChronoUnit
 
 // k4cher CAMPO: a habit of "para hoy". A manual one keeps the days it was
 // ticked ([done], ISO dates); the automatic one, "día sin pasarte", keeps
@@ -26,8 +27,9 @@ data class HabitBook(
 
 // The rules, pure so they are tested off the device. A streak counts the
 // days done in a row up to today; today not done yet doesn't break it until
-// the day is over, but the automatic habit already over its limit today
-// has lost it.
+// the day is over. One bad day a week is forgiven: a day missed (the
+// automatic habit over its limit today included) adds nothing but doesn't
+// break the streak, unless another was missed in the seven days after it.
 object Habits {
 
     const val MAX = 6
@@ -49,11 +51,11 @@ object Habits {
     private fun parse(day: String): LocalDate? = runCatching { LocalDate.parse(day) }.getOrNull()
 
     fun streak(done: Set<LocalDate>, today: LocalDate, state: Today): Int {
-        if (state == Today.MISSED) return 0
         var count = if (state == Today.DONE) 1 else 0
+        var forgiven = today.takeIf { state == Today.MISSED }
         var day = today.minusDays(1)
-        while (day in done) {
-            count++
+        while (day in done || forgiven == null || ChronoUnit.DAYS.between(day, forgiven) >= FORGIVE_DAYS) {
+            if (day in done) count++ else forgiven = day
             day = day.minusDays(1)
         }
         return count
@@ -111,5 +113,6 @@ object Habits {
     }
 
     private const val MINUTE_MS = 60_000L
+    private const val FORGIVE_DAYS = 7L
     private const val AUTO_KEY = "auto"
 }

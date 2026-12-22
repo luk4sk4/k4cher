@@ -15,7 +15,7 @@ class HabitsTest {
 
     @Test
     fun `a streak counts the days in a row up to today`() {
-        val done = setOf(today, ago(1), ago(2), ago(4))
+        val done = setOf(today, ago(1), ago(2))
         assertEquals(3, Habits.streak(done, today, Today.DONE))
     }
 
@@ -26,14 +26,27 @@ class HabitsTest {
     }
 
     @Test
-    fun `a gap breaks the streak`() {
-        assertEquals(0, Habits.streak(setOf(ago(2), ago(3)), today, Today.PENDING))
-        assertEquals(1, Habits.streak(setOf(ago(2), ago(3)), today, Today.DONE))
+    fun `one missed day is forgiven and adds nothing`() {
+        assertEquals(2, Habits.streak(setOf(ago(2), ago(3)), today, Today.PENDING))
+        assertEquals(3, Habits.streak(setOf(ago(2), ago(3)), today, Today.DONE))
+        assertEquals(2, Habits.streak(setOf(ago(1), ago(2)), today, Today.MISSED))
     }
 
     @Test
-    fun `a day already lost has no streak`() {
-        assertEquals(0, Habits.streak(setOf(ago(1), ago(2)), today, Today.MISSED))
+    fun `a second miss within the week breaks the streak`() {
+        assertEquals(0, Habits.streak(setOf(ago(3), ago(4)), today, Today.PENDING))
+        // Missed 2 and 5 days ago.
+        assertEquals(3, Habits.streak(setOf(ago(1), ago(3), ago(4), ago(6)), today, Today.PENDING))
+        // Lost today and yesterday.
+        assertEquals(0, Habits.streak(setOf(ago(2)), today, Today.MISSED))
+    }
+
+    @Test
+    fun `a miss a week apart is forgiven again`() {
+        val done = (1L..20L).filter { it != 3L && it != 10L }.map(::ago).toSet()
+        assertEquals(18, Habits.streak(done, today, Today.PENDING))
+        val sooner = (1L..20L).filter { it != 3L && it != 9L }.map(::ago).toSet()
+        assertEquals(7, Habits.streak(sooner, today, Today.PENDING))
     }
 
     @Test
@@ -86,7 +99,8 @@ class HabitsTest {
         val settled = Habits.settle(book, mapOf(ago(1) to 0L, ago(2) to 60 * minute, ago(3) to 200 * minute), today)
         val auto = settled.habits.single()
         assertEquals(2, Habits.streak(Habits.doneDays(settled, auto), today, Habits.autoToday(10 * minute, 120)))
-        assertEquals(0, Habits.streak(Habits.doneDays(settled, auto), today, Habits.autoToday(130 * minute, 120)))
+        // Over the limit today: this week's forgiven day.
+        assertEquals(2, Habits.streak(Habits.doneDays(settled, auto), today, Habits.autoToday(130 * minute, 120)))
     }
 
     @Test

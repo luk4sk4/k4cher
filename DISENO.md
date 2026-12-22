@@ -53,7 +53,7 @@ Un fork de **Supernova** (estético, tipo Nova) con encima lo mejor de **Defang*
 
 **Cómo quedó (`campo/habits/`, `campo/notes/`):**
 - En *para hoy*, bajo las tareas: la sección **hábitos** (máximo 6) y la sección **notas**. *+ nota* también en INICIO.
-- La torre (`TowerView`) apila un bloque por día, siete por columna; el de hoy, hecho, brilla más. Un día aún sin hacer no rompe la racha hasta que acaba.
+- La torre (`TowerView`) apila un bloque por día, siete por columna; el de hoy, hecho, brilla más. Un día aún sin hacer no rompe la racha hasta que acaba. Un día fallado por semana se perdona: no suma, pero no la rompe.
 - **Día sin pasarte:** límite de minutos en apps censuradas (2 h por defecto; 1–4 h en la hoja). Hoy enseña "1 h 34 min de 2 h". Los días pasados se calculan del historial de uso al abrir la página y se guardan: un resultado ya guardado no cambia si luego cambias el límite o los niveles.
 - Todo en DataStore como JSON (`k4cher_habits`, `k4cher_notes`), con las fechas hechas de cada hábito. La lógica (rachas, `settle`, edición) es pura y tiene tests.
 - Las notas se buscan desde el cajón (sección *notas*) y se abren en su hoja para reescribirlas o borrarlas.
