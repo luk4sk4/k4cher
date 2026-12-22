@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Handler
 import android.os.Looper
 import android.view.accessibility.AccessibilityEvent
+import com.supernova.launcher.k4cher.CensorLevel
 import com.supernova.launcher.k4cher.FocusStore
 import com.supernova.launcher.k4cher.extras.Grayscale
 import com.supernova.launcher.k4cher.extras.K4cherAdmin
@@ -43,6 +44,16 @@ class GuardService(private val service: AccessibilityService) {
     private var foreground: String? = null
     private var foregroundClass: String? = null
 
+    // An app one of whose windows, but none of its screens, says it is in front.
+    private var unsure = ""
+    private val settle = Runnable {
+        runLogged("tell the app in front") {
+            val front = FrontApp.behind(service, unsure, foreground)
+            val home = front != unsure && (front == service.packageName || front in essentials.homes())
+            if (front == null || home) left() else take(front)
+        }
+    }
+
     // The app whose session time is showing: its end, in front, is the end card.
     private var timing: String? = null
     private var lastShown: String? = null
@@ -61,6 +72,7 @@ class GuardService(private val service: AccessibilityService) {
     }
 
     fun stop() {
+        handler.removeCallbacks(settle)
         handler.removeCallbacks(check)
         runLogged("stop the guard") {
             away.stop()
@@ -85,18 +97,31 @@ class GuardService(private val service: AccessibilityService) {
             Foreground.Kind.IGNORE -> Unit
             Foreground.Kind.NONE -> left()
             Foreground.Kind.APP -> {
-                if (pkg != foreground) {
-                    timing = null
-                    foreground?.let(away::watch)
-                    away.back(pkg)
+                handler.removeCallbacks(settle)
+                if (pkg == foreground || className != null && screens.isActivity(pkg, className)) {
+                    take(pkg)
+                } else {
+                    // Not one of its screens: back from recents, or only a
+                    // panel over another app. Asked once things settle.
+                    unsure = pkg
+                    handler.postDelayed(settle, SETTLE_MS)
                 }
-                foreground = pkg
-                foregroundClass = screen
-                gray.follow(pkg)
-                handler.removeCallbacks(check)
-                handler.postDelayed(check, SETTLE_MS)
             }
         }
+    }
+
+    // [pkg] is the app in front.
+    private fun take(pkg: String) {
+        if (pkg != foreground) {
+            timing = null
+            foreground?.let(away::watch)
+            away.back(pkg)
+        }
+        foreground = pkg
+        foregroundClass = screens.current(pkg, null)
+        gray.follow(pkg)
+        handler.removeCallbacks(check)
+        handler.postDelayed(check, SETTLE_MS)
     }
 
     // No app of the user's in front: nothing to time, grey or watch.
@@ -104,6 +129,7 @@ class GuardService(private val service: AccessibilityService) {
         foreground?.let(away::watch)
         foreground = null
         timing = null
+        handler.removeCallbacks(settle)
         handler.removeCallbacks(check)
         overlay.hide()
         gray.follow(null)
@@ -131,9 +157,17 @@ class GuardService(private val service: AccessibilityService) {
         } else {
             Verdict.Allow
         }
-        val inSession = GuardPolicy.inSession(store.current(), pkg, System.currentTimeMillis())
+        // A free app's time isn't counted, nor what was left of a session
+        // from before it was set free.
+        val sessionEnd = store.current().sessions[pkg]
+            ?.takeIf { it > System.currentTimeMillis() && levels.levelOf(pkg) != CensorLevel.FREE }
+        // Its level may have changed with it in front.
+        gray.follow(pkg)
         when {
-            verdict == Verdict.Allow && inSession -> showTime(pkg)
+            verdict == Verdict.Allow && sessionEnd != null -> {
+                timing = pkg
+                overlay.show(sessionEnd)
+            }
             verdict == Verdict.Allow -> overlay.hide()
             timing == pkg -> endSession(pkg)
             verdict is Verdict.Blocked -> cover(pkg, GateIntents.card(service, pkg, end = false))
@@ -150,11 +184,6 @@ class GuardService(private val service: AccessibilityService) {
             GuardPolicy.activeBlocks(store.current(), ZonedDateTime.now()).isNotEmpty(),
             foregroundClass
         )
-
-    private fun showTime(pkg: String) {
-        timing = pkg
-        overlay.show(store.current().sessions[pkg] ?: return)
-    }
 
     // The time chosen is up with the app in front: it is closed, always.
     private fun endSession(pkg: String) {

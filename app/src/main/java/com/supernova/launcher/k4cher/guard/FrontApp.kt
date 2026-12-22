@@ -51,18 +51,45 @@ object FrontApp {
     // the events are all there is.
     private fun pausedByUse(context: Context, packageName: String): Boolean {
         val now = System.currentTimeMillis()
+        val found = lately(context, now)?.filter { it.first == packageName } ?: return false
+        return paused(found.map { it.second }, now, GRACE_MS)
+    }
+
+    // Which app is in front when a window of [packageName] that is none of
+    // its screens says it is: a panel floating over another app (a phone
+    // maker's game or side bar) says so too, and must not pass its level on
+    // to the app under it. [known] is the app in front before; null is none
+    // of the user's. Without usage access the window is believed.
+    fun behind(context: Context, packageName: String, known: String?): String? {
+        val events = lately(context, System.currentTimeMillis()) ?: return packageName
+        return resumed(events, packageName) ?: if (own?.get() != null) null else known ?: packageName
+    }
+
+    // [packageName] if one of its screens is on, else the last app that put
+    // one on; null when none did lately. A permission dialog is over the app
+    // that asks, not in its place.
+    fun resumed(events: List<Pair<String, UsageTime.Event>>, packageName: String): String? {
+        val on = events.filter { it.first !in Foreground.TRANSIENT }
+            .filter { it.second.type == UsageTime.RESUMED || it.second.type == UsageTime.PAUSED }
+            .associateBy { it.first to it.second.activity }.values
+            .filter { it.second.type == UsageTime.RESUMED }
+        return if (on.any { it.first == packageName }) packageName else on.maxByOrNull { it.second.timeMillis }?.first
+    }
+
+    // Every app's screens of the last seconds, oldest first; null without
+    // usage access.
+    private fun lately(context: Context, now: Long): List<Pair<String, UsageTime.Event>>? {
         val events = context.getSystemService(UsageStatsManager::class.java)
             ?.takeIf { UsageReader.hasAccess(context) }
-            ?.queryEvents(now - LOOK_BACK_MS, now) ?: return false
+            ?.queryEvents(now - LOOK_BACK_MS, now) ?: return null
         val event = UsageEvents.Event()
-        val found = mutableListOf<UsageTime.Event>()
+        val found = mutableListOf<Pair<String, UsageTime.Event>>()
         while (events.hasNextEvent()) {
             events.getNextEvent(event)
-            if (event.packageName == packageName) {
-                found += UsageTime.Event(event.eventType, event.timeStamp, event.className.orEmpty())
-            }
+            found += event.packageName to
+                UsageTime.Event(event.eventType, event.timeStamp, event.className.orEmpty())
         }
-        return paused(found, now, GRACE_MS)
+        return found
     }
 
     // Paused last, and for longer than one of its screens takes to give way

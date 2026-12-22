@@ -20,7 +20,7 @@ class ScreenNames(private val context: Context) {
         return last[packageName]
     }
 
-    private fun isActivity(packageName: String, className: String): Boolean = known.getOrPut(className) {
+    fun isActivity(packageName: String, className: String): Boolean = known.getOrPut(className) {
         runCatching {
             context.packageManager.getActivityInfo(ComponentName(packageName, className), PackageManager.MATCH_ALL)
         }.isSuccess
