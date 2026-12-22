@@ -248,6 +248,7 @@
         <item quantity="other">use a paracaídas · %1$d left</item>
     </plurals>
     <string name="k4cher_guard_parachute_none">no paracaídas left today</string>
+    <string name="k4cher_guard_locked">During a focus or a schedule this can\'t be loosened. When it ends, it can.</string>
     <string name="k4cher_guard_parachute_title">Use a paracaídas?</string>
     <string name="k4cher_guard_parachute_focus">It ends the focus now. Paracaídas left today after this: %1$d.</string>
     <string name="k4cher_guard_parachute_schedule">It lifts this block until it comes back next time. Paracaídas left today after this: %1$d.</string>

@@ -15,6 +15,7 @@ import com.supernova.launcher.k4cher.campo.CampoGlyphs
 import com.supernova.launcher.k4cher.campo.FieldDrawable
 import com.supernova.launcher.k4cher.campo.reading.ReadingViews
 import com.supernova.launcher.k4cher.guard.ChoiceRow
+import com.supernova.launcher.k4cher.guard.GuardLock
 import com.supernova.launcher.k4cher.guard.GuardStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -44,9 +45,14 @@ class UsageAppActivity : FragmentActivity() {
 
     private fun levels() {
         val choices = listOf(CensorLevel.FREE, CensorLevel.HALF, CensorLevel.CENSORED)
-        val row = ChoiceRow(binding.usageAppLevels, choices, ::levelName) { level ->
-            focus.setLevel(listOf(packageNameShown), level)
-            binding.usageAppLevelWhy.text = levelWhy(level)
+        lateinit var row: ChoiceRow<CensorLevel>
+        row = ChoiceRow(binding.usageAppLevels, choices, ::levelName) { level ->
+            if (GuardLock.refusesLevel(this, listOf(packageNameShown), level)) {
+                row.mark(focus.levelOf(packageNameShown))
+            } else {
+                focus.setLevel(listOf(packageNameShown), level)
+                binding.usageAppLevelWhy.text = levelWhy(level)
+            }
         }
         val level = focus.levelOf(packageNameShown)
         row.mark(level)

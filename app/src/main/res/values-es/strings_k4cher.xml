@@ -241,6 +241,7 @@
         <item quantity="other">usar un paracaídas · quedan %1$d</item>
     </plurals>
     <string name="k4cher_guard_parachute_none">hoy no quedan paracaídas</string>
+    <string name="k4cher_guard_locked">Durante un foco o un horario esto no se puede aflojar. Al terminar, sí.</string>
     <string name="k4cher_guard_parachute_title">¿Usar un paracaídas?</string>
     <string name="k4cher_guard_parachute_focus">Termina el foco ahora. Paracaídas que te quedarán hoy: %1$d.</string>
     <string name="k4cher_guard_parachute_schedule">Levanta este bloqueo hasta que vuelva la próxima vez. Paracaídas que te quedarán hoy: %1$d.</string>

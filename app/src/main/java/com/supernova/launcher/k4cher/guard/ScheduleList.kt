@@ -43,7 +43,9 @@ class ScheduleList(private val activity: FragmentActivity, private val binding: 
             text = describe(schedule)
             textSize = LINE_SP
             alpha = if (schedule.on) 1f else OFF
-            setOnClickListener { sheet.open(schedule, isNew = false) }
+            setOnClickListener {
+                if (!GuardLock.refusesSchedule(activity, schedule.id)) sheet.open(schedule, isNew = false)
+            }
             setBackgroundResource(R.drawable.campo_row_press)
             minHeight = (MIN_TOUCH_DP * density).toInt()
             gravity = Gravity.CENTER_VERTICAL
@@ -80,6 +82,7 @@ class ScheduleList(private val activity: FragmentActivity, private val binding: 
     private fun time(minute: Int) = LocalTime.of(minute / Schedule.MINUTES_PER_HOUR, minute % Schedule.MINUTES_PER_HOUR)
 
     private fun save(schedule: Schedule) {
+        if (GuardLock.refusesSchedule(activity, schedule.id)) return
         store.update { state ->
             val others = state.schedules.filterNot { it.id == schedule.id }
             val index = state.schedules.indexOfFirst { it.id == schedule.id }
@@ -89,6 +92,7 @@ class ScheduleList(private val activity: FragmentActivity, private val binding: 
     }
 
     private fun delete(id: String) {
+        if (GuardLock.refusesSchedule(activity, id)) return
         store.update { state -> state.copy(schedules = state.schedules.filterNot { it.id == id }) }
     }
 

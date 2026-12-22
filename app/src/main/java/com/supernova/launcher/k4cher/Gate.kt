@@ -9,6 +9,7 @@ import com.supernova.launcher.data.LabelOrder
 import com.supernova.launcher.data.LaunchableApp
 import com.supernova.launcher.k4cher.guard.Essentials
 import com.supernova.launcher.k4cher.guard.GateIntents
+import com.supernova.launcher.k4cher.guard.GuardLock
 import com.supernova.launcher.k4cher.guard.GuardPolicy
 import com.supernova.launcher.k4cher.guard.GuardStore
 import com.supernova.launcher.k4cher.guard.Verdict
@@ -102,7 +103,7 @@ class Gate(
 
     fun pickLevel(packageName: String, label: String) {
         choose(activity.getString(R.string.k4cher_censor_title, label), store.levelOf(packageName)) {
-            store.setLevel(listOf(packageName), it)
+            setLevel(listOf(packageName), it)
         }
     }
 
@@ -113,8 +114,12 @@ class Gate(
         if (packages.isEmpty()) return
         val shared = packages.map(store::levelOf).distinct().singleOrNull()
         choose(activity.getString(R.string.k4cher_censor_group_title, groupName), shared) {
-            store.setLevel(packages, it)
+            setLevel(packages, it)
         }
+    }
+
+    private fun setLevel(packages: List<String>, level: CensorLevel) {
+        if (!GuardLock.refusesLevel(activity, packages, level)) store.setLevel(packages, level)
     }
 
     private fun choose(title: String, current: CensorLevel?, onPick: (CensorLevel) -> Unit) {

@@ -73,13 +73,25 @@ class FocusActivity : FragmentActivity() {
         }.mark(state.sessionMinutes)
         val rests = (GuardState.COOLDOWN_CHOICES + state.cooldownMinutes).distinct().sorted()
         val rest = { m: Int -> if (m == 0) getString(R.string.k4cher_focus_rest_none) else minutes(m) }
-        ChoiceRow(binding.focusRests, rests, rest) { m ->
-            store.update { it.copy(cooldownMinutes = m) }
-        }.mark(state.cooldownMinutes)
+        lateinit var restRow: ChoiceRow<Int>
+        restRow = ChoiceRow(binding.focusRests, rests, rest) { m ->
+            if (GuardLock.refusesSettings(this)) {
+                restRow.mark(store.current().cooldownMinutes)
+            } else {
+                store.update { it.copy(cooldownMinutes = m) }
+            }
+        }
+        restRow.mark(state.cooldownMinutes)
         val counts = (0..GuardState.MAX_PARACHUTES).toList()
-        ChoiceRow(binding.focusParachuteCounts, counts, { AppFormat.number(this, it) }) { n ->
-            store.update { it.copy(parachutesPerDay = n) }
-        }.mark(state.parachutesPerDay)
+        lateinit var countRow: ChoiceRow<Int>
+        countRow = ChoiceRow(binding.focusParachuteCounts, counts, { AppFormat.number(this, it) }) { n ->
+            if (GuardLock.refusesSettings(this)) {
+                countRow.mark(store.current().parachutesPerDay)
+            } else {
+                store.update { it.copy(parachutesPerDay = n) }
+            }
+        }
+        countRow.mark(state.parachutesPerDay)
     }
 
     companion object {
