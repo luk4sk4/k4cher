@@ -6,6 +6,7 @@ import android.service.notification.StatusBarNotification
 import com.supernova.launcher.k4cher.CensorLevel
 import com.supernova.launcher.k4cher.FocusStore
 import com.supernova.launcher.k4cher.extras.ExtrasStore
+import com.supernova.launcher.k4cher.guard.Essentials
 import com.supernova.launcher.runLogged
 import java.lang.ref.WeakReference
 import java.time.LocalDateTime
@@ -52,7 +53,8 @@ object NotificationBatcher {
             sbn.packageName,
             FocusStore.get(listener).levelOf(sbn.packageName),
             isOngoing(sbn),
-            sbn.notification.category
+            sbn.notification.category,
+            Essentials.get(listener).isEssential(sbn.packageName)
         )
         val now = LocalDateTime.now()
         if (Batching.holds(note, listener.packageName, now, extras.deliveries)) {

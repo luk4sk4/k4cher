@@ -33,7 +33,10 @@ object Batching {
         val packageName: String,
         val level: CensorLevel,
         val ongoing: Boolean,
-        val category: String?
+        val category: String?,
+        // The phone, the SMS app and the rest of Essentials: their codes
+        // and messages can't wait for a delivery.
+        val essential: Boolean = false
     )
 
     fun encode(times: List<LocalTime>): String =
@@ -52,6 +55,7 @@ object Batching {
     // own package.
     fun holds(note: Incoming, own: String, now: LocalDateTime, times: List<LocalTime>): Boolean =
         note.level == CensorLevel.CENSORED &&
+            !note.essential &&
             !note.ongoing &&
             note.category !in URGENT &&
             note.packageName != own &&

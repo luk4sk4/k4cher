@@ -36,6 +36,13 @@ class BatchingTest {
     }
 
     @Test
+    fun `an essential app's codes and messages never wait`() {
+        val sms = note(pkg = "com.google.android.apps.messaging", category = Notification.CATEGORY_MESSAGE)
+        assertTrue(Batching.holds(sms, own, at(9), times))
+        assertFalse(Batching.holds(sms.copy(essential = true), own, at(9), times))
+    }
+
+    @Test
     fun `calls, alarms, reminders, events, directions and rides never wait`() {
         listOf(
             Notification.CATEGORY_CALL, Notification.CATEGORY_ALARM, Notification.CATEGORY_REMINDER,
