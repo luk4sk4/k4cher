@@ -81,13 +81,7 @@ class GuardService(private val service: AccessibilityService) {
         }
         when (kind) {
             Foreground.Kind.IGNORE -> Unit
-            Foreground.Kind.NONE -> {
-                foreground = null
-                gray.follow(null)
-                timing = null
-                overlay.hide()
-                handler.removeCallbacks(check)
-            }
+            Foreground.Kind.NONE -> left()
             Foreground.Kind.APP -> {
                 if (pkg != foreground) timing = null
                 foreground = pkg
@@ -99,6 +93,15 @@ class GuardService(private val service: AccessibilityService) {
         }
     }
 
+    // No app of the user's in front: nothing to time, grey or watch.
+    private fun left() {
+        foreground = null
+        timing = null
+        handler.removeCallbacks(check)
+        overlay.hide()
+        gray.follow(null)
+    }
+
     // A check that failed keeps watching, a little later.
     private fun retry() {
         handler.removeCallbacks(check)
@@ -107,7 +110,9 @@ class GuardService(private val service: AccessibilityService) {
 
     private fun check() {
         handler.removeCallbacks(check)
-        val pkg = foreground ?: return
+        // Not only what the last event said: a late one from the app being
+        // left would keep it "in front" for good (FrontApp).
+        val pkg = foreground?.takeUnless { FrontApp.left(service, it) } ?: return left()
         store.settle()
         if (keepsAdminClosed()) {
             cover(pkg, GateIntents.card(service, pkg, end = false, protect = true))

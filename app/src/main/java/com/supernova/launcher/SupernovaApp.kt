@@ -24,6 +24,7 @@ class SupernovaApp : Application() {
         AppLanguage.install(this)
         // k4cher CAMPO: its lock screen comes up as the screen goes off.
         com.supernova.launcher.k4cher.campo.lock.LockScreen.install(this)
+        com.supernova.launcher.k4cher.guard.FrontApp.install(this)
     }
 
     // Android 12 and older: the app's strings in the language picked in
