@@ -153,7 +153,7 @@ class GuardService(private val service: AccessibilityService) {
 
     private fun showTime(pkg: String) {
         timing = pkg
-        overlay.show(pkg, store.current().sessions[pkg] ?: return)
+        overlay.show(store.current().sessions[pkg] ?: return)
     }
 
     // The time chosen is up with the app in front: it is closed, always.

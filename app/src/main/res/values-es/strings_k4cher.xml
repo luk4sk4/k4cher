@@ -226,7 +226,7 @@
     <string name="k4cher_guard_session_label">esta vez</string>
     <string name="k4cher_guard_rest_until">descansa hasta las %1$s</string>
     <string name="k4cher_guard_left_seconds">%1$d s</string>
-    <string name="k4cher_guard_closes_soon">%1$s se cierra en %2$d s</string>
+    <string name="k4cher_guard_closes_soon">se cierra en %1$d s</string>
     <string name="k4cher_guard_focus_kind">foco</string>
     <string name="k4cher_guard_focus_until">en foco hasta las %1$s</string>
     <string name="k4cher_guard_schedule_until">bloqueado hasta las %1$s</string>

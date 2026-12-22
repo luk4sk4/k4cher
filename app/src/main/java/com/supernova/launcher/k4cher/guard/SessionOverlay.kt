@@ -6,7 +6,6 @@ import android.graphics.drawable.GradientDrawable
 import android.view.Gravity
 import android.view.WindowManager
 import android.widget.TextView
-import android.widget.Toast
 import androidx.core.graphics.ColorUtils
 import com.supernova.launcher.R
 
@@ -14,29 +13,22 @@ import com.supernova.launcher.R
 // accessibility overlay (no "draw over other apps" permission needed). It
 // never takes a touch: taps go through to the app under it. Minutes while
 // there are some, then seconds in the last one; and half a minute before
-// the end, a word that the app is about to close.
+// the end, that the app is about to close.
 class SessionOverlay(private val service: AccessibilityService) {
 
     private val windows = service.getSystemService(WindowManager::class.java)
     private val density = service.resources.displayMetrics.density
     private var view: TextView? = null
 
-    // The session end last warned about, so it is said once.
-    private var warned = 0L
-
-    fun show(packageName: String, endMs: Long) {
+    fun show(endMs: Long) {
         val left = ((endMs - System.currentTimeMillis()) / SECOND_MS).coerceAtLeast(0)
-        if (left in 1..WARN_S && warned != endMs) {
-            warned = endMs
-            val label = GateIntents.label(service, packageName)
-            Toast.makeText(
-                service, service.getString(R.string.k4cher_guard_closes_soon, label, left.toInt()), Toast.LENGTH_LONG
-            ).show()
-        }
-        val text = if (left >= MINUTE_S) {
-            service.getString(R.string.k4cher_duration_m, ((left + MINUTE_S - 1) / MINUTE_S).toInt())
-        } else {
-            service.getString(R.string.k4cher_guard_left_seconds, left.toInt())
+        val text = when {
+            left >= MINUTE_S ->
+                service.getString(R.string.k4cher_duration_m, ((left + MINUTE_S - 1) / MINUTE_S).toInt())
+            left > WARN_S -> service.getString(R.string.k4cher_guard_left_seconds, left.toInt())
+            // Said here and not in a toast, which Android drops from the
+            // background when k4cher may not post notifications.
+            else -> service.getString(R.string.k4cher_guard_closes_soon, left.toInt())
         }
         (view ?: add())?.text = text
     }
