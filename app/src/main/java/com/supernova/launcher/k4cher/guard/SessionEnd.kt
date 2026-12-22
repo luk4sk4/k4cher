@@ -33,7 +33,7 @@ object SessionEnd {
 
     // Needs notification access, as the music strip does; without it the
     // app is left all the same.
-    private fun pause(context: Context, packageName: String) {
+    fun pause(context: Context, packageName: String) {
         if (!SupernovaNotificationListener.isEnabled(context)) return
         runLogged("pause an app at its session's end") {
             context.getSystemService(MediaSessionManager::class.java)

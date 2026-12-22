@@ -37,6 +37,7 @@ class GuardService(private val service: AccessibilityService) {
     private val check = Runnable { runLogged("guard check") { check() }.onFailure { retry() } }
     private val gray = Grayscale.get(service)
     private val screens = ScreenNames(service)
+    private val away = SessionAway(service)
 
     // The user's app in front, or null for a launcher or k4cher's own screens.
     private var foreground: String? = null
@@ -62,6 +63,7 @@ class GuardService(private val service: AccessibilityService) {
     fun stop() {
         handler.removeCallbacks(check)
         runLogged("stop the guard") {
+            away.stop()
             overlay.hide()
             gray.release()
         }
@@ -83,7 +85,11 @@ class GuardService(private val service: AccessibilityService) {
             Foreground.Kind.IGNORE -> Unit
             Foreground.Kind.NONE -> left()
             Foreground.Kind.APP -> {
-                if (pkg != foreground) timing = null
+                if (pkg != foreground) {
+                    timing = null
+                    foreground?.let(away::watch)
+                    away.back(pkg)
+                }
                 foreground = pkg
                 foregroundClass = screen
                 gray.follow(pkg)
@@ -95,6 +101,7 @@ class GuardService(private val service: AccessibilityService) {
 
     // No app of the user's in front: nothing to time, grey or watch.
     private fun left() {
+        foreground?.let(away::watch)
         foreground = null
         timing = null
         handler.removeCallbacks(check)
