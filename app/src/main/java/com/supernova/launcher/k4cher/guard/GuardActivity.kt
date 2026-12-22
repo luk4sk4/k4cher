@@ -26,7 +26,8 @@ import java.time.ZonedDateTime
 // (Defang's end card): how long today, "salir", and "alargar" once a day.
 // Over Settings' device admin screens while uninstall protection holds
 // (Protection): the same block card, saying the protection stays.
-// Leaving, by the word or by back, always goes home; the app stays under.
+// Leaving, by the word or by back, always goes home. A blocked app stays
+// under its card; one whose session ended is closed already (SessionEnd).
 class GuardActivity : ComponentActivity() {
 
     private lateinit var binding: ActivityK4cherGuardBinding
@@ -52,7 +53,10 @@ class GuardActivity : ComponentActivity() {
                 override fun handleOnBackPressed() = leave()
             }
         )
-        if (end) extension = GuardExtension(this, binding, appPackage, label) { finish() }
+        if (end) extension = GuardExtension(this, binding, appPackage, label) {
+            SessionEnd.reopen(this, appPackage)
+            finish()
+        }
         if (!protect) com.supernova.launcher.k4cher.campo.reading.GateReading(this, binding.root) { close() }
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {

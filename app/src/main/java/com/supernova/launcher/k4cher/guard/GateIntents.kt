@@ -85,9 +85,8 @@ object GateIntents {
         runCatching { context.startActivity(intent) }
     }
 
-    fun home(context: Context) {
-        context.startActivity(
-            Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        )
-    }
+    fun homeIntent(): Intent =
+        Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+
+    fun home(context: Context) = context.startActivity(homeIntent())
 }

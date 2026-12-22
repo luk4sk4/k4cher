@@ -16,8 +16,8 @@ import java.time.ZonedDateTime
 // event names the app in front (Defang's way: no window content read, only
 // the event's package); after a short settle it asks GuardPolicy what
 // stands in front of that app, wherever it came from (a notification,
-// recents, a link), and puts up the gate, a focus card or the end of a
-// session over it. While an app's session runs, a small overlay shows the
+// recents, a link), and puts up the gate or a focus card over it, or
+// closes it at the end of its session (SessionEnd). While an app's session runs, a small overlay shows the
 // time left; a tick keeps watching so a session that ends, or a schedule
 // that starts, with the app in front is caught there. The same signal
 // turns the extras' grey on and off (Grayscale), and during a focus or a
@@ -123,7 +123,7 @@ class GuardService(private val service: AccessibilityService) {
         when {
             verdict == Verdict.Allow && inSession -> showTime(pkg)
             verdict == Verdict.Allow -> overlay.hide()
-            timing == pkg -> cover(pkg, GateIntents.card(service, pkg, end = true))
+            timing == pkg -> endSession(pkg)
             verdict is Verdict.Blocked -> cover(pkg, GateIntents.card(service, pkg, end = false))
             else -> cover(pkg, GateIntents.gateOver(service, pkg, (verdict as? Verdict.Cooldown)?.untilMs))
         }
@@ -142,6 +142,15 @@ class GuardService(private val service: AccessibilityService) {
     private fun showTime(pkg: String) {
         timing = pkg
         overlay.show(store.current().sessions[pkg] ?: return)
+    }
+
+    // The time chosen is up with the app in front: it is closed, always.
+    private fun endSession(pkg: String) {
+        timing = null
+        overlay.hide()
+        lastShown = pkg
+        lastShownMs = System.currentTimeMillis()
+        SessionEnd.close(service, pkg)
     }
 
     private fun cover(pkg: String, intent: Intent) {
