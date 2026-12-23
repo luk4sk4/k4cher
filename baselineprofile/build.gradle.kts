@@ -22,8 +22,6 @@ android {
         minSdk = 28
         targetSdk = 36
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        // Both flavors use the same launcher startup path.
-        missingDimensionStrategy("connectivity", "offline")
     }
 
     compileOptions {

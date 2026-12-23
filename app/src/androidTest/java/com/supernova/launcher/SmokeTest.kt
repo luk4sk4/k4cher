@@ -30,7 +30,7 @@ import org.junit.runner.RunWith
 // every setting and the widget bindings go with it. Install both APKs and
 // run them in place instead:
 //
-//   ./gradlew :app:installOfflineDebug :app:installOfflineDebugAndroidTest
+//   ./gradlew :app:installDebug :app:installDebugAndroidTest
 //   adb shell am instrument -w \
 //       com.supernova.launcher.debug.test/com.supernova.launcher.LauncherTestRunner
 @RunWith(AndroidJUnit4::class)

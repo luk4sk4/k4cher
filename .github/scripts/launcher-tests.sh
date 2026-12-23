@@ -17,7 +17,7 @@ set -u
 export PATH="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}/platform-tools:$PATH"
 
 tests() {
-  ./gradlew :app:connectedOfflineDebugAndroidTest \
+  ./gradlew :app:connectedDebugAndroidTest \
     -Pandroid.testInstrumentationRunnerArguments.supernovaDisposable=true
 }
 

@@ -35,12 +35,6 @@ android {
         testInstrumentationRunner = "com.supernova.launcher.LauncherTestRunner"
     }
 
-    flavorDimensions += "connectivity"
-    productFlavors {
-        create("offline") { dimension = "connectivity" }
-        create("online") { dimension = "connectivity" }
-    }
-
     signingConfigs {
         if (!keystoreProperties.isEmpty) {
             create("release") {
@@ -112,7 +106,7 @@ android {
 
     lint {
         // Everything lint found on 2026-09-24 is parked in the baseline; anything
-        // new fails the build. Regenerate by deleting the file and running lintOfflineDebug.
+        // new fails the build. Regenerate by deleting the file and running lintDebug.
         baseline = file("lint-baseline.xml")
         warningsAsErrors = true
         abortOnError = true
@@ -140,7 +134,7 @@ android {
 
 }
 
-// Keep one generated startup and baseline profile for both flavors.
+// The generated startup and baseline profile lives in src/main.
 baselineProfile {
     mergeIntoMain = true
 }
