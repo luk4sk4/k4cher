@@ -1,0 +1,4 @@
+# LF everywhere, as upstream: a CRLF file reads as changed on every line
+# and conflicts whole at each merge from upstream.
+* text=auto eol=lf
+*.bat -text
