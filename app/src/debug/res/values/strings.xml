@@ -6,5 +6,5 @@
 <resources>
     <string name="app_label">k4cher Debug</string>
     <string name="settings_launcher_label">Debug Settings</string>
-    <string name="action_shortcut_label">Super Launcher Debug action</string>
+    <string name="action_shortcut_label">k4cher Debug action</string>
 </resources>

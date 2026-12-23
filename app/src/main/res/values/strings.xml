@@ -70,7 +70,7 @@
     <string name="widget_finish_setup">%1$s\nTap to finish setup</string>
     <string name="export_backup">Export backup</string>
     <string name="import_backup">Import backup</string>
-    <string name="import_backup_subtitle">A Super Launcher backup, or a backup file from another launcher</string>
+    <string name="import_backup_subtitle">A k4cher backup, or a backup file from another launcher</string>
     <string name="backup_exported">Backup exported</string>
     <!-- These four follow each other in one message, so each is a sentence of its own. -->
     <plurals name="backup_imported_count">
@@ -91,8 +91,8 @@
         <item quantity="other">%1$d widgets may need setting up again.</item>
     </plurals>
     <plurals name="backup_left_out">
-        <item quantity="one">Left out %1$d item Super Launcher has no place for.</item>
-        <item quantity="other">Left out %1$d items Super Launcher has no place for.</item>
+        <item quantity="one">Left out %1$d item k4cher has no place for.</item>
+        <item quantity="other">Left out %1$d items k4cher has no place for.</item>
     </plurals>
     <string name="backup_export_failed">Export failed: %1$s</string>
     <string name="backup_import_failed">Import failed: %1$s</string>
@@ -123,16 +123,16 @@
     <string name="badges_need_access_summary">Tap to grant it, so badges can show</string>
     <string name="popup_needs_access_summary">Tap to grant it, so the menu can list notifications</string>
     <string name="notification_access_title">Allow notification access</string>
-    <string name="notification_access_badges">Badges are counted from your notifications, so Super Launcher needs notification access. They are read on this phone only.</string>
-    <string name="notification_access_popup">The long-press menu lists an app\'s notifications, so Super Launcher needs notification access. They are read on this phone only.</string>
-    <string name="notification_access_media">The media card shows what is playing from your notifications, so Super Launcher needs notification access. They are read on this phone only.</string>
+    <string name="notification_access_badges">Badges are counted from your notifications, so k4cher needs notification access. They are read on this phone only.</string>
+    <string name="notification_access_popup">The long-press menu lists an app\'s notifications, so k4cher needs notification access. They are read on this phone only.</string>
+    <string name="notification_access_media">The media card shows what is playing from your notifications, so k4cher needs notification access. They are read on this phone only.</string>
     <string name="permission_in_app_info">Android won\'t ask again. Allow it here, under Permissions</string>
-    <string name="notification_access_restricted">If the notification access switch is greyed out, Android is blocking it because Super Launcher was not installed from the Play Store. Open App info, tap the \u22ee menu at the top right, choose Allow restricted settings, then open the notification access screen again.</string>
+    <string name="notification_access_restricted">If the notification access switch is greyed out, Android is blocking it because k4cher was not installed from the Play Store. Open App info, tap the \u22ee menu at the top right, choose Allow restricted settings, then open the notification access screen again.</string>
     <string name="open_settings">Open settings</string>
     <string name="not_now">Not now</string>
     <string name="continue_label">Continue</string>
     <string name="accessibility_needed_title">Use the Accessibility API?</string>
-    <string name="accessibility_needed_message">Super Launcher uses Android\'s Accessibility API only to lock the screen, open Recent apps and open Quick settings when you use a gesture set to one of them.\n\nIt does not read what is on the screen or what you type, and it collects no data.\n\nIf you agree, turn on Super Launcher on the next screen. You can turn it off there at any time.</string>
+    <string name="accessibility_needed_message">k4cher uses Android\'s Accessibility API only to lock the screen, open Recent apps and open Quick settings when you use a gesture set to one of them.\n\nIt does not read what is on the screen or what you type, and it collects no data.\n\nIf you agree, turn on k4cher on the next screen. You can turn it off there at any time.</string>
     <string name="accessibility_agree">Agree</string>
     <string name="accessibility_decline">Decline</string>
     <string name="gestures_need_accessibility">Needs the accessibility service</string>
@@ -359,8 +359,8 @@
     <string name="badge_test_summary">Post a notification to badge the Settings icon</string>
     <string name="badge_test_channel">Test notifications</string>
     <string name="badge_test_title">Test notification</string>
-    <string name="badge_test_text">Super Settings has a badge now. Tap to clear it.</string>
-    <string name="badge_test_blocked">Super Launcher isn\'t allowed to post notifications</string>
+    <string name="badge_test_text">k4cher Settings has a badge now. Tap to clear it.</string>
+    <string name="badge_test_blocked">k4cher isn\'t allowed to post notifications</string>
     <string name="shortcut_unusable">That shortcut couldn\'t be used</string>
     <string name="pos_top_right">Top right</string>
     <string name="pos_top_left">Top left</string>
@@ -638,7 +638,7 @@
     <string name="about_whats_new_none">No release notes in this build.</string>
     <string name="about_report_issue">Report an issue</string>
     <string name="about_report_issue_summary">Opens a new issue on GitHub</string>
-    <string name="about_device_details">Super Launcher %1$s, Android %2$s (API %3$d), %4$s</string>
+    <string name="about_device_details">k4cher %1$s, Android %2$s (API %3$d), %4$s</string>
     <string name="about_no_browser">No app here opens links</string>
     <string name="about_source">Source code</string>
     <string name="about_source_url" translatable="false">https://github.com/tanujnotes/Supernova</string>
@@ -661,9 +661,9 @@
     <string name="crash_log_share_button">Share</string>
     <!-- Button: deletes the crash log. Keep it short. -->
     <string name="crash_log_clear">Clear</string>
-    <string name="crash_log_subject">Super Launcher crash log</string>
+    <string name="crash_log_subject">k4cher crash log</string>
     <string name="crash_log_share_failed">Couldn\'t share the crash log: %1$s</string>
-    <string name="about_license_text">Super Launcher is free software, released under the GNU Affero General Public License v3.0. You may redistribute and modify it under the terms of that license; it comes with no warranty. The full text ships in the LICENSE file of the source repository.</string>
+    <string name="about_license_text">k4cher is free software, released under the GNU Affero General Public License v3.0. You may redistribute and modify it under the terms of that license; it comes with no warranty. The full text ships in the LICENSE file of the source repository.</string>
     <string name="section_home_subtitle">Grid, icons, labels and pages</string>
     <string name="section_dock_subtitle">Icons, background and pages</string>
     <string name="section_drawer_subtitle">Layout, style and groups</string>
@@ -831,7 +831,7 @@
     <!-- Group labels on the grouped settings pages (the root list and Styles). -->
     <string name="settings_group_screens">Screens</string>
     <string name="settings_group_customize">Customize</string>
-    <string name="settings_group_app" translatable="false">Super Launcher</string>
+    <string name="settings_group_app" translatable="false">k4cher</string>
     <string name="style_group_theme">Theme</string>
     <string name="style_group_surfaces">Surfaces</string>
     <string name="style_tab">Styles</string>
@@ -869,7 +869,7 @@
     <string name="export_png">Export PNG</string>
     <string name="export_png_saved">PNG saved</string>
     <string name="export_png_failed">Couldn\'t save the PNG: %1$s</string>
-    <string name="export_png_lost">Couldn\'t save the PNG: Super Launcher restarted while the file picker was open</string>
+    <string name="export_png_lost">Couldn\'t save the PNG: k4cher restarted while the file picker was open</string>
     <string name="labs_export_icons">Export icons</string>
     <string name="labs_export_icons_summary">Save all app icons and an appfilter.xml to a zip</string>
     <string name="labs_export_icons_failed">Couldn\'t export icons: %1$s</string>
@@ -1030,7 +1030,7 @@
     <string name="lock_method">Screen lock method</string>
     <string name="lock_method_accessibility">Accessibility service</string>
     <string name="lock_method_device_admin">Device admin</string>
-    <string name="lock_admin_explanation">Allows Super Launcher to lock the screen. It never wipes data or manages passwords.</string>
+    <string name="lock_admin_explanation">Allows k4cher to lock the screen. It never wipes data or manages passwords.</string>
     <string name="lock_admin_note">Device admin locks instantly, but biometric unlock is disabled right after; turn admin off before uninstalling.</string>
     <string name="lock_method_root">Root</string>
     <string name="root_asking">Asking for root access…</string>
@@ -1181,7 +1181,7 @@
     <string name="onboarding_import_lead">Coming from another launcher?</string>
     <!-- Keep the u tags: they underline it as a link. -->
     <string name="onboarding_import_action"><u>Import your settings</u></string>
-    <string name="onboarding_privacy_line">Super Launcher collects no data.</string>
+    <string name="onboarding_privacy_line">k4cher collects no data.</string>
     <string name="onboarding_privacy_link"><u>Privacy policy</u></string>
     <string name="onboarding_previous">Previous</string>
     <string name="onboarding_skip">Skip</string>
@@ -1238,14 +1238,14 @@
     <string name="reset_failed">Reset failed: %1$s</string>
     <string name="quick_start">Quick start</string>
     <string name="quick_start_subtitle">Run the first-run setup again</string>
-    <string name="restart_launcher">Restart Super Launcher</string>
-    <!-- The root list sits under the Super Launcher header (#360); Backup keeps the long form. -->
+    <string name="restart_launcher">Restart k4cher</string>
+    <!-- The root list sits under the k4cher header (#360); Backup keeps the long form. -->
     <string name="restart_link">Restart</string>
     <string name="restart_launcher_subtitle">Close and reopen the launcher</string>
-    <!-- Settings > Language (#462): Super Launcher's own language, or the phone's. -->
+    <!-- Settings > Language (#462): k4cher's own language, or the phone's. -->
     <string name="app_language">Language</string>
     <string name="app_language_system">System default</string>
-    <string name="restart_launcher_q">Restart Super Launcher?</string>
+    <string name="restart_launcher_q">Restart k4cher?</string>
     <string name="restart_launcher_message">Settings and the home screen close and open again. Nothing is lost.</string>
     <string name="restart">Restart</string>
     <!-- Popup row jumping straight to one app's widgets. -->
