@@ -22,7 +22,9 @@
             android:layout_width="120dp"
             android:layout_height="120dp"
             android:importantForAccessibility="no"
-            android:src="@drawable/ic_onboarding_logo" />
+            android:scaleX="1.8"
+            android:scaleY="1.8"
+            android:src="@drawable/ic_k4cher_fields" />
 
         <TextView
             android:layout_width="wrap_content"

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- k4cher's 4 for themed icons: the ember field solid, the foot fainter.
+     ic_k4cher_fields.webp is the same shape with CAMPO's soft edges, which a
+     vector can't draw. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M32,28h11v23h14v-23h11v23h9v11h-45z" />
+    <path
+        android:fillColor="#99FFFFFF"
+        android:pathData="M57,66h11v14h-11z" />
+</vector>
