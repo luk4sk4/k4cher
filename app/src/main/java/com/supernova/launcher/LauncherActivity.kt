@@ -45,6 +45,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.supernova.launcher.k4cher.campo.CampoShortcuts
 import com.supernova.launcher.ui.ShortcutItem
 import com.supernova.launcher.ui.dp
 import com.supernova.launcher.ui.showTracked
@@ -613,7 +614,8 @@ class LauncherActivity :
     }
 
     private val campoHost = object : com.supernova.launcher.k4cher.campo.CampoHome.Host {
-        override fun launch(app: LaunchableApp, anchor: View) = launchApp(app, anchor)
+        override fun launch(app: LaunchableApp, anchor: View) = launchFromCampo(app, anchor)
+        override fun shortcutMenu(anchor: View, app: LaunchableApp) = campoShortcutMenu(anchor, app)
         override fun censorRow(app: LaunchableApp) = gate.rowLabel(app.packageName)
         override fun pickLevel(app: LaunchableApp) = gate.pickLevel(app.packageName, app.label)
         override fun openAppInfo(app: LaunchableApp) =
@@ -623,10 +625,25 @@ class LauncherActivity :
         override fun widgetView(appWidgetId: Int): View? = widgets.cardWidgetView(appWidgetId)
         override fun releaseWidget(appWidgetId: Int) = widgets.releaseWidgetId(appWidgetId)
     }
+    // k4cher CAMPO: shortcuts from other apps, listed beside the apps.
+    private fun campoShortcuts(): List<LaunchableApp> = CampoShortcuts.apps(viewModel.state.value.model.items)
+
+    private fun launchFromCampo(app: LaunchableApp, anchor: View) {
+        if (!CampoShortcuts.isShortcut(app)) return launchApp(app, anchor)
+        CampoShortcuts.itemOf(app, viewModel.state.value.model.items)?.let { launchItem(it, anchor) }
+    }
+
+    private fun campoShortcutMenu(anchor: View, app: LaunchableApp) {
+        campo?.shortcutMenu(anchor, app) { removed ->
+            CampoShortcuts.copiesOf(removed, viewModel.state.value.model.items).forEach { viewModel.removeItem(it.id) }
+        }
+    }
+
     // k4cher CAMPO's drawer: the launcher's apps, groups and menus.
     private val campoDrawerHost = object : com.supernova.launcher.k4cher.campo.drawer.CampoDrawer.Host {
-        override fun launch(app: LaunchableApp, anchor: View) = launchApp(app, anchor)
+        override fun launch(app: LaunchableApp, anchor: View) = launchFromCampo(app, anchor)
         override fun appMenu(anchor: View, app: LaunchableApp) {
+            if (CampoShortcuts.isShortcut(app)) return campoShortcutMenu(anchor, app)
             drag.activeItemPopup = showDrawerItemMenu(anchor, app)
         }
         // On CAMPO's plate, as the apps checklist that follows it.
@@ -639,8 +656,8 @@ class LauncherActivity :
         override fun chooseApps(group: DrawerGroup) = showDrawerGroupChecklist(
             group, context = com.supernova.launcher.k4cher.campo.CampoDialogs.sheetContext(this@LauncherActivity)
         )
-        override fun visibleApps(): List<LaunchableApp> = viewModel.visibleApps()
-        override fun searchableApps(): List<LaunchableApp> = viewModel.searchableApps()
+        override fun visibleApps(): List<LaunchableApp> = viewModel.visibleApps() + campoShortcuts()
+        override fun searchableApps(): List<LaunchableApp> = viewModel.searchableApps() + campoShortcuts()
         override fun groups(): List<DrawerGroup> = viewModel.drawerGroups()
         override fun appsIn(group: DrawerGroup): List<LaunchableApp> = viewModel.appsInGroup(group)
         override fun launchCounts(): Map<String, Int> = viewModel.launchCounts()

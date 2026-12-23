@@ -410,4 +410,7 @@
     <string name="k4cher_protect_disable_warning">k4cher dejará de impedir que lo desinstalen durante un foco o un horario.</string>
     <string name="k4cher_protect_card_head">Ahora no se puede desactivar</string>
     <string name="k4cher_protect_card">La protección contra desinstalar sigue hasta que termine.</string>
+    <string name="k4cher_shortcut_delete">Eliminar</string>
+    <string name="k4cher_shortcut_added">Añadido al inicio</string>
+    <string name="k4cher_shortcut_in_drawer">El inicio está lleno: lo tienes en el cajón</string>
 </resources>

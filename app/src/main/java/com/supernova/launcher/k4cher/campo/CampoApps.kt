@@ -93,6 +93,7 @@ internal class CampoApps(
     }
 
     private fun showMenu(anchor: View, app: LaunchableApp) {
+        if (CampoShortcuts.isShortcut(app)) return host.shortcutMenu(anchor, app)
         CampoDialogs.popupMenu(activity, anchor).apply {
             menu.add(R.string.k4cher_campo_unpin).setOnMenuItemClickListener { unpin(app); true }
             menu.add(host.censorRow(app)).setOnMenuItemClickListener { host.pickLevel(app); true }

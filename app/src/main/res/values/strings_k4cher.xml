@@ -415,4 +415,7 @@
     <string name="k4cher_protect_disable_warning">k4cher will no longer stop itself from being uninstalled during a focus or a schedule.</string>
     <string name="k4cher_protect_card_head">It can\'t be switched off now</string>
     <string name="k4cher_protect_card">Uninstall protection stays on until it ends.</string>
+    <string name="k4cher_shortcut_delete">Delete</string>
+    <string name="k4cher_shortcut_added">Added to the home</string>
+    <string name="k4cher_shortcut_in_drawer">The home is full: it is in the drawer</string>
 </resources>

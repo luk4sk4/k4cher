@@ -55,6 +55,7 @@ class CampoHome private constructor(
         fun censorRow(app: LaunchableApp): String
         fun pickLevel(app: LaunchableApp)
         fun openAppInfo(app: LaunchableApp)
+        fun shortcutMenu(anchor: View, app: LaunchableApp)
 
         // The widgets page's: the launcher hosts the widgets.
         fun addWidget()
@@ -164,7 +165,8 @@ class CampoHome private constructor(
     private fun renderApps(ui: LauncherUiState, pins: CampoStore.Snapshot?) {
         if (!ui.loaded || pins == null) return
         val keys = pins.pins ?: CampoPins.defaults(ui.model.items).also(store::setPins)
-        val byKey = ui.apps.filterNot { it.privateSpace }.associateBy(Gate::keyOf)
+        val byKey = (ui.apps.filterNot { it.privateSpace } + CampoShortcuts.apps(ui.model.items))
+            .associateBy(Gate::keyOf)
         apps.render(keys.mapNotNull(byKey::get), focus::levelOf)
     }
 
@@ -176,6 +178,20 @@ class CampoHome private constructor(
     // The drawer menu's row: pin or unpin, whichever it is not.
     fun pinRowLabel(app: LaunchableApp): String =
         activity.getString(if (isPinned(app)) R.string.k4cher_campo_unpin else R.string.k4cher_campo_pin)
+
+    // A shortcut's menu, in INICIO and in the drawer: what an app's has
+    // (its level, its info) belongs to the browser that made it, not to it.
+    fun shortcutMenu(anchor: View, app: LaunchableApp, remove: (LaunchableApp) -> Unit) {
+        CampoDialogs.popupMenu(activity, anchor).apply {
+            menu.add(pinRowLabel(app)).setOnMenuItemClickListener { togglePin(app); true }
+            menu.add(R.string.k4cher_shortcut_delete).setOnMenuItemClickListener {
+                if (isPinned(app)) togglePin(app)
+                remove(app)
+                true
+            }
+            show()
+        }
+    }
 
     fun togglePin(app: LaunchableApp) {
         val key = Gate.keyOf(app)

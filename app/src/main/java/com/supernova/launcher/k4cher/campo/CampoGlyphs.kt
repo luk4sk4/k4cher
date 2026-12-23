@@ -14,9 +14,12 @@ import android.graphics.drawable.Drawable
 import android.os.UserManager
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.drawable.toDrawable
+import com.supernova.launcher.appGraph
+import com.supernova.launcher.data.GalleryIconCodec
 import com.supernova.launcher.data.LaunchableApp
 import com.supernova.launcher.data.ThemedGlyph
 import com.supernova.launcher.data.ThemedIconPainter
+import kotlinx.coroutines.flow.first
 
 // k4cher CAMPO: an app's icon as a white glyph on nothing, the way Supernova
 // draws themed icons (its shipped monochrome layer, else one read off its
@@ -24,8 +27,8 @@ import com.supernova.launcher.data.ThemedIconPainter
 // reads pixels.
 object CampoGlyphs {
 
-    fun load(context: Context, app: LaunchableApp): Drawable? = runCatching {
-        val icon = appIcon(context, app) ?: return null
+    suspend fun load(context: Context, app: LaunchableApp): Drawable? = runCatching {
+        val icon = shortcutIcon(context, app) ?: appIcon(context, app) ?: return null
         val painter = ThemedIconPainter(context.resources, Color.TRANSPARENT, Color.WHITE)
         val themed = painter.themedLayer(icon) { pixels, width, height ->
             ThemedGlyph.forApp(pixels, width, height, body = false)?.let { CampoInk.clean(it, width, height) }
@@ -71,6 +74,15 @@ object CampoGlyphs {
     private const val GLYPH_SHARE = 0.46f
     private const val ALPHA_SHIFT = 24
     private const val VISIBLE = 40
+
+    // A shortcut's own picture (the web page's), kept when it was added;
+    // without one it takes its app's.
+    private suspend fun shortcutIcon(context: Context, app: LaunchableApp): Drawable? {
+        if (!CampoShortcuts.isShortcut(app)) return null
+        val items = context.appGraph.repository.modelFlow.first().items
+        return CampoShortcuts.itemOf(app, items)?.iconBase64
+            ?.let(GalleryIconCodec::decode)?.toDrawable(context.resources)
+    }
 
     private fun appIcon(context: Context, app: LaunchableApp): Drawable? {
         val user = context.getSystemService(UserManager::class.java).getUserForSerialNumber(app.userSerial)

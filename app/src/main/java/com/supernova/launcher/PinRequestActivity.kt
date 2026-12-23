@@ -14,6 +14,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.supernova.launcher.widget.SupernovaWidgetHost
 import com.supernova.launcher.data.WorkspaceGeometry
+import com.supernova.launcher.k4cher.campo.CampoPinRequest
 import com.supernova.launcher.widget.WidgetSizing
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -129,7 +130,10 @@ class PinRequestActivity : AppCompatActivity() {
                             // icon, and folded the new icon into a folder.
                             mergeFolders = false
                         )
-                        say(getString(R.string.added_to_page, placement.page + 1))
+                        say(
+                            CampoPinRequest.pin(this@PinRequestActivity, shortcut)
+                                ?: getString(R.string.added_to_page, placement.page + 1)
+                        )
                         finish()
                     }
                 } else {
