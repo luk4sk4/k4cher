@@ -16,10 +16,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 // k4cher: ajustes · foco. Turning the system-wide guard on (GuardSetup), a
-// focus (FocusStarter), how long the gate's sessions last and the rest
-// after them, the paracaídas a day, and the schedules (ScheduleList).
-// Reached from INICIO's focus line, the widgets page and the app's
-// shortcut.
+// focus (FocusStarter), how long the gate's sessions last, the paracaídas a
+// day, and the schedules (ScheduleList). Reached from INICIO's focus line,
+// the widgets page and the app's shortcut.
 class FocusActivity : FragmentActivity() {
 
     private lateinit var binding: ActivityK4cherFocusBinding
@@ -71,17 +70,6 @@ class FocusActivity : FragmentActivity() {
         ChoiceRow(binding.focusSessionLengths, sessions, minutes) { m ->
             store.update { it.copy(sessionMinutes = m) }
         }.mark(state.sessionMinutes)
-        val rests = (GuardState.COOLDOWN_CHOICES + state.cooldownMinutes).distinct().sorted()
-        val rest = { m: Int -> if (m == 0) getString(R.string.k4cher_focus_rest_none) else minutes(m) }
-        lateinit var restRow: ChoiceRow<Int>
-        restRow = ChoiceRow(binding.focusRests, rests, rest) { m ->
-            if (GuardLock.refusesSettings(this)) {
-                restRow.mark(store.current().cooldownMinutes)
-            } else {
-                store.update { it.copy(cooldownMinutes = m) }
-            }
-        }
-        restRow.mark(state.cooldownMinutes)
         val counts = (0..GuardState.MAX_PARACHUTES).toList()
         lateinit var countRow: ChoiceRow<Int>
         countRow = ChoiceRow(binding.focusParachuteCounts, counts, { AppFormat.number(this, it) }) { n ->

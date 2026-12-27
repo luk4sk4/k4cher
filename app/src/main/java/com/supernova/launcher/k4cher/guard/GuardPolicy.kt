@@ -12,8 +12,7 @@ object GuardPolicy {
 
     // In order: essentials are never touched; a running focus or schedule
     // keeps out what it doesn't carry; free apps and apps inside a session
-    // open; an app resting after its session waits it out; the rest meet
-    // the gate.
+    // open; the rest meet the gate.
     fun decide(
         packageName: String,
         level: CensorLevel,
@@ -23,12 +22,10 @@ object GuardPolicy {
     ): Verdict {
         val nowMs = now.toInstant().toEpochMilli()
         val block = if (essential) null else blockFor(packageName, level, state, now)
-        val cooldown = state.cooldowns[packageName]?.takeIf { it > nowMs }
         return when {
             essential -> Verdict.Allow
             block != null -> Verdict.Blocked(block)
             level == CensorLevel.FREE || inSession(state, packageName, nowMs) -> Verdict.Allow
-            cooldown != null -> Verdict.Cooldown(cooldown)
             else -> Verdict.Gate
         }
     }
@@ -54,19 +51,13 @@ object GuardPolicy {
         return listOfNotNull(focus) + schedules
     }
 
-    // Spent sessions turn into rests counted from their end; spent rests,
-    // focus and paracaídas lifts are dropped. Safe to run at any time.
-    fun settle(state: GuardState, nowMs: Long): GuardState {
-        val (live, spent) = state.sessions.entries.partition { it.value > nowMs }
-        val rest = state.cooldownMinutes * MINUTE_MS
-        val rests = state.cooldowns + spent.associate { it.key to it.value + rest }
-        return state.copy(
-            sessions = live.associate { it.key to it.value },
-            cooldowns = rests.filterValues { it > nowMs },
-            focus = state.focus?.takeIf { it.untilMs > nowMs },
-            skipped = state.skipped.filterValues { it > nowMs }
-        )
-    }
+    // Spent sessions, focus and paracaídas lifts are dropped. Safe to run at
+    // any time.
+    fun settle(state: GuardState, nowMs: Long): GuardState = state.copy(
+        sessions = state.sessions.filterValues { it > nowMs },
+        focus = state.focus?.takeIf { it.untilMs > nowMs },
+        skipped = state.skipped.filterValues { it > nowMs }
+    )
 
     // [reason]: what the app was opened for; blank (a half-censored app is
     // not asked) keeps none.
@@ -78,19 +69,13 @@ object GuardPolicy {
         reason: String = ""
     ): GuardState = state.copy(
         sessions = state.sessions + (packageName to nowMs + minutes.coerceAtLeast(1) * MINUTE_MS),
-        cooldowns = state.cooldowns - packageName,
         reasons = if (reason.isBlank()) state.reasons - packageName else state.reasons + (packageName to reason.trim())
     )
 
-    // Leaving the end card: the session is over now, and the rest starts.
-    fun endSession(state: GuardState, packageName: String, nowMs: Long): GuardState {
-        val ended = state.sessions[packageName]?.coerceAtMost(nowMs) ?: nowMs
-        val over = state.copy(
-            sessions = state.sessions + (packageName to ended),
-            reasons = state.reasons - packageName
-        )
-        return settle(over, nowMs)
-    }
+    // Leaving the end card: the session is over now, and the app can be
+    // opened again through its gate.
+    fun endSession(state: GuardState, packageName: String): GuardState =
+        state.copy(sessions = state.sessions - packageName, reasons = state.reasons - packageName)
 
     fun canExtend(state: GuardState, packageName: String, day: String): Boolean =
         !(state.extendedDay == day && packageName in state.extended)

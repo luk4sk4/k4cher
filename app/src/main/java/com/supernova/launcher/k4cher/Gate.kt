@@ -63,8 +63,7 @@ class Gate(
 
     // True when the gate took the launch over; the caller then does nothing.
     // The guard's verdict first (k4cher/guard): an app inside its session
-    // opens, one resting meets the gate without a way in, and a focus or a
-    // schedule shows its card instead.
+    // opens, and a focus or a schedule shows its card instead.
     fun intercept(packageName: String, label: String, launch: () -> Unit): Boolean {
         val verdict = GuardPolicy.decide(
             packageName, store.levelOf(packageName), Essentials.get(activity).isEssential(packageName),
@@ -73,12 +72,12 @@ class Gate(
         when (verdict) {
             Verdict.Allow -> Unit
             is Verdict.Blocked -> activity.startActivity(GateIntents.card(activity, packageName, end = false))
-            else -> showGate(packageName, label, (verdict as? Verdict.Cooldown)?.untilMs, launch)
+            else -> showGate(packageName, label, launch)
         }
         return verdict != Verdict.Allow
     }
 
-    private fun showGate(packageName: String, label: String, restUntilMs: Long?, launch: () -> Unit) {
+    private fun showGate(packageName: String, label: String, launch: () -> Unit) {
         val target = apps().firstOrNull { it.packageName == packageName }
         val free = LabelOrder.sorted(
             // k4cher's own entries (Settings) are never gated, but no way out either.
@@ -92,7 +91,7 @@ class Gate(
         result.launch(
             GateIntents.gate(
                 activity, packageName, target?.label ?: label,
-                free.map { GateIntents.FreeApp(keyOf(it), it.label) }, restUntilMs
+                free.map { GateIntents.FreeApp(keyOf(it), it.label) }
             )
         )
     }

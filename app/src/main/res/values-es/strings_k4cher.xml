@@ -221,10 +221,9 @@
     <string name="k4cher_lock_entry_off">pantalla de bloqueo CAMPO · desactivada</string>
     <string name="k4cher_lock_entry_no_access">pantalla de bloqueo CAMPO · activada, sin notificaciones: toca para permitirlas</string>
     <string name="k4cher_lock_notification_access">La pantalla de bloqueo CAMPO muestra con un icono las apps que tienen notificaciones, sin su texto. Para eso k4cher necesita el acceso a las notificaciones.</string>
-    <!-- El guardián en todo el móvil (k4cher/guard): sesiones, descansos, foco, horarios -->
+    <!-- El guardián en todo el móvil (k4cher/guard): sesiones, foco, horarios -->
     <string name="k4cher_duration_h">%1$d h</string>
     <string name="k4cher_guard_session_label">esta vez</string>
-    <string name="k4cher_guard_rest_until">descansa hasta las %1$s</string>
     <string name="k4cher_guard_left_seconds">%1$d s</string>
     <string name="k4cher_guard_closes_soon">se cierra en %1$d s</string>
     <string name="k4cher_guard_focus_kind">foco</string>
@@ -252,7 +251,6 @@
     <string name="k4cher_guard_came_for">Venías a: %1$s</string>
     <string name="k4cher_guard_end_spent">Llevas %1$s en %2$s hoy</string>
     <string name="k4cher_guard_end_plain">Se acabó el tiempo que te diste</string>
-    <string name="k4cher_guard_end_rest">Ahora descansa %1$d min</string>
     <string name="k4cher_guard_extend">alargar %1$d min</string>
     <string name="k4cher_guard_extend_used">ya alargaste hoy</string>
     <string name="k4cher_guard_extend_reason">¿Para qué necesitas más?</string>
@@ -285,8 +283,6 @@
     </plurals>
     <string name="k4cher_focus_start">empezar</string>
     <string name="k4cher_focus_session_default">una sesión dura</string>
-    <string name="k4cher_focus_rest">descanso tras una sesión</string>
-    <string name="k4cher_focus_rest_none">sin</string>
     <string name="k4cher_focus_parachutes_day">paracaídas al día</string>
     <string name="k4cher_focus_entry_off">foco · empezar uno</string>
     <string name="k4cher_focus_entry_on">en foco hasta las %1$s</string>
@@ -331,7 +327,6 @@
     <string name="k4cher_usage_level_half">media</string>
     <string name="k4cher_usage_level_censored">censurada</string>
     <string name="k4cher_usage_session_until">en sesión hasta las %1$s</string>
-    <string name="k4cher_usage_rest_until">descansa hasta las %1$s</string>
     <string name="k4cher_usage_home">uso · %1$s</string>
     <string name="k4cher_usage_home_off">uso</string>
     <string name="k4cher_drawer_places">en k4cher</string>

@@ -10,7 +10,7 @@ import java.time.ZonedDateTime
 
 // k4cher: what a running focus or schedule keeps from being loosened, so
 // the way out is a paracaídas and not a setting: an app's level can't go
-// down, the rest and the paracaídas a day stay as they are, and a schedule
+// down, the paracaídas a day stay as they are, and a schedule
 // can't be changed or deleted while it runs. Making things stricter is
 // always free. Only while the guard really runs: with its service off in
 // Settings nothing is kept, so nobody is ever locked out of a schedule
@@ -34,7 +34,7 @@ object GuardLock {
         return packages.any { isLooser(store.levelOf(it), level) } && refusesSettings(context)
     }
 
-    // The same for the rest and the paracaídas a day.
+    // The same for the paracaídas a day.
     fun refusesSettings(context: Context): Boolean = tell(context, blocks(context).isNotEmpty())
 
     // The same for a change to a schedule.

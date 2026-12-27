@@ -3,8 +3,7 @@ package com.supernova.launcher.k4cher.guard
 // k4cher: everything the system-wide guard remembers, as plain values.
 // Times are epoch milliseconds; days are ISO dates ("2026-12-21").
 //
-// sessions: app -> when its session ends. cooldowns: app -> until when it
-// can't be opened again. extended: the apps whose session was already made
+// sessions: app -> when its session ends. extended: the apps whose session was already made
 // longer on [extendedDay] (once per app per day). focus: the focus running,
 // if any. skipped: schedule id -> the end of the stretch a paracaídas
 // lifted. Paracaídas are a daily stock, as in BlockIt: [parachutesPerDay]
@@ -13,14 +12,12 @@ package com.supernova.launcher.k4cher.guard
 // end card and dropped with it; it never leaves the phone.
 data class GuardState(
     val sessions: Map<String, Long> = emptyMap(),
-    val cooldowns: Map<String, Long> = emptyMap(),
     val extendedDay: String = "",
     val extended: Set<String> = emptySet(),
     val focus: Focus? = null,
     val schedules: List<Schedule> = emptyList(),
     val skipped: Map<String, Long> = emptyMap(),
     val sessionMinutes: Int = DEFAULT_SESSION_MINUTES,
-    val cooldownMinutes: Int = DEFAULT_COOLDOWN_MINUTES,
     val parachutesPerDay: Int = DEFAULT_PARACHUTES,
     val parachutesDay: String = "",
     val parachutesUsed: Int = 0,
@@ -31,12 +28,10 @@ data class GuardState(
 
     companion object {
         const val DEFAULT_SESSION_MINUTES = 15
-        const val DEFAULT_COOLDOWN_MINUTES = 10
         const val DEFAULT_PARACHUTES = 2
         const val MAX_PARACHUTES = 5
         const val EXTEND_MINUTES = 5
         val SESSION_CHOICES = listOf(5, 15, 30)
-        val COOLDOWN_CHOICES = listOf(0, 5, 10, 30, 60)
     }
 }
 
@@ -51,9 +46,6 @@ sealed interface Verdict {
 
     // The gate, with its wait.
     data object Gate : Verdict
-
-    // The gate without a way in: the app rests until [untilMs].
-    data class Cooldown(val untilMs: Long) : Verdict
 
     // A focus or schedule keeps it out until [block] ends.
     data class Blocked(val block: Block) : Verdict

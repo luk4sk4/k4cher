@@ -43,35 +43,21 @@ class GuardPolicyTest {
     }
 
     @Test
-    fun `a spent session becomes a rest counted from its end`() {
-        val started = GuardPolicy.startSession(GuardState(cooldownMinutes = 10), "insta", 5, nowMs - 8 * min)
+    fun `a spent session leaves no rest, only the gate`() {
+        val started = GuardPolicy.startSession(GuardState(), "insta", 5, nowMs - 5 * min)
         val settled = GuardPolicy.settle(started, nowMs)
         assertTrue(settled.sessions.isEmpty())
-        assertEquals(nowMs + 7 * min, settled.cooldowns["insta"])
-        assertEquals(Verdict.Cooldown(nowMs + 7 * min), decide("insta", CENSORED, settled))
-        assertEquals("rest over", Verdict.Gate, decide("insta", CENSORED, GuardPolicy.settle(started, nowMs + 7 * min)))
+        assertEquals(Verdict.Gate, decide("insta", CENSORED, settled))
+        val again = GuardPolicy.startSession(settled, "insta", 5, nowMs)
+        assertEquals("opened again at once", Verdict.Allow, decide("insta", CENSORED, again))
     }
 
     @Test
-    fun `no rest when cooldown is zero and spent rests are dropped`() {
-        val started = GuardPolicy.startSession(GuardState(cooldownMinutes = 0), "insta", 5, nowMs - 6 * min)
-        assertTrue(GuardPolicy.settle(started, nowMs).cooldowns.isEmpty())
-        val old = GuardState(cooldowns = mapOf("a" to nowMs - 1, "b" to nowMs + 1))
-        assertEquals(setOf("b"), GuardPolicy.settle(old, nowMs).cooldowns.keys)
-    }
-
-    @Test
-    fun `leaving the end card ends the session now and starts the rest`() {
-        val running = GuardPolicy.startSession(GuardState(cooldownMinutes = 10), "insta", 15, nowMs)
-        val ended = GuardPolicy.endSession(running, "insta", nowMs + 2 * min)
+    fun `leaving the end card ends the session now`() {
+        val running = GuardPolicy.startSession(GuardState(), "insta", 15, nowMs)
+        val ended = GuardPolicy.endSession(running, "insta")
         assertTrue(ended.sessions.isEmpty())
-        assertEquals(nowMs + 12 * min, ended.cooldowns["insta"])
-    }
-
-    @Test
-    fun `a new session clears the app's rest`() {
-        val resting = GuardState(cooldowns = mapOf("insta" to nowMs + min))
-        assertFalse("insta" in GuardPolicy.startSession(resting, "insta", 5, nowMs).cooldowns)
+        assertEquals(Verdict.Gate, decide("insta", CENSORED, ended))
     }
 
     @Test
@@ -97,10 +83,8 @@ class GuardPolicyTest {
     }
 
     @Test
-    fun `essentials are never blocked, gated or resting`() {
-        val state = GuardState(
-            focus = Focus(nowMs + min, emptySet()), cooldowns = mapOf("dialer" to nowMs + min)
-        )
+    fun `essentials are never blocked or gated`() {
+        val state = GuardState(focus = Focus(nowMs + min, emptySet()))
         assertEquals(Verdict.Allow, decide("dialer", CENSORED, state, essential = true))
     }
 
@@ -191,7 +175,7 @@ class GuardPolicyTest {
         // Still there once the time is up, for the end card.
         assertEquals("ver a=b", GuardPolicy.settle(started, nowMs + 6 * min).reasons["insta"])
         assertEquals("ver a=b", GuardPolicy.extend(started, "insta", nowMs + 6 * min, day).reasons["insta"])
-        assertNull(GuardPolicy.endSession(started, "insta", nowMs + 6 * min).reasons["insta"])
+        assertNull(GuardPolicy.endSession(started, "insta").reasons["insta"])
         // Opened again without one, the old one is not shown.
         assertNull(GuardPolicy.startSession(started, "insta", 5, nowMs).reasons["insta"])
         assertEquals(started.reasons, GuardCodec.decodeTexts(GuardCodec.encodeTexts(started.reasons)))

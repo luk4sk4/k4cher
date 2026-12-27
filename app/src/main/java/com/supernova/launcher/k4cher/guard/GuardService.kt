@@ -172,7 +172,7 @@ class GuardService(private val service: AccessibilityService) {
             verdict == Verdict.Allow -> overlay.hide()
             timing == pkg -> endSession(pkg)
             verdict is Verdict.Blocked -> cover(pkg, GateIntents.card(service, pkg, end = false))
-            else -> cover(pkg, GateIntents.gateOver(service, pkg, (verdict as? Verdict.Cooldown)?.untilMs))
+            else -> cover(pkg, GateIntents.gateOver(service, pkg))
         }
         handler.postDelayed(check, if (timing != null) TICK_MS else IDLE_TICK_MS)
     }

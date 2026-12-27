@@ -154,7 +154,7 @@ class GuardActivity : ComponentActivity() {
     // Reading chosen instead, or home: a session that ended is settled
     // either way.
     private fun close() {
-        if (end) store.update { GuardPolicy.endSession(it, appPackage, System.currentTimeMillis()) }
+        if (end) store.update { GuardPolicy.endSession(it, appPackage) }
         finish()
     }
 

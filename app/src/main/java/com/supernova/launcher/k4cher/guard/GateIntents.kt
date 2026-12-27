@@ -22,8 +22,7 @@ object GateIntents {
         context: Context,
         packageName: String,
         label: String,
-        free: List<FreeApp>,
-        restUntilMs: Long?
+        free: List<FreeApp>
     ): Intent {
         val focus = FocusStore.get(context)
         val level = focus.levelOf(packageName)
@@ -34,14 +33,13 @@ object GateIntents {
             .putExtra(GateActivity.EXTRA_LEVEL, level.name)
             .putExtra(GateActivity.EXTRA_WAIT, GatePolicy.waitSeconds(level, opens))
             .putExtra(GateActivity.EXTRA_OPENS_TODAY, opens)
-            .putExtra(GateSession.EXTRA_REST_UNTIL, restUntilMs ?: 0L)
             .putStringArrayListExtra(GateActivity.EXTRA_FREE_KEYS, ArrayList(free.map { it.key }))
             .putStringArrayListExtra(GateActivity.EXTRA_FREE_LABELS, ArrayList(free.map { it.label }))
     }
 
     // From the service: the app is already in front, under the gate.
-    fun gateOver(context: Context, packageName: String, restUntilMs: Long?): Intent =
-        gate(context, packageName, label(context, packageName), freeApps(context, packageName), restUntilMs)
+    fun gateOver(context: Context, packageName: String): Intent =
+        gate(context, packageName, label(context, packageName), freeApps(context, packageName))
             .putExtra(GateSession.EXTRA_OVER_APP, true)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
 

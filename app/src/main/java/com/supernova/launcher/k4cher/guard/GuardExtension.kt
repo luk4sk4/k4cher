@@ -61,13 +61,7 @@ class GuardExtension(
     }
 
     fun render() {
-        val rest = store.current().cooldownMinutes
-        binding.guardDetail.text = if (rest > 0) {
-            activity.getString(R.string.k4cher_guard_end_rest, rest)
-        } else {
-            ""
-        }
-        binding.guardDetail.visibility = if (rest > 0) View.VISIBLE else View.GONE
+        binding.guardDetail.visibility = View.GONE
         renderButton()
     }
 

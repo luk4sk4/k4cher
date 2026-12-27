@@ -2,7 +2,7 @@ package com.supernova.launcher.k4cher.guard
 
 // k4cher: GuardState in and out of string sets, the way FocusStore keeps
 // its levels. Anything unreadable is dropped, which is always the lenient
-// side for a time (no session, no rest) and never locks anything.
+// side for a time (no session) and never locks anything.
 object GuardCodec {
 
     // "key=123"; the key may itself hold "=" (it's split at the last one).

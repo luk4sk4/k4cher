@@ -65,7 +65,7 @@ Un fork de **Supernova** (estético, tipo Nova) con encima lo mejor de **Defang*
 ### Fase 4: bloqueo en todo el sistema (accesibilidad y overlay) · hecha
 - La puerta de intención también salta al abrir la app desde notificaciones o recientes.
 - **Temporizador de sesión:** un overlay con la cuenta atrás y una tarjeta final. Para ampliar hay que esperar 30 s y escribir el motivo, una vez al día.
-- **Enfriamiento:** durante X minutos no se puede volver a abrir la app.
+- **Enfriamiento:** se hizo y se quitó (2026-12-27): al acabar la sesión la app se cierra y se puede volver a abrir pasando otra vez por la espera.
 - **Modo foco a lo BlockIt:** una duración, una maleta de apps permitidas y un número de paracaídas para salir antes.
 - **Horarios:** por ejemplo, bloqueo nocturno.
 
@@ -78,7 +78,7 @@ Un fork de **Supernova** (estético, tipo Nova) con encima lo mejor de **Defang*
 **Diferencias con el plan:**
 - Los paracaídas son una reserva diaria, como en BlockIt (2 al día por defecto, se cambia en ajustes · foco). Cada uno termina el foco o levanta el tramo actual de un horario.
 - Los horarios dejan pasar las apps libres: su maleta fija son las libres.
-- La sesión corre por reloj aunque salgas de la app. El descanso se cuenta desde el final de la sesión.
+- La sesión corre por reloj aunque salgas de la app.
 - Pantalla dividida y PiP: no se distingue la ventana; la puerta sale a pantalla completa sobre la app enfocada.
 
 ### Fase 5: extras · hecha

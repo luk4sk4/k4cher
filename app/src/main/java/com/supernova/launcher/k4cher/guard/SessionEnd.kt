@@ -14,7 +14,7 @@ import com.supernova.launcher.runLogged
 // paused, home takes its place and the end card stands over home, not over
 // the app. Android lets no app end another's process (since 14 not even in
 // the background), so the app stays in recents, stopped, and opening it
-// from there meets the rest or the gate.
+// from there meets the gate.
 object SessionEnd {
 
     private const val CHECK_MS = 1_500L

@@ -53,8 +53,7 @@ class GateActivity : ComponentActivity() {
         level = CensorLevel.entries.firstOrNull { it.name == intent.getStringExtra(EXTRA_LEVEL) }
             ?: CensorLevel.CENSORED
         session = com.supernova.launcher.k4cher.guard.GateSession(this, binding)
-        // Resting after a session: no countdown and no way in, only the rest left.
-        remaining = if (session.resting) 0 else savedInstanceState?.getInt(STATE_REMAINING) ?: wait
+        remaining = savedInstanceState?.getInt(STATE_REMAINING) ?: wait
 
         binding.gateTitle.text = label
         binding.gateField.contentDescription = getString(R.string.k4cher_gate_title, label)
@@ -80,17 +79,6 @@ class GateActivity : ComponentActivity() {
             repeatOnLifecycle(Lifecycle.State.RESUMED) {
                 breathe()
                 try {
-                    if (session.resting) {
-                        // The rest left, minute by minute; once over, the wait begins.
-                        while (session.resting) {
-                            delay(TICK_MS)
-                            renderButton()
-                        }
-                        binding.gateSubtitle.text = getString(R.string.k4cher_gate_wait, wait)
-                        session.endRest(askReason = level == CensorLevel.CENSORED)
-                        remaining = wait
-                        renderButton()
-                    }
                     while (remaining > 0) {
                         delay(TICK_MS)
                         remaining--
@@ -157,11 +145,6 @@ class GateActivity : ComponentActivity() {
         level != CensorLevel.CENSORED || binding.gateReason.text.toString().trim().length >= MIN_REASON
 
     private fun renderButton() {
-        if (session.resting) {
-            session.showRest()
-            fields.showWait(0, 0)
-            return
-        }
         binding.gateCount.text = com.supernova.launcher.AppFormat.number(this, remaining)
         binding.gateCount.visibility = if (remaining > 0) View.VISIBLE else View.INVISIBLE
         binding.gateOpen.text = if (remaining > 0) {

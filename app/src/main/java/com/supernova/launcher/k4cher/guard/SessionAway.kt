@@ -13,7 +13,7 @@ import com.supernova.launcher.runLogged
 // picture-in-picture window, or in the other half of a split one. When its
 // session ends and it is, the time ends there too: a window beside is
 // closed as in front, and what a floating one plays is paused, again if it
-// is played again, for as long as its rest. An app really gone (its music
+// is played again, for as long as it floats. An app really gone (its music
 // in the background included) is left alone. Needs usage access.
 class SessionAway(private val service: AccessibilityService) {
 
@@ -62,7 +62,7 @@ class SessionAway(private val service: AccessibilityService) {
             }
             Seen.FLOATING -> {
                 SessionEnd.pause(service, packageName)
-                (store.current().cooldowns[packageName] ?: 0L) > now
+                true
             }
         }
     }

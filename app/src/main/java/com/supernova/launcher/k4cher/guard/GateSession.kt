@@ -13,8 +13,7 @@ import com.supernova.launcher.k4cher.GateActivity
 
 // k4cher: what the system-wide guard adds to the gate. With the service on,
 // passing asks for how long ("5 · 15 · 30 min"), and that session is what
-// lets the app through until it ends. An app resting after its session
-// shows the rest left instead of a countdown, with no way in. Put up over
+// lets the app through until it ends. Put up over
 // an app by the service, the gate leaves for home on "Mejor no" or back,
 // and opens a free app itself.
 class GateSession(private val activity: ComponentActivity, private val binding: ActivityK4cherGateBinding) {
@@ -25,11 +24,6 @@ class GateSession(private val activity: ComponentActivity, private val binding: 
     private var minutes = store.current().sessionMinutes
 
     val overApp: Boolean = intent.getBooleanExtra(EXTRA_OVER_APP, false)
-
-    // Until when the app rests; 0 when it doesn't. The rest can end with
-    // the gate up: it is the gate's ordinary wait from then on.
-    private val restUntilMs: Long = intent.getLongExtra(EXTRA_REST_UNTIL, 0L)
-    val resting: Boolean get() = restUntilMs > System.currentTimeMillis()
 
     init {
         if (overApp) {
@@ -47,26 +41,6 @@ class GateSession(private val activity: ComponentActivity, private val binding: 
                 }
             )
         }
-        if (resting) showRest() else if (SupernovaAccessibilityService.isRunning()) showChoices()
-    }
-
-    // The minutes left of the rest, on the field where the countdown goes.
-    fun showRest() {
-        val left = ((restUntilMs - System.currentTimeMillis() + MINUTE_MS - 1) / MINUTE_MS).coerceAtLeast(1)
-        binding.gateCount.visibility = View.VISIBLE
-        binding.gateCount.text = activity.getString(R.string.k4cher_duration_m, left.toInt())
-        binding.gateSubtitle.text = activity.getString(
-            R.string.k4cher_guard_rest_until, com.supernova.launcher.AppFormat.time(activity, restUntilMs)
-        )
-        binding.gateReason.visibility = View.GONE
-        binding.gateOpen.visibility = View.GONE
-        binding.gateSession.visibility = View.GONE
-    }
-
-    // The rest ran out with the gate up: the way in, as on any gate.
-    fun endRest(askReason: Boolean) {
-        binding.gateOpen.visibility = View.VISIBLE
-        binding.gateReason.visibility = if (askReason) View.VISIBLE else View.GONE
         if (SupernovaAccessibilityService.isRunning()) showChoices()
     }
 
@@ -111,7 +85,5 @@ class GateSession(private val activity: ComponentActivity, private val binding: 
 
     companion object {
         const val EXTRA_OVER_APP = "k4cher.overApp"
-        const val EXTRA_REST_UNTIL = "k4cher.restUntil"
-        private const val MINUTE_MS = 60_000L
     }
 }

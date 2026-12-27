@@ -21,7 +21,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-// k4cher uso: one app. Today's time and opens, a session or rest the guard
+// k4cher uso: one app. Today's time and opens, a session the guard
 // has running on it, its last seven days with the opens under each bar,
 // and its level (libre, media, censurada), changed here as from its menu.
 class UsageAppActivity : FragmentActivity() {
@@ -104,17 +104,12 @@ class UsageAppActivity : FragmentActivity() {
         binding.usageAppWeek.setBars(bars, bars.lastIndex)
     }
 
-    // A session running ("sesión hasta las 18:30") or a rest after one.
+    // A session running ("sesión hasta las 18:30").
     private fun renderGuard() {
         val state = GuardStore.get(this).current()
         val now = System.currentTimeMillis()
         val session = state.sessions[packageNameShown]?.takeIf { it > now }
-        val rest = state.cooldowns[packageNameShown]?.takeIf { it > now }
-        val line = when {
-            session != null -> getString(R.string.k4cher_usage_session_until, AppFormat.time(this, session))
-            rest != null -> getString(R.string.k4cher_usage_rest_until, AppFormat.time(this, rest))
-            else -> null
-        }
+        val line = session?.let { getString(R.string.k4cher_usage_session_until, AppFormat.time(this, it)) }
         binding.usageAppGuard.text = line
         binding.usageAppGuard.visibility = if (line == null) View.GONE else View.VISIBLE
     }

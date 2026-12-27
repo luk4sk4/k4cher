@@ -229,10 +229,9 @@
     <string name="k4cher_lock_entry_off">CAMPO lock screen · off</string>
     <string name="k4cher_lock_entry_no_access">CAMPO lock screen · on, without notifications: tap to allow them</string>
     <string name="k4cher_lock_notification_access">The CAMPO lock screen shows the apps with notifications waiting, as icons only. For that, k4cher needs notification access.</string>
-    <!-- The system-wide guard (k4cher/guard): sessions, rests, focus, schedules -->
+    <!-- The system-wide guard (k4cher/guard): sessions, focus, schedules -->
     <string name="k4cher_duration_h">%1$d h</string>
     <string name="k4cher_guard_session_label">this time</string>
-    <string name="k4cher_guard_rest_until">resting until %1$s</string>
     <string name="k4cher_guard_left_seconds">%1$d s</string>
     <string name="k4cher_guard_closes_soon">closes in %1$d s</string>
     <string name="k4cher_guard_focus_kind">focus</string>
@@ -259,7 +258,6 @@
     <string name="k4cher_guard_came_for">You came for: %1$s</string>
     <string name="k4cher_guard_end_spent">You\'ve spent %1$s in %2$s today</string>
     <string name="k4cher_guard_end_plain">The time you gave yourself is over</string>
-    <string name="k4cher_guard_end_rest">It rests for %1$d min now</string>
     <string name="k4cher_guard_extend">extend: %1$d min</string>
     <string name="k4cher_guard_extend_used">already extended today</string>
     <string name="k4cher_guard_extend_reason">Why do you need more?</string>
@@ -291,8 +289,6 @@
     </plurals>
     <string name="k4cher_focus_start">start</string>
     <string name="k4cher_focus_session_default">a session lasts</string>
-    <string name="k4cher_focus_rest">rest after a session</string>
-    <string name="k4cher_focus_rest_none">none</string>
     <string name="k4cher_focus_parachutes_day">paracaídas a day</string>
     <string name="k4cher_focus_entry_off">focus · start one</string>
     <string name="k4cher_focus_entry_on">in focus until %1$s</string>
@@ -336,7 +332,6 @@
     <string name="k4cher_usage_level_half">half</string>
     <string name="k4cher_usage_level_censored">censored</string>
     <string name="k4cher_usage_session_until">in a session until %1$s</string>
-    <string name="k4cher_usage_rest_until">resting until %1$s</string>
     <string name="k4cher_usage_short_hm" translatable="false">%1$d h %2$02d</string>
     <string name="k4cher_usage_home">use · %1$s</string>
     <string name="k4cher_usage_home_off">use</string>

@@ -66,14 +66,12 @@ class GuardStore private constructor(context: Context) {
 
     private fun decode(p: Preferences) = GuardState(
         sessions = GuardCodec.decodeTimes(p[SESSIONS]),
-        cooldowns = GuardCodec.decodeTimes(p[COOLDOWNS]),
         extendedDay = p[EXTENDED_DAY].orEmpty(),
         extended = p[EXTENDED].orEmpty(),
         focus = GuardCodec.decodeFocus(p[FOCUS_UNTIL], p[FOCUS_MALETA]),
         schedules = GuardCodec.decodeSchedules(p[SCHEDULES]),
         skipped = GuardCodec.decodeTimes(p[SKIPPED]),
         sessionMinutes = p[SESSION_MINUTES] ?: GuardState.DEFAULT_SESSION_MINUTES,
-        cooldownMinutes = p[COOLDOWN_MINUTES] ?: GuardState.DEFAULT_COOLDOWN_MINUTES,
         parachutesPerDay = p[PARACHUTES] ?: GuardState.DEFAULT_PARACHUTES,
         parachutesDay = p[PARACHUTES_DAY].orEmpty(),
         parachutesUsed = p[PARACHUTES_USED] ?: 0,
@@ -82,7 +80,6 @@ class GuardStore private constructor(context: Context) {
 
     private fun encode(s: GuardState, p: MutablePreferences) {
         p[SESSIONS] = GuardCodec.encodeTimes(s.sessions)
-        p[COOLDOWNS] = GuardCodec.encodeTimes(s.cooldowns)
         p[EXTENDED_DAY] = s.extendedDay
         p[EXTENDED] = s.extended
         p[FOCUS_UNTIL] = s.focus?.untilMs ?: 0L
@@ -90,7 +87,6 @@ class GuardStore private constructor(context: Context) {
         p[SCHEDULES] = GuardCodec.encodeSchedules(s.schedules)
         p[SKIPPED] = GuardCodec.encodeTimes(s.skipped)
         p[SESSION_MINUTES] = s.sessionMinutes
-        p[COOLDOWN_MINUTES] = s.cooldownMinutes
         p[PARACHUTES] = s.parachutesPerDay
         p[PARACHUTES_DAY] = s.parachutesDay
         p[PARACHUTES_USED] = s.parachutesUsed
@@ -99,7 +95,6 @@ class GuardStore private constructor(context: Context) {
 
     companion object {
         private val SESSIONS = stringSetPreferencesKey("sessions")
-        private val COOLDOWNS = stringSetPreferencesKey("cooldowns")
         private val EXTENDED_DAY = stringPreferencesKey("extendedDay")
         private val EXTENDED = stringSetPreferencesKey("extended")
         private val FOCUS_UNTIL = longPreferencesKey("focusUntil")
@@ -107,7 +102,6 @@ class GuardStore private constructor(context: Context) {
         private val SCHEDULES = stringPreferencesKey("schedules")
         private val SKIPPED = stringSetPreferencesKey("skipped")
         private val SESSION_MINUTES = intPreferencesKey("sessionMinutes")
-        private val COOLDOWN_MINUTES = intPreferencesKey("cooldownMinutes")
         private val PARACHUTES = intPreferencesKey("parachutesPerDay")
         private val PARACHUTES_DAY = stringPreferencesKey("parachutesDay")
         private val PARACHUTES_USED = intPreferencesKey("parachutesUsed")
