@@ -3,7 +3,6 @@ package com.supernova.launcher.k4cher.guard
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.os.Process
 import android.os.UserManager
 import com.supernova.launcher.data.LabelOrder
@@ -66,9 +65,7 @@ object GateIntents {
         val serial = context.getSystemService(UserManager::class.java)?.getSerialNumberForUser(Process.myUserHandle())
             ?: 0L
         val pm = context.packageManager
-        val found = pm.queryIntentActivities(
-            Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), PackageManager.MATCH_DEFAULT_ONLY
-        ).map { it.activityInfo }.filter {
+        val found = Essentials.inAppList(pm).filter {
             it.packageName != except && it.packageName != context.packageName &&
                 focus.levelOf(it.packageName) == CensorLevel.FREE
         }.map { FreeApp(GateActivity.key(it.packageName, it.name, serial), it.loadLabel(pm).toString()) }

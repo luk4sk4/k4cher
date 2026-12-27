@@ -21,6 +21,7 @@ object FrontApp {
 
     private const val LOOK_BACK_MS = 12_000L
     private const val GRACE_MS = 1_000L
+    private const val START_LOOK_BACK_MS = 3_600_000L
 
     // k4cher's screen that is resumed, home included; read by its focus, so
     // an app in a floating window over home still counts as in front.
@@ -65,6 +66,12 @@ object FrontApp {
         return resumed(events, packageName) ?: if (own?.get() != null) null else known ?: packageName
     }
 
+    // The app in front as the guard starts, with no event yet to name it: a
+    // service restarted by the phone with an app open would otherwise not
+    // see it, nor its session's end, until another window opened.
+    fun atStart(context: Context): String? =
+        lately(context, System.currentTimeMillis(), START_LOOK_BACK_MS)?.let { resumed(it, "") }
+
     // [packageName] if one of its screens is on, else the last app that put
     // one on; null when none did lately. A permission dialog is over the app
     // that asks, not in its place.
@@ -78,10 +85,14 @@ object FrontApp {
 
     // Every app's screens of the last seconds, oldest first; null without
     // usage access.
-    private fun lately(context: Context, now: Long): List<Pair<String, UsageTime.Event>>? {
+    private fun lately(
+        context: Context,
+        now: Long,
+        lookBackMs: Long = LOOK_BACK_MS
+    ): List<Pair<String, UsageTime.Event>>? {
         val events = context.getSystemService(UsageStatsManager::class.java)
             ?.takeIf { UsageReader.hasAccess(context) }
-            ?.queryEvents(now - LOOK_BACK_MS, now) ?: return null
+            ?.queryEvents(now - lookBackMs, now) ?: return null
         val event = UsageEvents.Event()
         val found = mutableListOf<Pair<String, UsageTime.Event>>()
         while (events.hasNextEvent()) {
@@ -92,10 +103,12 @@ object FrontApp {
         return found
     }
 
-    // Paused last, and for longer than one of its screens takes to give way
-    // to the next.
+    // None of its screens on, and the last one paused for longer than it
+    // takes to give way to the next. Screen by screen: moving inside an app,
+    // the next one may resume before the one under it pauses.
     fun paused(events: List<UsageTime.Event>, nowMs: Long, graceMs: Long): Boolean {
-        val last = events.lastOrNull { it.type == UsageTime.RESUMED || it.type == UsageTime.PAUSED }
-        return last?.type == UsageTime.PAUSED && nowMs - last.timeMillis >= graceMs
+        val last = events.filter { it.type == UsageTime.RESUMED || it.type == UsageTime.PAUSED }
+            .associateBy { it.activity }.values
+        return last.isNotEmpty() && last.all { it.type == UsageTime.PAUSED && nowMs - it.timeMillis >= graceMs }
     }
 }

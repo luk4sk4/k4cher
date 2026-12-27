@@ -2,6 +2,7 @@ package com.supernova.launcher.k4cher.guard
 
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ActivityInfo
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.provider.Settings
@@ -41,7 +42,7 @@ class Essentials private constructor(private val context: Context) {
         keyboards = context.getSystemService(InputMethodManager::class.java)
             ?.inputMethodList?.mapTo(mutableSetOf()) { it.packageName }.orEmpty()
         homes = handlers(pm, Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME))
-        launchable = handlers(pm, Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER))
+        launchable = inAppList(pm).mapTo(mutableSetOf()) { it.packageName }
         essential = KNOWN + context.packageName + keyboards + listOfNotNull(
             context.getSystemService(TelecomManager::class.java)?.defaultDialerPackage,
             Telephony.Sms.getDefaultSmsPackage(context)
@@ -73,6 +74,13 @@ class Essentials private constructor(private val context: Context) {
         fun get(context: Context): Essentials = instance ?: synchronized(this) {
             instance ?: Essentials(context.applicationContext).also { instance = it }
         }
+
+        // Every entry of the app list. Not MATCH_DEFAULT_ONLY: an icon needs
+        // no DEFAULT category to be in the drawer, and an app without it was
+        // timed but never closed, nor gated from outside the launcher.
+        fun inAppList(pm: PackageManager): List<ActivityInfo> =
+            pm.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)
+                .map { it.activityInfo }
 
         // Calls, emergencies and the system's own dialogs, by their AOSP and
         // Google names.

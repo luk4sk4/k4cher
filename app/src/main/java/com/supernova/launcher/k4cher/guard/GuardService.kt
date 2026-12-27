@@ -64,6 +64,7 @@ class GuardService(private val service: AccessibilityService) {
             // A grey left on by a process that died is given back first.
             gray.release()
             GuardSetup.returnAfterSwitchOn(service)
+            FrontApp.atStart(service)?.takeIf(essentials::isGuarded)?.let(::take)
         }
     }
 

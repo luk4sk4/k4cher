@@ -1,8 +1,6 @@
 package com.supernova.launcher.k4cher.guard
 
-import android.content.Intent
 import android.content.pm.ActivityInfo
-import android.content.pm.PackageManager
 import android.view.View
 import androidx.activity.ComponentActivity
 import com.supernova.launcher.AppFormat
@@ -76,9 +74,8 @@ class FocusStarter(private val activity: ComponentActivity, private val binding:
     private fun apps(): List<ActivityInfo> {
         val pm = activity.packageManager
         val essentials = Essentials.get(activity)
-        val found = pm.queryIntentActivities(
-            Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), PackageManager.MATCH_DEFAULT_ONLY
-        ).map { it.activityInfo }.filterNot { essentials.isEssential(it.packageName) }.distinctBy { it.packageName }
+        val found = Essentials.inAppList(pm)
+            .filterNot { essentials.isEssential(it.packageName) }.distinctBy { it.packageName }
         return LabelOrder.sorted(found) { it.loadLabel(pm) }
     }
 

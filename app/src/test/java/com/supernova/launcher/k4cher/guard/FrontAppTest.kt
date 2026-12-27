@@ -29,6 +29,12 @@ class FrontAppTest {
     }
 
     @Test
+    fun `moving inside an app, whichever screen speaks first, does not leave it`() {
+        assertFalse(left(resumed(2_000), resumed(5_000, "B"), paused(5_100)))
+        assertTrue(left(resumed(2_000), resumed(5_000, "B"), paused(5_100), paused(6_000, "B")))
+    }
+
+    @Test
     fun `a pause just now may be one screen giving way to the next`() {
         assertFalse(left(resumed(2_000), paused(9_500)))
     }
